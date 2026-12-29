@@ -1,0 +1,88 @@
+# Slots page, random mix, and 720p clips
+
+- [Edit single slots](#edit-single-slots)
+- [Random mix](#random-mix)
+- [See which clips are 720p](#see-which-clips-are-720p)
+- [Convert clips to 720p](#convert-clips-to-720p)
+- [Video player backends](#video-player-backends)
+- [Tests](#tests)
+
+The keys below are the ones on the keypad. The same actions are mapped for MIDI and OSC wherever those already control the browser; see [DEFAULT_CONTROLS.txt](../DEFAULT_CONTROLS.txt).
+
+## Edit single slots
+
+The `SLOTS` page is one page back from the sampler: press `FN` then `DISP` (hold `FN` if `FUNC_GATED` is on).
+
+| key | action |
+| --- | --- |
+| `<` `>` | choose a slot |
+| `■` | pick up the clip in this slot. `<` `>` now move it, `■` drops it |
+| `[` | replace the clip: choose one in the browser and you return to `SLOTS`. `DISP` cancels |
+| `]` | clear this slot. There is no undo |
+| `0`-`9` | trigger slots, as on the sampler page |
+
+`>` marks the slot of the selected player. Start and end points and speed move with a clip; a replacement starts without any.
+
+Changes are saved at once, but a clip that is already queued to play next still plays once.
+
+## Random mix
+
+`RandomMixPlugin` plays random clips from the current bank, sometimes one alone and sometimes two mixed. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. It needs at least two clips in the bank and shaders enabled.
+
+Its settings are on the `RND_MIX` page: `<` `>` choose a row and `■` changes it.
+
+| setting | meaning |
+| --- | --- |
+| random mix | on or off. The action `toggle_random_mix` can be mapped to a MIDI or OSC control |
+| mix this often | how likely each new part is to be a mix rather than one clip |
+| shortest part, longest part | each part lasts a random time between these. It ends early if a clip runs out |
+| use ... | which mix styles it may pick |
+
+While it runs:
+
+- it uses shader layer 0, so your own shader there is off until it stops. Layers 1 and 2 still work, on top of the mix
+- triggering a slot brings that clip in next
+- turning it off keeps the clip on screen playing and brings your layer 0 shader back
+
+Two clips play all the time, even while one is shown, so use 720p clips.
+
+## See which clips are 720p
+
+The browser and the sampler have a `res` column with the shorter side of the picture: `720`, `1080` and so on. An upright 1080x1920 clip also shows `1080`, as it is just as heavy to play. `..` means it is still being read, `?` that it could not be.
+
+## Convert clips to 720p
+
+A pi 3 can mix two 720p clips smoothly, but not a 1080p clip with another. [utils/recur720](../utils/recur720) makes 720p copies on a computer that has `python3` and `ffmpeg`, and an ssh key for the pi:
+
+```
+recur720 --pi                convert the clips on the pi's usb drive
+recur720 CLIP_OR_FOLDER...   convert clips on this computer, then copy them to the pi's usb drive
+```
+
+Copies go in a `720p` folder with `_720p` added to their names, and originals are never changed. Clips that are small enough or already converted are skipped, so it is safe to run again. It also limits clips to 30 fps and adds a keyframe every half second, which makes start points more exact.
+
+It connects to `pi@raspberrypi.local`; set `RECUR_PI` to use another address.
+
+## Video player backends
+
+`VIDEOPLAYER_BACKEND`, in the `video` settings:
+
+| backend | notes |
+| --- | --- |
+| `ofxomxplayer` | decodes on the graphics chip, so it is by far the lightest. No reverse playback |
+| `ofvideoplayer` | uses about a whole cpu core for one 720p clip. Can play in reverse |
+
+Both work with shaders, detour and random mix. The older `omxplayer` backend did not, and is no longer offered.
+
+With `ofxomxplayer` the cpu is so idle that the pi also slows its graphics chip, and 1080p clips drop to about 22 fps. [dotfiles/recur-performance.service](../dotfiles/recur-performance.service) keeps it at full speed:
+
+```
+sudo cp ~/r_e_c_u_r/dotfiles/recur-performance.service /etc/systemd/system/
+sudo systemctl enable --now recur-performance
+```
+
+To undo it: `sudo systemctl disable recur-performance`, then reboot.
+
+## Tests
+
+`python3 -m unittest discover tests` runs on any computer, no pi needed.

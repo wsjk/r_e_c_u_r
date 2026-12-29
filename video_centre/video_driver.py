@@ -1,9 +1,10 @@
-from video_centre.video_player import VideoPlayer
 from video_centre.alt_video_player import AltVideoPlayer
+from video_centre.video_player import VideoPlayer
+
 
 class VideoDriver(object):
-
     MAX_LAYER = 254
+    RESEND_DELAY = 1000
 
     def __init__(self, root, osc_client, message_handler, data):
         self.root = root
@@ -15,28 +16,26 @@ class VideoDriver(object):
         self.in_current_playing_cycle = False
         self.in_next_load_cycle = False
         self.in_parallel_cycle = False
-        
+
         self.layer = self.MAX_LAYER
 
         self.last_player = None
         self.current_player = None
         self.next_player = None
         self.reset_all_players()
-        
+
         self.update_video_settings()
         if self.loop_parallel:
             self.in_parallel_cycle = True
             self.root.after(self.delay, self.begin_playing_parallel)
         else:
             self.root.after(self.delay, self.begin_playing)
-        #self.print_status()
-        
-
+        # self.print_status()
 
     def update_video_settings(self):
         self.switch_on_finish = self.data.settings['sampler']['ON_FINISH']['value'] == 'switch'
         self.loop_parallel = self.data.settings['sampler']['LOOP_TYPE']['value'] == 'parallel'
-        
+
     def get_next_layer_value(self):
         if self.layer > 0:
             self.layer = self.layer - 1
@@ -48,12 +47,13 @@ class VideoDriver(object):
     def print_status(self):
         print('self.loop_parallel: ', self.loop_parallel, 'self.in_parallel_cycle :', self.in_parallel_cycle)
         print('l({}):{}, c({}):{}, n({}):{}'.format(self.last_player.name, self.last_player.status, self.current_player.name, \
-        self.current_player.status, self.next_player.name, self.next_player.status,))
-        self.root.after(1000,self.print_status)
+                                                    self.current_player.status, self.next_player.name, self.next_player.status, ))
+        self.root.after(1000, self.print_status)
 
     def begin_playing(self):
         if self.current_player.try_load(self.get_next_layer_value()):
             self.in_first_load_cycle = True
+            self.root.after(self.RESEND_DELAY, self.resend_first_load)
             self.wait_for_first_load()
         else:
             print('load failed')
@@ -66,12 +66,19 @@ class VideoDriver(object):
             else:
                 self.root.after(self.delay, self.wait_for_first_load)
 
-    def switch_players_and_start_video(self):
-            self.in_first_load_cycle = False
-            self.in_current_playing_cycle = False
-            self.in_next_load_cycle = True
+    def resend_first_load(self):
+        ######## conjur takes a few seconds to start and misses anything sent before that. it answers LOADING once it hears ########
+        player = self.current_player
+        if self.in_first_load_cycle and player.status == 'EMPTY' and player.location and isinstance(player, AltVideoPlayer):
+            player.send_load_message()
+            self.root.after(self.RESEND_DELAY, self.resend_first_load)
 
-            self.switch_players()
+    def switch_players_and_start_video(self):
+        self.in_first_load_cycle = False
+        self.in_current_playing_cycle = False
+        self.in_next_load_cycle = True
+
+        self.switch_players()
 
     def switch_players(self):
         temp_player = self.last_player
@@ -83,7 +90,7 @@ class VideoDriver(object):
 
     def start_video(self):
         self.current_player.start_video()
-        self.last_player.exit()    
+        self.last_player.exit()
         self.next_player.try_load(self.get_next_layer_value())
         self.in_current_playing_cycle = True
         self.wait_for_next_cycle()
@@ -114,10 +121,9 @@ class VideoDriver(object):
                 else:
                     self.in_next_load_cycle = False
 
-
     def get_player_info_for_status(self):
         return self.current_player.bankslot_number, self.current_player.status, self.current_player.alpha, \
-                   self.next_player.bankslot_number, self.next_player.status, self.next_player.alpha
+               self.next_player.bankslot_number, self.next_player.status, self.next_player.alpha
 
     def get_player_info_for_banner(self, player):
         if player == 'now':
@@ -129,21 +135,46 @@ class VideoDriver(object):
         if self.next_player:
             self.next_player.exit()
         if self.current_player:
-            self.current_player.exit()  
-        if self. last_player:
+            self.current_player.exit()
+        if self.last_player:
             self.last_player.exit()
 
     def reset_all_players(self):
         self.exit_all_players()
         state = self.data.settings['video']['VIDEOPLAYER_BACKEND']['value']
-        if(state == 'ofvideoplayer' or state == 'ofxomxplayer'):
+        if (state == 'ofvideoplayer' or state == 'ofxomxplayer'):
             self.last_player = AltVideoPlayer(self.root, self.message_handler, self.data, self.osc_client, 'a.a')
-            self.current_player = AltVideoPlayer(self.root,self.message_handler, self.data, self.osc_client, 'b.b')
+            self.current_player = AltVideoPlayer(self.root, self.message_handler, self.data, self.osc_client, 'b.b')
             self.next_player = AltVideoPlayer(self.root, self.message_handler, self.data, self.osc_client, 'c.c')
         else:
             self.last_player = VideoPlayer(self.root, self.message_handler, self.data, 'a.a')
-            self.current_player = VideoPlayer(self.root,self.message_handler, self.data, 'b.b')
+            self.current_player = VideoPlayer(self.root, self.message_handler, self.data, 'b.b')
             self.next_player = VideoPlayer(self.root, self.message_handler, self.data, 'c.c')
+
+    def is_cycling(self):
+        return self.in_first_load_cycle or self.in_current_playing_cycle or self.in_next_load_cycle or self.in_parallel_cycle
+
+    def pause_cycle(self):
+        ######## lets a plugin run the current and next player itself, until resume_cycle ########
+        self.in_first_load_cycle = False
+        self.in_current_playing_cycle = False
+        self.in_next_load_cycle = False
+        self.in_parallel_cycle = False
+
+    def resume_cycle(self):
+        ######## carries on from the clip that is playing now ########
+        if self.current_player.status not in ('PLAYING', 'PAUSED'):
+            self.begin_playing()
+            return
+        self.next_player.reload(self.get_next_layer_value())
+        self.next_player.status = 'LOADING'
+        self.in_current_playing_cycle = True
+        self.wait_for_next_cycle()
+
+    def renumber_players(self, changes):
+        ######## keeps each player tied to its clip when slots change. '*-*' means it has no slot ########
+        for player in [self.last_player, self.current_player, self.next_player]:
+            player.bankslot_number = changes.get(player.bankslot_number, player.bankslot_number)
 
     def reload_next_player(self):
         self.next_player.reload(self.get_next_layer_value(), is_current=False)
@@ -153,7 +184,7 @@ class VideoDriver(object):
 
     def receive_position(self, unused_addr, player_name, args):
         for player in [self.next_player, self.current_player, self.last_player]:
-            if player_name[0] in player.name :
+            if player_name[0] in player.name:
                 player.position = args * player.total_length
                 break
 
