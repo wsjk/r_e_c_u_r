@@ -7,6 +7,7 @@ from unittest import mock
 import test_slots  # also fakes the libraries that only exist on a pi
 
 from plugins.LFOModulationPlugin import LFOModulationPlugin
+from video_centre.alt_video_player import AltVideoPlayer
 from video_centre.shaders import Shaders
 
 
@@ -79,7 +80,7 @@ class LFOTest(unittest.TestCase):
         self.assertEqual(self.plugin.get_target_label(0), 'nothing')
         self.plugin.select_next_lfo_target()
         self.assertEqual(self.plugin.get_targets(0), [(0, 0)])
-        for _ in range(6):  # past nothing, detour mix and the three speeds
+        for _ in range(7):  # past nothing, opacity, detour mix and the three speeds
             self.plugin.select_previous_lfo_target()
         self.assertEqual(self.plugin.get_targets(0), [(2, 3)])
         with open(os.path.join(self.data.PATH_TO_DATA_OBJECTS, self.data.SETTINGS_JSON)) as saved:
@@ -128,6 +129,25 @@ class LFOTest(unittest.TestCase):
             self.plugin.set_active(False)
             self.assertEqual(self.sent[-1], (address, None, base))
         self.assertEqual(self.shaders.selected_speed_list, [0.75] * 3)
+
+    def test_opacity_dips_and_returns(self):
+        player = AltVideoPlayer.__new__(AltVideoPlayer)
+        player.client, player.name, player.alpha = self.shaders.osc_client, 'b.b', 255
+        self.collection.actions.video_driver.current_player = player
+        self.plugin.set_target(0, 'opacity')
+        self.plugin.set_active(True)
+        for level, lowest in ((1.0, 1), (0.5, 128)):
+            self.plugin.set_lfo_modulation_level(0, level)
+            sent = [v for _, _, v in self.run_for(4)]
+            self.assertAlmostEqual(min(sent), lowest, delta=2)
+            self.assertAlmostEqual(max(sent), 255, delta=2)
+            self.assertTrue(all(type(v) is int and 0 < v <= 255 for v in sent))
+        self.assertEqual(player.alpha, 255)  # the show/hide key still knows it is shown
+        self.plugin.set_active(False)
+        self.assertEqual(self.sent[-1], ('/player/b/alpha', None, 255))
+        player.alpha = 0
+        self.plugin.set_active(True)
+        self.assertEqual(self.run_for(1), [])
 
     def test_shader_speed_is_not_sent_too_often(self):
         self.plugin.set_target(0, 'speed_0')

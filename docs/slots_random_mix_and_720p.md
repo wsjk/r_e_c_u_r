@@ -49,7 +49,7 @@ Two clips play all the time, even while one is shown, so use 720p clips.
 
 ## LFOs
 
-`LFOModulationPlugin` moves shader parameters, shader speed and the detour mix up and down by itself. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. A shader must be running to see anything.
+`LFOModulationPlugin` moves shader parameters, shader speed, the detour mix and clip opacity up and down by itself. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. A shader must be running to see anything.
 
 Its settings are on the `LFOMODU` page. There are four LFOs, each with its own wave and speed.
 
@@ -57,11 +57,13 @@ Its settings are on the `LFOMODU` page. There are four LFOs, each with its own w
 | --- | --- | --- |
 | `■` | start or stop the LFOs | next wave: sine, inverse sine, double, saw, random steps, random smooth |
 | `<` `>` | choose an LFO | slower, faster. Below zero runs backwards |
-| `[` `]` | how far the LFO swings | choose what it moves: nothing, `x0`-`x3` of layer 0, 1 or 2, the speed of a layer, or the detour mix |
+| `[` `]` | how far the LFO swings | choose what it moves: nothing, `x0`-`x3` of layer 0, 1 or 2, the speed of a layer, the detour mix, or clip opacity |
 
 If no LFO has a target when you start them, the chosen LFO takes the shader parameter that is selected at that moment.
 
-To fade clips, load one of these shaders and point an LFO at its `x0`:
+Clip opacity fades the clip that is playing, down from fully shown. Behind it is the other clip if that is showing, or else black. It needs a c_o_n_j_u_r that can fade clips ([wsjk/c_o_n_j_u_r](https://github.com/wsjk/c_o_n_j_u_r), `feature/fade-players`); older ones ignore it.
+
+These shaders fade with any c_o_n_j_u_r. Point an LFO at `x0`:
 
 | shader | effect of `x0` |
 | --- | --- |

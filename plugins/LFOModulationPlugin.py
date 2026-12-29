@@ -23,7 +23,7 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
     # each LFO drives the modulation slot of the same number. which shader params a slot moves, and how far,
     # is kept in shaders.modulation_level, so targets chosen here and levels set over MIDI/OSC are the same thing
     # the rest of the targets are not shader params, so this plugin moves them itself
-    OTHER_TARGETS = ['speed_0', 'speed_1', 'speed_2', 'detour_mix']
+    OTHER_TARGETS = ['speed_0', 'speed_1', 'speed_2', 'detour_mix', 'opacity']
     TARGETS = [None] + [(layer, param) for layer in range(3) for param in range(4)] + OTHER_TARGETS
 
     DEPTH = 0.5  # half the range each way, so a full swing around the middle just fits without being cut off
@@ -221,6 +221,8 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             return "%s things" % len(targets)
         if targets[0] == 'detour_mix':
             return "detour mix"
+        if targets[0] == 'opacity':
+            return "clip opacity"
         if targets[0] in self.OTHER_TARGETS:
             return "layer %s speed" % targets[0][-1]
         return "layer %s x%s" % targets[0]
@@ -242,13 +244,24 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
         # where its own knob is: the LFO swings around this
         if target == 'detour_mix':
             return self.pc.data.detour_mix
+        if target == 'opacity':
+            return self.pc.actions.video_driver.current_player.alpha / 255
         return self.pc.shaders.selected_speed_list[int(target[-1])]
 
     def send_other_target(self, target, amount):
         if target == 'detour_mix':
             self.pc.actions.send_detour_mix(amount)
+        elif target == 'opacity':
+            self.pc.actions.video_driver.current_player.send_alpha_message(int(round(amount * 255)))
         else:
             self.pc.shaders.send_speed_layer_amount_message(int(target[-1]), amount)
+
+    def move_opacity(self, swing, level):
+        # a clip is normally fully shown, so this only dips below that. a hidden clip stays hidden
+        shown = self.get_other_target_base('opacity')
+        if shown > 0:
+            # never quite 0: conjur then drops the clip, and a shader would be left without its input
+            self.send_other_target('opacity', max(1 / 255, shown * (1 + swing - level * self.DEPTH)))
 
     def move_other_targets(self, now):
         is_speed_due = now - self.last_speed_time >= self.SPEED_INTERVAL
@@ -257,7 +270,10 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
         for target in self.OTHER_TARGETS:
             swings = [(self.last_lfo_value[lfo] - 0.5) * 2 * self.DEPTH for lfo in range(self.MAX_LFOS)
                       if self.other_target[lfo] == target and self.level[lfo] > 0.0]
-            if swings and (target == 'detour_mix' or is_speed_due):
+            if swings and target == 'opacity':
+                self.move_opacity(mean(swings), mean(self.level[lfo] for lfo in range(self.MAX_LFOS)
+                                                     if self.other_target[lfo] == target and self.level[lfo] > 0.0))
+            elif swings and (target == 'detour_mix' or is_speed_due):
                 self.send_other_target(target, max(0.0, min(1.0, self.get_other_target_base(target) + mean(swings))))
 
     def move_target(self, amount):
