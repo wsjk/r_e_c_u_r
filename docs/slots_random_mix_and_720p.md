@@ -27,7 +27,7 @@ Changes are saved at once, but a clip that is already queued to play next still 
 
 ## Random mix
 
-`RandomMixPlugin` plays random clips from the current bank, sometimes one alone and sometimes two mixed. Turn it on from the `PLUGINS` page. It needs at least two clips in the bank, shaders enabled, and either `ofxomxplayer` or `ofvideoplayer` as the backend.
+`RandomMixPlugin` plays random clips from the current bank, sometimes one alone and sometimes two mixed. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. It needs at least two clips in the bank, shaders enabled, and either `ofxomxplayer` or `ofvideoplayer` as the backend.
 
 Its settings are on the `RND_MIX` page: `<` `>` choose a row and `■` changes it.
 

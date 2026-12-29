@@ -133,7 +133,7 @@ class Display(object):
 
         self.display_text.insert(END, '{} \n'.format(self.body_title))
 
-        self.display_text.insert(END, '{:>6} {:<17} {:>5} {:<5} {:<5} {:>4}\n'.format(
+        self.display_text.insert(END, '{:>6} {:<17} {:>5} {:<5} {:<5} {:>3}\n'.format(
                 '{}-slot'.format(self.data.bank_number), 'name', 'length', 'start', 'end', 'res'))
         for index, slot in enumerate(bank_data):
             name_without_extension = slot['name'].rsplit('.', 1)[0]

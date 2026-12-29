@@ -13,7 +13,7 @@ class RandomMixPlugin(ActionsPlugin, DisplayPlugin):
     CONFIG_FILE = 'RandomMixPlugin/config.json'
     TICK = 50  # ms
     FADE = 1.0  # seconds
-    LOAD_TIMEOUT = 10  # seconds
+    LOAD_TIMEOUT = 3  # seconds
     LAYER = 0
 
     # with x1 at 0 all of these show only the first clip at x0 = 0 and only the second at x0 = 1
@@ -33,6 +33,7 @@ class RandomMixPlugin(ActionsPlugin, DisplayPlugin):
         self.style = None  # the running mix, None while one clip is shown
         self.level = self.target = 0.0
         self.is_fading_out = False
+        self.is_mix_next = False
         self.phase_end = self.last_tick = 0
         self.seen_positions = {}
         self.load_times = {}
@@ -118,16 +119,21 @@ class RandomMixPlugin(ActionsPlugin, DisplayPlugin):
 
         if self.style:
             self._run_mix(shown, other, elapsed, now)
-        elif not self._is_playing(shown) or self._get_remaining(shown, now) < 0.25:
+        elif not self._is_playing(shown) or self._get_remaining(shown, now) < 0.4:
             if self._is_playing(other):
                 self._show_only(other)
+            elif self._is_playing(shown):  # nothing else is ready, so play it again rather than go black
+                shown.set_position(max(shown.start, 0))
+                shown.position = max(shown.start, 0)
+                self.seen_positions[shown.name] = (shown.position, now)
         elif now >= self.phase_end and self._is_playing(other):
-            has_time = min(self._get_remaining(p, now) for p in (shown, other)) > 3 * self.FADE
-            if self.config['styles'] and has_time and random.uniform(0, 100) < self.config['mix_percent']:
-                self._start_mix(shown, other)
-            else:
+            if not self.is_mix_next:
                 self._show_only(other)
-            self._start_phase(now)
+                self._start_phase(now)
+            elif min(self._get_remaining(p, now) for p in (shown, other)) > 3 * self.FADE:
+                self._start_mix(shown, other)
+                self._start_phase(now)
+            # otherwise wait for the next clip, as one of these is about to end
 
     def _players(self):
         return self.driver.current_player, self.driver.next_player
@@ -146,7 +152,8 @@ class RandomMixPlugin(ActionsPlugin, DisplayPlugin):
             player.set_alpha_value(255 if is_visible else 0)
         elif not self._is_playing(player):
             is_stuck = now - self.load_times.get(player.name, 0) > self.LOAD_TIMEOUT
-            if player.status != 'LOADING' or is_stuck:
+            # a reload is first answered with EMPTY for the old clip, then LOADING for the new one
+            if player.status not in ('LOADING', 'EMPTY') or is_stuck:
                 self._load_random_clip(player, now)
 
     def _load_random_clip(self, player, now):
@@ -171,6 +178,7 @@ class RandomMixPlugin(ActionsPlugin, DisplayPlugin):
     def _start_phase(self, now):
         shortest = self.config['shortest']
         self.phase_end = now + random.uniform(shortest, max(shortest, self.config['longest']))
+        self.is_mix_next = bool(self.config['styles']) and random.uniform(0, 100) < self.config['mix_percent']
 
     ##### showing one clip or two ######
 
@@ -215,7 +223,7 @@ class RandomMixPlugin(ActionsPlugin, DisplayPlugin):
         elif self.is_fading_out:
             self._show_only(self.survivor)
             self._stop_mix()
-            if random.uniform(0, 100) >= self.config['mix_percent']:
+            if not self.is_mix_next:
                 self._start_phase(now)  # otherwise phase_end has passed, so the next mix follows at once
 
     def _stop_mix(self):
