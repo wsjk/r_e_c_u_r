@@ -22,17 +22,27 @@ class FakeApp(object):
         self.clips = {}
         self.layer = {'is_active': False, 'params': {}}
         self.broken = set()
+        self.starts_listening_at = 0
+        self.late_replies = []
+        self.clip_seconds = CLIP_SECONDS
+        self.loads = 0
 
     def send_message(self, address, value):
+        if self.now < self.starts_listening_at:
+            return
         parts = address.strip('/').split('/')
         if parts[0] == 'player':
             clip = self.clips.setdefault(parts[1], dict(status='EMPTY', alpha=0, position=0.0, ready=0))
             if parts[2] == 'load':
+                self.loads += 1
                 clip.update(status='BROKEN' if value[0] in self.broken else 'LOADING', ready=self.now + LOAD_SECONDS, position=0.0, location=value[0])
             elif parts[2] == 'play':
                 clip.update(status='PLAYING', alpha=255)
             elif parts[2] == 'quit':
                 clip.update(status='EMPTY')
+                self.late_replies.append((parts[1], 'EMPTY'))
+            elif parts[2] == 'position':
+                clip['position'] = value * self.clip_seconds
             elif parts[2] == 'alpha':
                 clip['alpha'] = value
         elif parts[:2] == ['shader', '0']:
@@ -43,17 +53,20 @@ class FakeApp(object):
 
     def advance(self, seconds, driver):
         before, self.now = self.now, self.now + seconds
+        for name, status in self.late_replies:
+            driver.receive_status('', name, status)
+        self.late_replies = []
         for name, clip in self.clips.items():
             if clip['status'] == 'LOADING' and self.now >= clip['ready']:
                 clip['status'] = 'LOADED'
                 driver.receive_status('', name, 'LOADED')
             elif clip['status'] == 'PLAYING':
                 clip['position'] += seconds
-                if clip['position'] >= CLIP_SECONDS:
+                if clip['position'] >= self.clip_seconds:
                     clip['status'] = 'FINISHED'
                     driver.receive_status('', name, 'FINISHED')
                 elif int(before) != int(self.now):
-                    driver.receive_position('', name, clip['position'] / CLIP_SECONDS)
+                    driver.receive_position('', name, clip['position'] / self.clip_seconds)
 
     def visible(self):
         return sorted(name for name, clip in self.clips.items() if clip['status'] == 'PLAYING' and clip['alpha'] > 0)
@@ -122,6 +135,17 @@ class RandomMixTest(unittest.TestCase):
         self.assertGreater(seen['two'], 2000)
         self.assertEqual(len(shown_clips), 3)
         self.assertEqual(len(styles), 5)
+        self.assertLess(self.app.loads, 2 * 1210 / CLIP_SECONDS + 3)  # each clip is loaded once
+
+    def test_short_clips_are_mixed_too(self):
+        self.app.clip_seconds = 9
+        for slot in self.data.bank_data[0]:
+            slot['length'] = 9
+        self.plugin.config.update(mix_percent=100, shortest=5, longest=5)
+        self.run_for(5)
+        mixed = []
+        self.run_for(200, lambda: mixed.append(len(self.app.visible()) == 2))
+        self.assertGreater(sum(mixed) / len(mixed), 0.25)
 
     def test_mixes_fade_from_and_to_the_clip_left_on_screen(self):
         self.run_for(5)
@@ -176,6 +200,13 @@ class RandomMixTest(unittest.TestCase):
         self.run_for(0.2)
         self.assertIs(self.driver.current_player, chosen)
         self.run_for(5)
+        self.assertTrue(self.plugin.is_running)
+
+    def test_the_first_clip_plays_even_if_the_app_starts_slowly(self):
+        self.app.starts_listening_at = self.app.now + 6
+        self.run_for(10)
+        self.assertEqual(self.data.bank_data[0][0]['location'], self.app.clips['b']['location'])
+        self.assertTrue(self.app.visible())
         self.assertTrue(self.plugin.is_running)
 
     def test_it_waits_for_two_clips(self):

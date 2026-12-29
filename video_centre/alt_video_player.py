@@ -45,7 +45,7 @@ class AltVideoPlayer:
             self.end = self.total_length
         if (self.start is -1):
             self.start = 0
-        self.client.send_message("/player/{}/load".format(self.name[0]), [self.location, self.start / self.total_length, self.end / self.total_length, self.rate])
+        self.send_load_message()
         self.crop_length = self.end - self.start
         if 'show' in self.data.settings['sampler']['ON_LOAD']['value']:
             self.set_alpha_value(255)
@@ -57,6 +57,9 @@ class AltVideoPlayer:
         #  print(e)
         # self.message_handler.set_message('ERROR', 'load attempt fail')
         # return False
+
+    def send_load_message(self):
+        self.client.send_message("/player/{}/load".format(self.name[0]), [self.location, self.start / self.total_length, self.end / self.total_length, self.rate])
 
     def start_video(self):
         if 'play' in self.data.settings['sampler']['ON_START']['value']:

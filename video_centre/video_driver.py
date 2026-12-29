@@ -4,6 +4,7 @@ from video_centre.video_player import VideoPlayer
 
 class VideoDriver(object):
     MAX_LAYER = 254
+    RESEND_DELAY = 1000
 
     def __init__(self, root, osc_client, message_handler, data):
         self.root = root
@@ -52,6 +53,7 @@ class VideoDriver(object):
     def begin_playing(self):
         if self.current_player.try_load(self.get_next_layer_value()):
             self.in_first_load_cycle = True
+            self.root.after(self.RESEND_DELAY, self.resend_first_load)
             self.wait_for_first_load()
         else:
             print('load failed')
@@ -63,6 +65,13 @@ class VideoDriver(object):
                 self.start_video()
             else:
                 self.root.after(self.delay, self.wait_for_first_load)
+
+    def resend_first_load(self):
+        ######## conjur takes a few seconds to start and misses anything sent before that. it answers LOADING once it hears ########
+        player = self.current_player
+        if self.in_first_load_cycle and player.status == 'EMPTY' and player.location and isinstance(player, AltVideoPlayer):
+            player.send_load_message()
+            self.root.after(self.RESEND_DELAY, self.resend_first_load)
 
     def switch_players_and_start_video(self):
         self.in_first_load_cycle = False

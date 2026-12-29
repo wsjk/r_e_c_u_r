@@ -688,7 +688,8 @@ class Actions(object):
                 self.data.update_setting_value('system', 'DEV_MODE_RESET', 'off')
 
     def check_if_should_start_openframeworks(self):
-        if self.data.settings['video']['VIDEOPLAYER_BACKEND']['value'] != 'omxplayer':
+        is_running = self.openframeworks_process is not None and self.openframeworks_process.poll() is None
+        if self.data.settings['video']['VIDEOPLAYER_BACKEND']['value'] != 'omxplayer' and not is_running:
             with open("conjur.log", "w+") as out:
                 self.openframeworks_process = subprocess.Popen([self.data.PATH_TO_OPENFRAMEWORKS + 'apps/myApps/c_o_n_j_u_r/bin/c_o_n_j_u_r'], stdout=out)
                 print('conjur pid is {}'.format(self.openframeworks_process.pid))
