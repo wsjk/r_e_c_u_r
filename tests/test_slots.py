@@ -42,6 +42,7 @@ class SlotTest(unittest.TestCase):
             data.settings = data.default_settings = json.load(f)
         with open(ROOT + '/json_objects/keypad_action_mapping.json') as f:
             data.key_mappings = json.load(f)
+        data.clip_resolutions = mock.MagicMock()
         data.settings['sampler']['LOAD_NEXT']['value'] = 'consecutive'
         data.settings['sampler']['FUNC_GATED']['value'] = 'off'
         data.bank_number = data.selected_slot = 0

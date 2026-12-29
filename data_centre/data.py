@@ -10,6 +10,7 @@ from shutil import copyfile
 from omxplayer.player import OMXPlayer
 
 from data_centre import plugin_collection
+from data_centre.clip_resolutions import ClipResolutions
 
 
 class AsyncWrite(threading.Thread):
@@ -73,6 +74,8 @@ class Data(object):
 
         self.next_bankslot = '0-0'
         self.current_bankslot = '0-0'
+
+        self.clip_resolutions = ClipResolutions()
 
         ### state of the SLOTS page
         self.selected_slot = 0

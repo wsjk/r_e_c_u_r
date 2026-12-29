@@ -133,13 +133,14 @@ class Display(object):
 
         self.display_text.insert(END, '{} \n'.format(self.body_title))
 
-        self.display_text.insert(END, '{:>6} {:<17} {:>5} {:<5} {:<5} \n'.format(
-                '{}-slot'.format(self.data.bank_number), 'name', 'length', 'start', 'end'))
+        self.display_text.insert(END, '{:>6} {:<17} {:>5} {:<5} {:<5} {:>4}\n'.format(
+                '{}-slot'.format(self.data.bank_number), 'name', 'length', 'start', 'end', 'res'))
         for index, slot in enumerate(bank_data):
             name_without_extension = slot['name'].rsplit('.', 1)[0]
-            self.display_text.insert(END, '{:^6} {:<17} {:^5} {:>5} {:<5} \n'.format(
+            self.display_text.insert(END, '{:^6} {:<17} {:^5} {:>5} {:<5} {:>4}\n'.format(
                     index, name_without_extension[0:17], self.format_time_value(slot['length']),
-                    self.format_time_value(slot['start']), self.format_time_value(slot['end'])))
+                    self.format_time_value(slot['start']), self.format_time_value(slot['end']),
+                    self.data.clip_resolutions.get_label(slot['location'])))
             if index % 2:
                 self.display_text.tag_add("ZEBRA_STRIPE", self.ROW_OFFSET + index,
                                           self.ROW_OFFSET + self.SELECTOR_WIDTH + index)
@@ -162,7 +163,7 @@ class Display(object):
         column_name = 'path'
         if self.data.slot_to_replace:
             column_name = 'pick a clip for slot {}-{}'.format(*self.data.slot_to_replace)
-        self.display_text.insert(END, '{:40} {:5} \n'.format(column_name, 'slot'))
+        self.display_text.insert(END, '{:35} {:>4} {:5} \n'.format(column_name, 'res', 'slot'))
 
         number_of_browser_items = len(browser_list)
         for index in range(number_of_browser_items):
@@ -170,7 +171,8 @@ class Display(object):
                 break
             if index >= self.browser_menu.top_menu_index:
                 path = browser_list[index]
-                self.display_text.insert(END, '{:40} {:5} \n'.format(path['name'][0:38], path['slot']))
+                resolution = '' if path['slot'] == 'x' else self.data.clip_resolutions.get_label(path['path'])
+                self.display_text.insert(END, '{:35} {:>4} {:5} \n'.format(path['name'][0:35], resolution, path['slot']))
                 number_of_lines_displayed = number_of_lines_displayed + 1
 
         for index in range(self.browser_menu.top_menu_index + self.browser_menu.menu_height - number_of_browser_items):
