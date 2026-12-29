@@ -27,7 +27,7 @@ Changes are saved at once, but a clip that is already queued to play next still 
 
 ## Random mix
 
-`RandomMixPlugin` plays random clips from the current bank, sometimes one alone and sometimes two mixed. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. It needs at least two clips in the bank, shaders enabled, and either `ofxomxplayer` or `ofvideoplayer` as the backend.
+`RandomMixPlugin` plays random clips from the current bank, sometimes one alone and sometimes two mixed. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. It needs at least two clips in the bank and shaders enabled.
 
 Its settings are on the `RND_MIX` page: `<` `>` choose a row and `■` changes it.
 
@@ -67,11 +67,12 @@ It connects to `pi@raspberrypi.local`; set `RECUR_PI` to use another address.
 
 `VIDEOPLAYER_BACKEND`, in the `video` settings:
 
-| backend | shaders | notes |
-| --- | --- | --- |
-| `ofxomxplayer` | yes | decodes on the graphics chip, so it is by far the lightest. No reverse playback |
-| `ofvideoplayer` | yes | uses about a whole cpu core for one 720p clip. Can play in reverse |
-| `omxplayer` | no | the original player, a separate program. No shaders, detour or random mix |
+| backend | notes |
+| --- | --- |
+| `ofxomxplayer` | decodes on the graphics chip, so it is by far the lightest. No reverse playback |
+| `ofvideoplayer` | uses about a whole cpu core for one 720p clip. Can play in reverse |
+
+Both work with shaders, detour and random mix. The older `omxplayer` backend did not, and is no longer offered.
 
 With `ofxomxplayer` the cpu is so idle that the pi also slows its graphics chip, and 1080p clips drop to about 22 fps. [dotfiles/recur-performance.service](../dotfiles/recur-performance.service) keeps it at full speed:
 

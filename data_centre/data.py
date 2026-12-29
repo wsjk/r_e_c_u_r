@@ -107,6 +107,7 @@ class Data(object):
             self.settings = self._read_json(self.SETTINGS_JSON)
             self.settings['user_input'].setdefault('REMOTE_SERVER',
                                                    self.default_settings['user_input']['REMOTE_SERVER'])['value'] = 'disabled'  # remote server off at boot
+            self._drop_removed_backends()
 
         self.key_mappings = self._read_json(self.KEYPAD_MAPPING_JSON)
         self.osc_mappings = self._read_json(self.OSC_MAPPING_JSON)
@@ -344,6 +345,14 @@ class Data(object):
         self.settings[setting_folder][setting_name]['value'] = setting_value
         self._update_json(self.SETTINGS_JSON, self.settings)
         return self.settings[setting_folder][setting_name]
+
+    def _drop_removed_backends(self):
+        ######## saved settings keep their own list of options, so it can still have ones that are gone ########
+        default = self.default_settings['video']['VIDEOPLAYER_BACKEND']
+        saved = self.settings['video'].setdefault('VIDEOPLAYER_BACKEND', default)
+        saved['options'] = default['options']
+        if saved['value'] not in saved['options']:
+            saved['value'] = default['value']
 
     @classmethod
     def split_bankslot_number(cls, bankslot_number):

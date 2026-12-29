@@ -452,7 +452,6 @@
         "VIDEOPLAYER_BACKEND": {
             "action": "switch_video_backend",
             "options": [
-                "omxplayer",
                 "ofvideoplayer",
                 "ofxomxplayer"
             ],
