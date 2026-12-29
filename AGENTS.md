@@ -1,0 +1,66 @@
+# r_e_c_u_r: agent guide
+
+A video sampler for the Raspberry Pi 3B, played from a keypad, MIDI or OSC. This repo is the python/tkinter UI. The video itself is
+played by a separate program, [c_o_n_j_u_r](https://github.com/wsjk/c_o_n_j_u_r) (openFrameworks, C++).
+
+## Ground rules
+
+1. **It must run on a Pi 3B with Python 3.5**: no f-strings, no `capture_output`, no newer syntax.
+2. **Never block the tk thread.** Input, display and timing share it, so a slow call is visible as a stutter. Run slow work in a
+   thread and hand results back, as `data_centre/clip_resolutions.py` does.
+3. **Clips are heavy.** A Pi 3 mixes two 720p clips at 30 fps, but not a 1080p clip with another.
+4. **Saved user files are not in git**: `json_objects/settings.json`, `display_data.json`, `shader_bank_data.json`,
+   `enabled_plugins.json` and `plugins/*/*.json`. Old copies must keep loading, so give new settings a default and handle options that were removed
+   (`Data._drop_removed_backends`).
+5. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi.
+
+## How it fits together
+
+```
+keypad / MIDI / OSC / analog  ->  user_input/*  ->  action name from json_objects/*_action_mapping.json
+  ->  Actions.call_method_name()  ->  VideoDriver, Shaders, Data, plugins  ->  OSC  ->  c_o_n_j_u_r
+```
+
+| OSC port | Direction |
+| :--- | :--- |
+| 8000 | r_e_c_u_r to c_o_n_j_u_r: `/player/<a,b,c>/...`, `/shader/<0-2>/...`, `/capture/...`, `/detour/...` |
+| 9000 | c_o_n_j_u_r to r_e_c_u_r: player status and position. Mapped in `actions.py` |
+| 8080 | outside controllers to r_e_c_u_r, when `OSC_INPUT` is enabled |
+
+r_e_c_u_r starts c_o_n_j_u_r itself (`Actions.check_if_should_start_openframeworks`). Two running copies fight over these ports.
+
+| Area | Where |
+| :--- | :--- |
+| Startup and wiring | `r_e_c_u_r.py` |
+| Every action a control can trigger | `actions.py` |
+| Settings, banks, slots, pages, paths on the Pi | `data_centre/data.py` |
+| Page layout / browser, settings and plugin menus | `display_centre/display.py` / `display_centre/menu.py` |
+| Which clip plays next | `video_centre/video_driver.py` |
+| One player, over OSC | `video_centre/alt_video_player.py` (`video_player.py` is the old omxplayer one, no longer offered) |
+| Shader layers | `video_centre/shaders.py`; the shaders are in `Shaders/<number of inputs>-input/` |
+| Plugin base classes | `data_centre/plugin_collection.py` |
+
+## Recipes
+
+**Add an action and a key.** Add a method to `Actions`, then its name to `json_objects/keypad_action_mapping.json` as
+`{key: {page: [action, action with FN]}}`. `DEFAULT` is used where the page has no entry. Do the same in the MIDI and OSC mappings where it
+makes sense, and update `DEFAULT_CONTROLS.txt`. `dotfiles/generate-list-actions.sh` prints a new `ACTIONS.md`.
+
+**Add a setting.** Add it to `json_objects/settings_default.json` with `options`, `value` and `action` (an `Actions` method name or
+null). An existing `settings.json` won't have it, so read it with a default.
+
+**Add a page.** Add `[title, control mode]` to `Data.get_display_modes_list` and draw it in `display.py`. Pages are numbered by position,
+so add new ones near the end. `SLOTS` stays last because it is one step back from the sampler.
+
+**Add a plugin.** Subclass the classes you need from `plugin_collection.py` in `plugins/`: `ActionsPlugin` for actions, `DisplayPlugin`
+for a page, `SequencePlugin` for timing. `plugins/RandomMixPlugin.py` is a full example. Plugins show only when `USE_PLUGINS` is enabled.
+
+**Test.** `tests/test_slots.py` shows how to mock the Pi-only modules and build a `Data` on a temporary folder.
+
+## On the Pi
+
+Use the `recur-hw-test` skill if it is installed: it deploys, builds, benchmarks and rolls back over SSH. User docs for slots, random mix and 720p clips are in
+[docs/slots_random_mix_and_720p.md](docs/slots_random_mix_and_720p.md); update them when behaviour changes.
+
+This is a fork of [cyberboy666/r_e_c_u_r](https://github.com/cyberboy666/r_e_c_u_r). Open pull requests against the fork, not upstream:
+`gh pr create -R wsjk/r_e_c_u_r`.
