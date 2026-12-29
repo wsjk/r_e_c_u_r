@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Make 720p copies of video clips for r_e_c_u_r on a Raspberry Pi 3B.
+
+  recur720 CLIP_OR_FOLDER...   convert clips on this Mac, then copy them to the Pi's USB drive
+  recur720 --pi                convert the clips already on the Pi's USB drive
+
+Copies go in a "720p" folder that mirrors the original folders, with _720p added to
+their names. Originals are never changed. Clips that are already 720p or smaller, or already converted, are skipped.
+"""
+import argparse
+import hashlib
+import json
+import os
+import shlex
+import subprocess
+import sys
+import tempfile
+
+PI = os.environ.get("RECUR_PI", "pi@raspberrypi.local")
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", PI]
+VIDEO = (".mp4", ".mov", ".m4v", ".mkv", ".avi")
+OUT = "720p"
+FIT = ("scale=w='if(gte(iw,ih),1280,720)':h='if(gte(iw,ih),720,1280)'"
+       ":force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,setsar=1")
+
+
+def pi(command, **kw):
+    return subprocess.run(SSH + [command], check=True, stdout=subprocess.PIPE, **kw).stdout
+
+
+def pi_drive():
+    drives = pi("for d in /media/pi/*/; do mountpoint -q \"$d\" && echo \"$d\"; done; true").decode().split("\n")
+    drives = [d.rstrip("/") for d in drives if d]
+    if len(drives) != 1:
+        sys.exit("Expected one USB drive on the Pi, found %d." % len(drives))
+    return drives[0]
+
+
+def info(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-of", "json", path],
+                         check=True, stdout=subprocess.PIPE).stdout
+    streams = json.loads(out)["streams"]
+    video = next(s for s in streams if s["codec_type"] == "video")
+    audio = next((s for s in streams if s["codec_type"] == "audio"), None)
+    top, bottom = video["r_frame_rate"].split("/")
+    return video["width"], video["height"], float(top) / float(bottom), audio and audio["codec_name"]
+
+
+def too_big(width, height):
+    return max(width, height) > 1280 or min(width, height) > 720
+
+
+def convert(source, target):
+    _, _, fps, audio = info(source)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    partial = target + ".partial.mp4"
+    # a keyframe every half second lets start points land close to where they were set
+    command = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", source, "-map", "0:v:0", "-map", "0:a:0?",
+               "-vf", FIT + (",fps=30" if fps > 31 else ""), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+               "-maxrate", "12M", "-bufsize", "12M", "-profile:v", "high", "-level", "4.0", "-pix_fmt", "yuv420p",
+               "-force_key_frames", "expr:gte(t,n_forced*0.5)", "-movflags", "+faststart"]
+    command += ["-c:a", "copy"] if audio == "aac" else ["-c:a", "aac", "-b:a", "192k"]
+    subprocess.run(command + [partial], check=True)
+    os.replace(partial, target)
+
+
+def send(path, remote):
+    """Copy to the Pi under a temporary name, and keep it only if the contents match."""
+    with open(path, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    r, part = shlex.quote(remote), shlex.quote(remote + ".partial")
+    with open(path, "rb") as f:
+        pi("mkdir -p %s && cat > %s && sync %s && echo '%s  '%s | sha256sum -c --quiet && mv -n %s %s" %
+           (shlex.quote(os.path.dirname(remote)), part, part, digest, part, part, r), stdin=f)
+
+
+def output_name(relative):
+    return os.path.join(OUT, os.path.splitext(relative)[0] + "_720p.mp4")
+
+
+def report(name, target):
+    width, height, fps, _ = info(target)
+    print("done     %s  %dx%d  %.4g fps  %.1f MB" % (name, width, height, fps, os.path.getsize(target) / 1e6), flush=True)
+
+
+def convert_pi():
+    drive = pi_drive()
+    listing = pi("cd %s && find . -type f -not -path './.*' -not -name '._*' -print0" % shlex.quote(drive))
+    files = sorted(f[2:] for f in listing.decode().split("\0") if f)
+    have = set(files)
+    clips = [f for f in files if f.lower().endswith(VIDEO) and not f.startswith(OUT + "/")]
+    failed = 0
+    for relative in clips:
+        target = output_name(relative)
+        if target in have:
+            print("skipped  %s  (already converted)" % relative, flush=True)
+            continue
+        remote = os.path.join(drive, relative)
+        try:
+            size = pi("ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 %s"
+                      % shlex.quote(remote), stdin=subprocess.DEVNULL).decode().split("\n")[0].split(",")
+            if not too_big(int(size[0]), int(size[1])):
+                print("skipped  %s  (already 720p or smaller)" % relative, flush=True)
+                continue
+            with tempfile.TemporaryDirectory() as tmp:
+                source = os.path.join(tmp, "in" + os.path.splitext(relative)[1])
+                with open(source, "wb") as f:
+                    subprocess.run(SSH + ["cat " + shlex.quote(remote)], check=True, stdin=subprocess.DEVNULL, stdout=f)
+                made = os.path.join(tmp, target)
+                convert(source, made)
+                send(made, os.path.join(drive, target))
+                report(relative, made)
+        except (subprocess.CalledProcessError, StopIteration, ValueError) as error:
+            failed += 1
+            print("FAILED   %s  (%s)" % (relative, error), flush=True)
+    return failed
+
+
+def local_clips(paths):
+    """Yields (folder the 720p folder goes in, clip path relative to it)."""
+    for path in paths:
+        path = os.path.abspath(path)
+        if os.path.isfile(path):
+            yield os.path.dirname(path), os.path.basename(path)
+            continue
+        if not os.path.isdir(path):
+            sys.exit("Not found: " + path)
+        for folder, names, files in os.walk(path):
+            names[:] = sorted(n for n in names if n != OUT and not n.startswith("."))
+            for name in sorted(files):
+                if name.lower().endswith(VIDEO) and not name.startswith("."):
+                    yield path, os.path.relpath(os.path.join(folder, name), path)
+
+
+def convert_local(paths):
+    try:
+        drive = pi_drive()
+    except (subprocess.CalledProcessError, SystemExit):
+        drive = None
+        print("Can not reach a USB drive on the Pi. Converting only; run again later to copy.")
+    failed = 0
+    for base, relative in local_clips(paths):
+        target = os.path.join(base, output_name(relative))
+        try:
+            if os.path.exists(target):
+                print("skipped  %s  (already converted)" % relative, flush=True)
+            elif not too_big(*info(os.path.join(base, relative))[:2]):
+                print("skipped  %s  (already 720p or smaller)" % relative, flush=True)
+                continue
+            else:
+                convert(os.path.join(base, relative), target)
+                report(relative, target)
+            if drive:
+                remote = os.path.join(drive, output_name(relative))
+                if subprocess.run(SSH + ["test -e " + shlex.quote(remote)], stdin=subprocess.DEVNULL).returncode == 0:
+                    print("on Pi    %s  (a clip with this name is already there, left alone)" % relative, flush=True)
+                else:
+                    send(target, remote)
+                    print("copied   %s" % relative, flush=True)
+        except (subprocess.CalledProcessError, StopIteration, ValueError) as error:
+            failed += 1
+            print("FAILED   %s  (%s)" % (relative, error), flush=True)
+    return failed
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pi", action="store_true", help="convert the clips on the Pi's USB drive")
+    parser.add_argument("paths", nargs="*", metavar="CLIP_OR_FOLDER")
+    options = parser.parse_args()
+    if options.pi == bool(options.paths):
+        parser.error("give clips or folders, or --pi on its own")
+    failures = convert_pi() if options.pi else convert_local(options.paths)
+    sys.exit("%d clip(s) failed." % failures if failures else 0)

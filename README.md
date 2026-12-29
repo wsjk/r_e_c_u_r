@@ -15,7 +15,7 @@ __r_e_c_u_r__ is an embedded python/openframeworks application on _raspberry pi3
 - seamlessly loop video through rpi's HDMI or composite out
 - intuitively _browse_ video files from external and internal disk and map them into __r_e_c_u_r__
 - load and trigger video samples from numbered slots in the _sampler_ bank
-- reorder, replace or clear single slots on the _slots_ page (one page back from the sampler: `FN` then `DISP`). `<` `>` choose a slot, `■` picks its clip up so `<` `>` move it, `[` replaces it with a clip from the browser and `]` clears it
+- reorder, replace or clear single slots, let it mix random clips, and see which clips are light enough to mix: [slots, random mix and 720p clips](docs/slots_random_mix_and_720p.md)
 - dynamically set and clear the start/end points of each sample as it plays
 - control and sequence all inputs and more with midi-usb
 - many sampler modes for varied playback including: repeat, one-shot, gated, random, fixed-length, random-start and more 

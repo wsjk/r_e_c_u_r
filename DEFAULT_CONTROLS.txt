@@ -64,6 +64,7 @@
 | control_change 42     | LENGTH_SET    | record_fixed_length | |
 | control_change 42     | NAV_BROWSER   | enter_on_browser_selection | |
 | control_change 42     | NAV_SLOTS	| toggle_hold_selected_slot | |
+| control_change 42     | NAV_RMIX	| change_random_mix_setting | |
 | control_change 42     | NAV_DETOUR    | toggle_detour_play | |
 | control_change 42     | NAV_LFO       | toggle_lfo_active | |
 | control_change 42     | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -79,6 +80,7 @@
 | control_change 43     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 43     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
 | control_change 43     | NAV_SLOTS	| move_slot_selection_up | |
+| control_change 43     | NAV_RMIX	| select_previous_random_mix_setting | |
 | control_change 43     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | control_change 43     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | control_change 43     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -90,6 +92,7 @@
 | control_change 44     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 44     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
 | control_change 44     | NAV_SLOTS	| move_slot_selection_down | |
+| control_change 44     | NAV_RMIX	| select_next_random_mix_setting | |
 | control_change 44     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | control_change 44     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | control_change 44     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -115,6 +118,7 @@
 | control_change 58     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 58     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
 | control_change 58     | NAV_SLOTS	| move_slot_selection_up | |
+| control_change 58     | NAV_RMIX	| select_previous_random_mix_setting | |
 | control_change 58     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | control_change 58     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | control_change 58     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -126,6 +130,7 @@
 | control_change 59     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 59     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
 | control_change 59     | NAV_SLOTS	| move_slot_selection_down | |
+| control_change 59     | NAV_RMIX	| select_next_random_mix_setting | |
 | control_change 59     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | control_change 59     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | control_change 59     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -166,6 +171,7 @@
 | note_on 36    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 36    | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
 | note_on 36    | NAV_SLOTS	| move_slot_selection_up | |
+| note_on 36    | NAV_RMIX	| select_previous_random_mix_setting | |
 | note_on 36    | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | note_on 36    | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | note_on 36    | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -177,6 +183,7 @@
 | note_on 37    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 37    | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
 | note_on 37    | NAV_SLOTS	| move_slot_selection_down | |
+| note_on 37    | NAV_RMIX	| select_next_random_mix_setting | |
 | note_on 37    | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | note_on 37    | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | note_on 37    | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -188,6 +195,7 @@
 | note_on 38    | LENGTH_SET    | record_fixed_length | |
 | note_on 38    | NAV_BROWSER   | enter_on_browser_selection | |
 | note_on 38    | NAV_SLOTS	| toggle_hold_selected_slot | |
+| note_on 38    | NAV_RMIX	| change_random_mix_setting | |
 | note_on 38    | NAV_DETOUR    | toggle_detour_play | |
 | note_on 38    | NAV_LFO       | toggle_lfo_active | |
 | note_on 38    | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -247,6 +255,7 @@
 | note_on 72    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 72    | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
 | note_on 72    | NAV_SLOTS	| move_slot_selection_up | |
+| note_on 72    | NAV_RMIX	| select_previous_random_mix_setting | |
 | note_on 72    | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | note_on 72    | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | note_on 72    | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -258,6 +267,7 @@
 | note_on 73    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 73    | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
 | note_on 73    | NAV_SLOTS	| move_slot_selection_down | |
+| note_on 73    | NAV_RMIX	| select_next_random_mix_setting | |
 | note_on 73    | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | note_on 73    | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | note_on 73    | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -269,6 +279,7 @@
 | note_on 74    | LENGTH_SET    | record_fixed_length | |
 | note_on 74    | NAV_BROWSER   | enter_on_browser_selection | |
 | note_on 74    | NAV_SLOTS	| toggle_hold_selected_slot | |
+| note_on 74    | NAV_RMIX	| change_random_mix_setting | |
 | note_on 74    | NAV_DETOUR    | toggle_detour_play | |
 | note_on 74    | NAV_LFO       | toggle_lfo_active | |
 | note_on 74    | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -377,6 +388,7 @@
 | a     | LENGTH_SET    | return_to_default_control_mode | |
 | a     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
 | a     | NAV_SLOTS	| move_slot_selection_up | |
+| a     | NAV_RMIX	| select_previous_random_mix_setting | |
 | a     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | a     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | a     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -388,6 +400,7 @@
 | b     | LENGTH_SET    | return_to_default_control_mode | |
 | b     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
 | b     | NAV_SLOTS	| move_slot_selection_down | |
+| b     | NAV_RMIX	| select_next_random_mix_setting | |
 | b     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | b     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | b     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -399,6 +412,7 @@
 | c     | LENGTH_SET    | record_fixed_length | |
 | c     | NAV_BROWSER   | enter_on_browser_selection | |
 | c     | NAV_SLOTS	| toggle_hold_selected_slot | |
+| c     | NAV_RMIX	| change_random_mix_setting | |
 | c     | NAV_DETOUR    | toggle_detour_play | |
 | c     | NAV_LFO       | toggle_lfo_active | |
 | c     | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -527,6 +541,7 @@
 | a     | LENGTH_SET    | return_to_default_control_mode | |
 | a     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
 | a     | NAV_SLOTS	| move_slot_selection_up | |
+| a     | NAV_RMIX	| select_previous_random_mix_setting | |
 | a     | NAV_LFO       | select_previous_lfo | decrease_lfo_speed | |
 | a     | NAV_MOD       | previous_shader_layer | |
 | a     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
@@ -541,6 +556,7 @@
 | b     | LENGTH_SET    | return_to_default_control_mode | |
 | b     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
 | b     | NAV_SLOTS	| move_slot_selection_down | |
+| b     | NAV_RMIX	| select_next_random_mix_setting | |
 | b     | NAV_LFO       | select_next_lfo | increase_lfo_speed | |
 | b     | NAV_MOD       | next_shader_layer | |
 | b     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
@@ -555,6 +571,7 @@
 | c     | LENGTH_SET    | record_fixed_length | |
 | c     | NAV_BROWSER   | enter_on_browser_selection | |
 | c     | NAV_SLOTS	| toggle_hold_selected_slot | |
+| c     | NAV_RMIX	| change_random_mix_setting | |
 | c     | NAV_DETOUR    | toggle_detour_play | |
 | c     | NAV_LFO       | toggle_lfo_active | |
 | c     | NAV_PLUGINS   | enter_on_plugins_selection | |

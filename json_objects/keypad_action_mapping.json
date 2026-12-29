@@ -1,6 +1,7 @@
 {
 	"a": {
 		"NAV_SLOTS": ["move_slot_selection_up"],
+		"NAV_RMIX": ["select_previous_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_up", "move_browser_selection_page_up"],
 		"DEFAULT": ["seek_back_on_player", "decrease_speed"],
 		"NAV_SETTINGS": ["move_settings_selection_up", "move_settings_selection_page_up"],
@@ -17,6 +18,7 @@
 	},
 	"b": {
 		"NAV_SLOTS": ["move_slot_selection_down"],
+		"NAV_RMIX": ["select_next_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_down", "move_browser_selection_page_down"],
 		"DEFAULT": ["seek_forward_on_player", "increase_speed"],
 		"NAV_SETTINGS": ["move_settings_selection_down", "move_settings_selection_page_down"],
@@ -33,6 +35,7 @@
 	},
 	"c": {
 		"NAV_SLOTS": ["toggle_hold_selected_slot"],
+		"NAV_RMIX": ["change_random_mix_setting"],
 		"NAV_BROWSER": ["enter_on_browser_selection"],
 		"DEFAULT": ["toggle_action_on_player","toggle_show_on_player"],
 		"NAV_SETTINGS": ["enter_on_settings_selection"],

@@ -142,6 +142,26 @@ class VideoDriver(object):
             self.current_player = VideoPlayer(self.root, self.message_handler, self.data, 'b.b')
             self.next_player = VideoPlayer(self.root, self.message_handler, self.data, 'c.c')
 
+    def is_cycling(self):
+        return self.in_first_load_cycle or self.in_current_playing_cycle or self.in_next_load_cycle or self.in_parallel_cycle
+
+    def pause_cycle(self):
+        ######## lets a plugin run the current and next player itself, until resume_cycle ########
+        self.in_first_load_cycle = False
+        self.in_current_playing_cycle = False
+        self.in_next_load_cycle = False
+        self.in_parallel_cycle = False
+
+    def resume_cycle(self):
+        ######## carries on from the clip that is playing now ########
+        if self.current_player.status not in ('PLAYING', 'PAUSED'):
+            self.begin_playing()
+            return
+        self.next_player.reload(self.get_next_layer_value())
+        self.next_player.status = 'LOADING'
+        self.in_current_playing_cycle = True
+        self.wait_for_next_cycle()
+
     def renumber_players(self, changes):
         ######## keeps each player tied to its clip when slots change. '*-*' means it has no slot ########
         for player in [self.last_player, self.current_player, self.next_player]:

@@ -82,6 +82,7 @@
 
 	"note_on 72": {
 		"NAV_SLOTS": ["move_slot_selection_up"],
+		"NAV_RMIX": ["select_previous_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_up", "move_browser_selection_page_up"],
 		"DEFAULT": ["seek_back_on_player", "decrease_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_up", "move_settings_selection_page_up"],
@@ -95,6 +96,7 @@
 	},
 	"note_on 73": {
 		"NAV_SLOTS": ["move_slot_selection_down"],
+		"NAV_RMIX": ["select_next_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_down", "move_browser_selection_page_down"],
 		"DEFAULT": ["seek_forward_on_player", "increase_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_down", "move_settings_selection_page_down"],
@@ -108,6 +110,7 @@
     },
 	"note_on 74": {
 		"NAV_SLOTS": ["toggle_hold_selected_slot"],
+		"NAV_RMIX": ["change_random_mix_setting"],
 		"NAV_BROWSER": ["enter_on_browser_selection"],
 		"DEFAULT": ["toggle_action_on_player","toggle_show_on_player"],
 		"NAV_SETTINGS": ["enter_on_settings_selection"],
@@ -200,6 +203,7 @@
     },
     "note_on 36": {
 		"NAV_SLOTS": ["move_slot_selection_up"],
+		"NAV_RMIX": ["select_previous_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_up", "move_browser_selection_page_up"],
 		"DEFAULT": ["seek_back_on_player", "decrease_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_up", "move_settings_selection_page_up"],
@@ -213,6 +217,7 @@
 	},
 	"note_on 37": {
 		"NAV_SLOTS": ["move_slot_selection_down"],
+		"NAV_RMIX": ["select_next_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_down", "move_browser_selection_page_down"],
 		"DEFAULT": ["seek_forward_on_player", "increase_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_down", "move_settings_selection_page_down"],
@@ -227,6 +232,7 @@
 	},
 	"note_on 38": {
 		"NAV_SLOTS": ["toggle_hold_selected_slot"],
+		"NAV_RMIX": ["change_random_mix_setting"],
 		"NAV_BROWSER": ["enter_on_browser_selection"],
 		"DEFAULT": ["toggle_action_on_player","toggle_show_on_player"],
 		"NAV_SETTINGS": ["enter_on_settings_selection"],
@@ -320,6 +326,7 @@
 
 	"control_change 58": {
 		"NAV_SLOTS": ["move_slot_selection_up"],
+		"NAV_RMIX": ["select_previous_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_up", "move_browser_selection_page_up"],
 		"DEFAULT": ["seek_back_on_player", "decrease_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_up", "move_settings_selection_page_up"],
@@ -333,6 +340,7 @@
 	},
 	"control_change 59": {
 		"NAV_SLOTS": ["move_slot_selection_down"],
+		"NAV_RMIX": ["select_next_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_down", "move_browser_selection_page_down"],
 		"DEFAULT": ["seek_forward_on_player", "increase_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_down", "move_settings_selection_page_down"],
@@ -346,6 +354,7 @@
     },
 	"control_change 43": {
 		"NAV_SLOTS": ["move_slot_selection_up"],
+		"NAV_RMIX": ["select_previous_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_up", "move_browser_selection_page_up"],
 		"DEFAULT": ["seek_back_on_player", "decrease_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_up", "move_settings_selection_page_up"],
@@ -359,6 +368,7 @@
 	},
 	"control_change 44": {
 		"NAV_SLOTS": ["move_slot_selection_down"],
+		"NAV_RMIX": ["select_next_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_down", "move_browser_selection_page_down"],
 		"DEFAULT": ["seek_forward_on_player", "increase_seek_time"],
 		"NAV_SETTINGS": ["move_settings_selection_down", "move_settings_selection_page_down"],
@@ -372,6 +382,7 @@
     },
 	"control_change 42": {
 		"NAV_SLOTS": ["toggle_hold_selected_slot"],
+		"NAV_RMIX": ["change_random_mix_setting"],
 		"NAV_BROWSER": ["enter_on_browser_selection"],
 		"DEFAULT": ["toggle_action_on_player","toggle_show_on_player"],
 		"NAV_SETTINGS": ["enter_on_settings_selection"],
