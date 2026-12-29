@@ -26,7 +26,7 @@ class Shaders(object):
 
         self.selected_status_list = ['-', '-', '-']  ## going to try using symbols for this : '-' means empty, '▶' means running, '■' means not running, '!' means error
         self.selected_param_list = [[0.0, 0.0, 0.0, 0.0] for i in range(3)]
-        self.selected_speed_list = [1.0, 1.0, 1.0]
+        self.selected_speed_list = [0.75, 0.75, 0.75]  # conjur starts at normal speed, which is 0.75 (0 is -2x, 1 is 2x)
 
         self.selected_modulation_slot = 0
         # self.modulation_level = [[[0.0,0.0,0.0,0.0] for i in range(4)] for i in range(3)]
@@ -291,5 +291,8 @@ class Shaders(object):
         self.set_speed_layer_to_amount(layer, amount)
 
     def set_speed_layer_to_amount(self, layer, amount):
-        self.osc_client.send_message("/shader/{}/speed".format(str(layer)), amount)
+        self.send_speed_layer_amount_message(layer, amount)
         self.selected_speed_list[layer] = amount
+
+    def send_speed_layer_amount_message(self, layer, amount):
+        self.osc_client.send_message("/shader/{}/speed".format(str(layer)), amount)

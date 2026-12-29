@@ -540,6 +540,10 @@ class Actions(object):
         self.video_driver.osc_client.send_message("/detour/set_end", amount)
 
     def set_detour_mix_continuous(self, amount):
+        self.data.detour_mix = amount
+        self.send_detour_mix(amount)
+
+    def send_detour_mix(self, amount):
         self.video_driver.osc_client.send_message("/detour/set_mix", amount)
 
     def receive_detour_info(self, unused_addr, position, start, end, size, speed, mix, memory_full):

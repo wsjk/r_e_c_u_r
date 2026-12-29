@@ -46,7 +46,7 @@
         "CONFIRM": ["perform_confirm_action"],
         "NAV_DETOUR": ["toggle_detour_play"],
         "PLAY_SHADER": ["toggle_shaders", "toggle_shader_speed"],
-		"NAV_LFO": ["toggle_lfo_active"],
+		"NAV_LFO": ["toggle_lfo_active", "select_next_lfo_wave"],
 		"NAV_SND": ["toggle_sound_react_active"],
 		"NAV_WJMX": ["wj_toggle_active"],
 		"NAV_QKSH": ["switch_to_current_preset","store_current_preset"]

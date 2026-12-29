@@ -1,4 +1,6 @@
 import math
+import random
+from statistics import mean
 
 from data_centre.plugin_collection import ActionsPlugin, AutomationSourcePlugin, DisplayPlugin, SequencePlugin
 
@@ -16,11 +18,16 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
 
     # for keeping track of LFO levels
     level = [0.0] * MAX_LFOS
-    speed = 0.5
+    speeds = [0.5] * MAX_LFOS  # waves per second, negative runs backwards
 
     # each LFO drives the modulation slot of the same number. which shader params a slot moves, and how far,
     # is kept in shaders.modulation_level, so targets chosen here and levels set over MIDI/OSC are the same thing
-    TARGETS = [None] + [(layer, param) for layer in range(3) for param in range(4)]
+    # the rest of the targets are not shader params, so this plugin moves them itself
+    OTHER_TARGETS = ['speed_0', 'speed_1', 'speed_2', 'detour_mix']
+    TARGETS = [None] + [(layer, param) for layer in range(3) for param in range(4)] + OTHER_TARGETS
+
+    DEPTH = 0.5  # half the range each way, so a full swing around the middle just fits without being cut off
+    SPEED_INTERVAL = 0.1  # s between shader speed messages: conjur logs each one, and small steps in speed can't be seen
 
     frequency = 40  # ms between updates: the default of 100 is visibly steppy
 
@@ -34,7 +41,17 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
         self.presets = self.load_presets()
         self.level = self.presets.get('levels', [0.0] * self.MAX_LFOS).copy()
         self.active = self.presets.get('active', False)
-        self.set_lfo_speed_direct(self.presets.get('speed', self.speed))
+        # files from before each LFO had its own speed have one 'speed'
+        self.recall_speeds(self.presets)
+        self.formula = [saved if saved in self.WAVES else default
+                        for saved, default in zip(self.presets.get('waves', self.formula), self.formula)]
+        self.other_target = [saved if saved in self.OTHER_TARGETS else None
+                             for saved in self.presets.get('other_targets', [None] * self.MAX_LFOS)]
+        self.last_lfo_value = [None] * self.MAX_LFOS
+        self.positions = [0.0] * self.MAX_LFOS
+        self.random_from = [0.5] * self.MAX_LFOS
+        self.random_to = [random.random() for _ in range(self.MAX_LFOS)]
+        self.last_speed_time = 0
 
         self.pc.shaders.root.after(1000, self.start_plugin)
 
@@ -55,7 +72,9 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
     def save_presets(self):
         # for cmd,struct in self.commands.items():
         #    self.presets.setdefault('modulation_levels',{})[cmd] = struct.get('modulation',[{},{},{},{}])
-        self.pc.update_json(self.PRESET_FILE_NAME, {'levels': self.level.copy(), 'active': self.active, 'speed': self.speed})
+        self.pc.update_json(self.PRESET_FILE_NAME, {
+            'levels': self.level.copy(), 'active': self.active, 'speeds': self.speeds.copy(),
+            'waves': self.formula.copy(), 'other_targets': self.other_target.copy()})
 
     # DisplayPlugin methods
     def get_display_modes(self):
@@ -65,25 +84,25 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
         from tkinter import END
         # super(DisplayPlugin).show_plugin(display, display_mode)
         display.display_text.insert(END, '{} \n'.format(display.body_title))
-        display.display_text.insert(END, "LFOModulation is ")
-
-        display.display_text.insert(END, "ACTIVE" if self.active else "not active")
-
-        display.display_text.insert(END, "\tSpeed: {:4.1f}% {}\n\n".format(self.speed * 100, display.get_speed_indicator(self.speed / 2.0, convert=False)))
-
-        for lfo, value in enumerate(self.level):
-            display.display_text.insert(END, "*" if self.selected_lfo == lfo else " ")
-            display.display_text.insert(END, "lfo {} level: {:4.2f}% {}\t".format(lfo, value * 100, display.get_bar(value)))
-            display.display_text.insert(END, "{}\t{}\n".format(self.last_lfo_status[lfo], display.get_bar(self.last_lfo_value[lfo])))
-            display.display_text.insert(END, "\tmoves %s\t%s\n" % (self.get_target_label(lfo), self.formula[lfo]))
-
-        display.display_text.insert(END, "<> lfo  [] level  FN+<> speed  FN+[] target\n")
+        # the page has room for 12 lines of 47
+        display.display_text.insert(END, "LFOs are {}\n".format("ACTIVE" if self.active else "not active"))
+        display.display_text.insert(END, "<> lfo   [] swing   \u25a0 start/stop\n")
+        for lfo, level in enumerate(self.level):
+            selector = "*" if self.selected_lfo == lfo else " "
+            display.display_text.insert(END, "{}{} {:<20} {}\n".format(
+                    selector, lfo, self.get_target_label(lfo), self.WAVES[self.formula[lfo]]))
+            value = self.last_lfo_value[lfo]
+            display.display_text.insert(END, "   swing {:>3.0f}%{} speed {:>4.0f}%{} out {}\n".format(
+                    level * 100, display.get_bar(level),
+                    self.speeds[lfo] * 100, display.get_speed_indicator(self.speeds[lfo] / 2.0, convert=False),
+                    "-" if value is None else "{:>3.0f}%{}".format(value * 100, display.get_bar(value))))
+        display.display_text.insert(END, "FN+ <> speed   [] what it moves   \u25a0 wave\n")
 
     # AutomationSourcePlugin methods
     # methods/vars for AutomationSourcePlugin
     # a lot of the nitty-gritty handled in parent class, these are for interfacing to the plugin
     def get_frame_data(self):
-        diff = {'levels': self.level.copy(), 'speed': self.speed, 'active': self.active}
+        diff = {'levels': self.level.copy(), 'speeds': self.speeds.copy(), 'active': self.active}
         # self.last_record = {}
         # print(">>> reporting frame data for rec\n\t%s" % diff)
         return diff
@@ -97,8 +116,14 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
                 self.set_lfo_modulation_level(slot, level)
         if data.get('active') is not None:
             self.set_active(data.get('active'))
-        if data.get('speed') is not None:
-            self.set_lfo_speed_direct(data.get('speed'))
+        self.recall_speeds(data)
+
+    def recall_speeds(self, data):
+        if data.get('speeds') is not None:
+            for lfo, speed in enumerate(data.get('speeds')):
+                self.set_lfo_speed_direct(speed, lfo)
+        elif data.get('speed') is not None:
+            self.set_all_lfo_speeds(data.get('speed'))
 
     def get_frame_summary(self, data):
         line = ""
@@ -109,8 +134,8 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             line += "] "
         if data.get('active') is not None:
             line += "active " if data.get('active') else 'inactive '
-        if data.get('speed') is not None:
-            line += self.pc.display.get_speed_indicator(data.get('speed'))
+        for speed in data.get('speeds') or [data[key] for key in ['speed'] if data.get(key) is not None]:
+            line += self.pc.display.get_speed_indicator(speed / 2.0, convert=False)
         # print ("returning %s from %s" %(line, data))
         return line
 
@@ -120,7 +145,8 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
         return [
             (r"^set_lfo_modulation_([0-3])_level$", self.set_lfo_modulation_level),
             (r"^toggle_lfo_active$", self.toggle_lfo_active),
-            (r"^set_lfo_speed", self.set_lfo_speed),
+            (r"^set_lfo_speed$", self.set_lfo_speed),
+            (r"^set_lfo_([0-3])_speed$", self.set_one_lfo_speed),
             (r"^select_lfo$", self.select_lfo),
             (r"^select_previous_lfo$", self.select_previous_lfo),
             (r"^select_next_lfo$", self.select_next_lfo),
@@ -132,7 +158,7 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             (r"^decrease_lfo_speed", self.decrease_lfo_speed),
             (r"^select_next_lfo_target$", self.select_next_lfo_target),
             (r"^select_previous_lfo_target$", self.select_previous_lfo_target),
-            # TODO: changing formulas and LFO modes
+            (r"^select_next_lfo_wave$", self.select_next_lfo_wave),
         ]
 
     def set_lfo_modulation_level(self, slot, value):
@@ -145,14 +171,19 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
         self.level[slot] = value
 
     def set_lfo_speed(self, speed):
-        self.set_lfo_speed_direct(-4 * (0.5 - (speed)))
+        # one knob for all of them
+        self.set_all_lfo_speeds(-4 * (0.5 - speed))
 
-    def set_lfo_speed_direct(self, speed):
-        self.speed = speed
-        if self.speed < -2.0:
-            self.speed = -2.0
-        if self.speed > 2.0:
-            self.speed = 2.0
+    def set_one_lfo_speed(self, lfo, speed):
+        self.set_lfo_speed_direct(-4 * (0.5 - speed), lfo)
+
+    def set_all_lfo_speeds(self, speed):
+        for lfo in range(self.MAX_LFOS):
+            self.set_lfo_speed_direct(speed, lfo)
+
+    def set_lfo_speed_direct(self, speed, lfo):
+        # a new list each time: the class one and recorded frames must not change
+        self.speeds = self.speeds[:lfo] + [max(-2.0, min(2.0, speed))] + self.speeds[lfo + 1:]
 
     def toggle_lfo_active(self):
         self.set_active(not self.active)
@@ -168,7 +199,9 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
     def release_param(self, lfo):
         # 0.5 is the middle of the wave: puts the params back where their knobs are
         self.pc.shaders.modulate_param_to_amount(lfo, 0.5)
-        self.last_lfo_value[lfo] = self.last_lfo_status[lfo] = None
+        self.last_lfo_value[lfo] = None
+        if self.other_target[lfo] is not None:
+            self.send_other_target(self.other_target[lfo], self.get_other_target_base(self.other_target[lfo]))
 
     def release_params(self):
         for lfo in range(self.MAX_LFOS):
@@ -177,23 +210,55 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
 
     def get_targets(self, lfo):
         levels = self.pc.shaders.modulation_level
-        return [t for t in self.TARGETS if t is not None and levels[t[0]][t[1]][lfo] != 0]
+        targets = [(layer, param) for layer in range(3) for param in range(4) if levels[layer][param][lfo] != 0]
+        return targets + ([self.other_target[lfo]] if self.other_target[lfo] is not None else [])
 
     def get_target_label(self, lfo):
         targets = self.get_targets(lfo)
         if not targets:
             return "nothing"
         if len(targets) > 1:
-            return "%s params" % len(targets)
+            return "%s things" % len(targets)
+        if targets[0] == 'detour_mix':
+            return "detour mix"
+        if targets[0] in self.OTHER_TARGETS:
+            return "layer %s speed" % targets[0][-1]
         return "layer %s x%s" % targets[0]
 
     def set_target(self, lfo, target):
+        self.release_param(lfo)
+        self.other_target[lfo] = None
         for layer, param in self.get_targets(lfo):
             self.pc.shaders.set_param_layer_slot_modulation_level(param, layer, lfo, 0.0)
-        if target is not None:
+        if target in self.OTHER_TARGETS:
+            self.other_target[lfo] = target
+        elif target is not None:
             layer, param = target
-            self.pc.shaders.set_param_layer_slot_modulation_level(param, layer, lfo, 1.0)
+            self.pc.shaders.set_param_layer_slot_modulation_level(param, layer, lfo, self.DEPTH)
         self.pc.data.save_settings()
+        self.save_presets()
+
+    def get_other_target_base(self, target):
+        # where its own knob is: the LFO swings around this
+        if target == 'detour_mix':
+            return self.pc.data.detour_mix
+        return self.pc.shaders.selected_speed_list[int(target[-1])]
+
+    def send_other_target(self, target, amount):
+        if target == 'detour_mix':
+            self.pc.actions.send_detour_mix(amount)
+        else:
+            self.pc.shaders.send_speed_layer_amount_message(int(target[-1]), amount)
+
+    def move_other_targets(self, now):
+        is_speed_due = now - self.last_speed_time >= self.SPEED_INTERVAL
+        if is_speed_due:
+            self.last_speed_time = now
+        for target in self.OTHER_TARGETS:
+            swings = [(self.last_lfo_value[lfo] - 0.5) * 2 * self.DEPTH for lfo in range(self.MAX_LFOS)
+                      if self.other_target[lfo] == target and self.level[lfo] > 0.0]
+            if swings and (target == 'detour_mix' or is_speed_due):
+                self.send_other_target(target, max(0.0, min(1.0, self.get_other_target_base(target) + mean(swings))))
 
     def move_target(self, amount):
         targets = self.get_targets(self.selected_lfo)
@@ -247,68 +312,81 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
     lfo_step = 0.25
 
     def increase_lfo_speed(self):
-        self.set_lfo_speed_direct(self.speed + self.lfo_step)
-        if self.speed == 0.0:  # dont rest on 0 - set to a small amount forward
-            self.speed = 0.05
+        self.step_lfo_speed(self.lfo_step)
 
     def decrease_lfo_speed(self):
-        self.set_lfo_speed_direct(self.speed - self.lfo_step)
-        if self.speed == 0.0:  # dont rest on 0 - set to a small amount forward
-            self.speed = -0.05
+        self.step_lfo_speed(-self.lfo_step)
 
-    # Formula handling for generating automation
-    # mapping 0-3 to match the LFO 
-    # TODO: save & load this to config file, make editable
-    formula = [
-        "f_sin",
-        "f_double_cos",
-        "f_invert_sin",
-        # "f_invert_double_cos",
-        "f_linear"
-    ]
+    def step_lfo_speed(self, step):
+        speed = self.speeds[self.selected_lfo] + step
+        # dont rest on 0 - keep a small amount in the same direction
+        self.set_lfo_speed_direct(speed if speed != 0.0 else math.copysign(0.05, step), self.selected_lfo)
 
-    # run the formula for the stored lfo configuration
-    last_lfo_status = [None] * MAX_LFOS  # for displaying status
-    last_lfo_value = [None] * MAX_LFOS
+    # built-in waveshapes and their names on the page
+    # each takes the position in the wave, 0 to 1, and gives a value between 0 and 1. the level is applied in getLFO
+    WAVES = {
+        "f_sin": "sine",
+        "f_invert_sin": "inverse sine",
+        "f_double_cos": "double",
+        "f_linear": "saw",
+        "f_random_steps": "random steps",
+        "f_random_smooth": "random smooth",
+    }
+    WAVE_ORDER = ["f_sin", "f_invert_sin", "f_double_cos", "f_linear", "f_random_steps", "f_random_smooth"]
 
-    # lfo_speed = [1.0]*MAX_LFOS
+    # the wave of each LFO
+    formula = ["f_sin", "f_double_cos", "f_invert_sin", "f_linear"]
+
+    def select_next_lfo_wave(self):
+        index = self.WAVE_ORDER.index(self.formula[self.selected_lfo])
+        self.formula[self.selected_lfo] = self.WAVE_ORDER[(index + 1) % len(self.WAVE_ORDER)]
+        self.save_presets()
+
     def getLFO(self, position, lfo):
-        lfo_value = getattr(self, self.formula[lfo])(position, self.level[lfo])
-        self.last_lfo_value[lfo] = lfo_value
-        self.last_lfo_status[lfo] = "sent {:03.1f}%".format(lfo_value * 100.0)
-        return lfo_value
-
-    # built-in waveshapes
-    # outgoing values should be between 0 and 1!!
-    # todo: more of the these, and better!
-    def f_sin(self, position, level):
-        # return level * (( math.sin(position*math.pi)))
-        value = math.sin(position * math.pi * 2) / 2
-        value *= level
-        value += 0.5  # normalise to range 0 - 1
-
+        wave = getattr(self, self.formula[lfo])(position, lfo)
+        value = 0.5 + (wave - 0.5) * self.level[lfo]
+        self.last_lfo_value[lfo] = value
         return value
 
-    def f_invert_sin(self, position, level):
-        return 1.0 - self.f_sin(position, level)
+    def f_sin(self, position, lfo):
+        return 0.5 + math.sin(position * math.pi * 2) / 2
 
-    def f_double_cos(self, position, level):
-        return self.f_sin(math.cos(position * math.pi), level)
+    def f_invert_sin(self, position, lfo):
+        return 1.0 - self.f_sin(position, lfo)
 
-    def f_invert_double_cos(self, position, level):
-        return 1.0 - self.f_double_cos(position, level)
+    def f_double_cos(self, position, lfo):
+        return self.f_sin(math.cos(position * math.pi), lfo)
 
-    def f_linear(self, position, level):
-        return 0.5 + (position - 0.5) * level  # centred on 0.5 like the others
+    def f_linear(self, position, lfo):
+        return position
+
+    def f_random_steps(self, position, lfo):
+        return self.random_to[lfo]
+
+    def f_random_smooth(self, position, lfo):
+        ease = 0.5 - math.cos(position * math.pi) / 2
+        return self.random_from[lfo] + (self.random_to[lfo] - self.random_from[lfo]) * ease
 
     # SequencePlugin methods
+    def move_delta(self, delta, speed):
+        # each LFO has its own speed, so the shared position is not used
+        for lfo in range(self.MAX_LFOS):
+            position = self.positions[lfo] + delta * self.speeds[lfo]
+            if position >= 1.0:
+                self.random_from[lfo], self.random_to[lfo] = self.random_to[lfo], random.random()
+            elif position < 0.0:  # backwards: the new wave is entered at its end
+                self.random_from[lfo], self.random_to[lfo] = random.random(), self.random_from[lfo]
+            self.positions[lfo] = position % 1.0
+
     def run_sequence(self, position):
+        import time
         if self.pc.data.plugins is None:  # not initialised yet
             return
 
         if not self.active or self.disabled:  # output is disabled
             return
 
-        for lfo in range(0, self.MAX_LFOS):
+        for lfo in range(self.MAX_LFOS):
             if self.level[lfo] > 0.0:
-                self.pc.shaders.modulate_param_to_amount(lfo, self.getLFO(position, lfo))
+                self.pc.shaders.modulate_param_to_amount(lfo, self.getLFO(self.positions[lfo], lfo))
+        self.move_other_targets(time.time())

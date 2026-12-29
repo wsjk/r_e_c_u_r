@@ -72,6 +72,8 @@ class Data(object):
         self.detour_mix_shaders = self.get_list_of_two_input_shaders()
         self.detour_settings = collections.OrderedDict([('current_detour', 0), ('is_playing', False), ('is_recording', False), ('record_loop', False), ('detour_size', False), ('detour_speed', 0), ('memory_full', False), ('mix_shader', self.detour_mix_shaders[0]), ('detour_position', 5), ('detour_start', 0), ('detour_end', 0), ('detour_mix', 0), ('is_delay', False)])
 
+        self.detour_mix = 0.5  # as last set by the user. the one in detour_settings also follows the LFOs
+
         self.next_bankslot = '0-0'
         self.current_bankslot = '0-0'
 

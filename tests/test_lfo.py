@@ -28,17 +28,23 @@ class LFOTest(unittest.TestCase):
         self.shaders = Shaders.__new__(Shaders)
         self.shaders.data = self.data
         self.shaders.osc_client = mock.MagicMock()
-        self.shaders.osc_client.send_message = lambda address, value: self.sent.append((address, value[0], value[1]))
+        self.shaders.osc_client.send_message = self.record
         self.shaders.root = mock.MagicMock()
         self.shaders.focused_param = 2
         self.shaders.selected_modulation_slot = 0
         self.shaders.selected_param_list = [[0.5] * 4 for _ in range(3)]
         self.shaders.modulation_value = [0.0] * 4
+        self.shaders.selected_speed_list = [0.75] * 3
         self.data.shader_layer = 1
+        self.data.detour_mix = 0.5
 
         self.collection = mock.MagicMock(data=self.data, shaders=self.shaders)
+        self.collection.actions.send_detour_mix = lambda amount: self.sent.append(('detour', None, amount))
         self.collection.read_json.return_value = {'levels': [1.0] * 4, 'active': False, 'speed': 0.5}
         self.plugin = LFOModulationPlugin(self.collection)
+
+    def record(self, address, value):
+        self.sent.append((address,) + (tuple(value) if isinstance(value, list) else (None, value)))
 
     def run_for(self, seconds):
         self.sent.clear()
@@ -73,11 +79,11 @@ class LFOTest(unittest.TestCase):
         self.assertEqual(self.plugin.get_target_label(0), 'nothing')
         self.plugin.select_next_lfo_target()
         self.assertEqual(self.plugin.get_targets(0), [(0, 0)])
-        self.plugin.select_previous_lfo_target()
-        self.plugin.select_previous_lfo_target()
+        for _ in range(6):  # past nothing, detour mix and the three speeds
+            self.plugin.select_previous_lfo_target()
         self.assertEqual(self.plugin.get_targets(0), [(2, 3)])
         with open(os.path.join(self.data.PATH_TO_DATA_OBJECTS, self.data.SETTINGS_JSON)) as saved:
-            self.assertEqual(json.load(saved)['shader']['modulation_level'][2][3], [1.0, 0.0, 0.0, 0.0])
+            self.assertEqual(json.load(saved)['shader']['modulation_level'][2][3], [0.5, 0.0, 0.0, 0.0])
 
     def test_existing_targets_are_kept_when_switching_on(self):
         self.plugin.set_target(3, (0, 1))
@@ -97,7 +103,7 @@ class LFOTest(unittest.TestCase):
         self.time += 500
         self.plugin.start_plugin()
         self.run_for(0.4)
-        self.assertTrue(0.0 <= self.plugin.position <= 1.0)
+        self.assertAlmostEqual(self.plugin.positions[0], 0.36, places=2)
 
     def test_two_lfos_on_one_param_are_averaged(self):
         self.assertAlmostEqual(self.shaders.get_modulation_value_list(0.5, [0.4, 0.2, 0, 0], [1.0, 1.0, 0, 0]), 0.8)
@@ -110,14 +116,84 @@ class LFOTest(unittest.TestCase):
             for action in mapping[key]['NAV_LFO']:
                 self.assertTrue(self.plugin.is_handled(action), action)
 
+    def test_speed_and_detour_mix_swing_and_return(self):
+        for target, address, base in (('speed_1', '/shader/1/speed', 0.75), ('detour_mix', 'detour', 0.5)):
+            self.plugin.set_target(0, target)
+            self.plugin.set_active(True)
+            sent = [v for a, _, v in self.run_for(4) if a == address]
+            self.assertLess(min(sent), base - 0.45)
+            self.assertGreater(max(sent), 0.98)
+            self.assertTrue(all(0.0 <= v <= 1.0 for v in sent))
+            self.assertEqual({a for a, _, _ in self.sent}, {address})
+            self.plugin.set_active(False)
+            self.assertEqual(self.sent[-1], (address, None, base))
+        self.assertEqual(self.shaders.selected_speed_list, [0.75] * 3)
+
+    def test_shader_speed_is_not_sent_too_often(self):
+        self.plugin.set_target(0, 'speed_0')
+        self.plugin.set_active(True)
+        self.assertLessEqual(len(self.run_for(4)), 41)
+
+    def test_leaving_a_target_puts_it_back(self):
+        self.plugin.set_target(0, 'speed_0')
+        self.plugin.set_active(True)
+        self.run_for(0.4)
+        self.sent.clear()
+        self.plugin.set_target(0, (0, 0))
+        self.assertIn(('/shader/0/speed', None, 0.75), self.sent)
+        self.assertEqual(self.plugin.get_targets(0), [(0, 0)])
+
+    def test_each_lfo_has_its_own_speed(self):
+        self.plugin.select_lfo(2)
+        self.plugin.increase_lfo_speed()
+        self.assertEqual(self.plugin.speeds, [0.5, 0.5, 0.75, 0.5])
+        self.plugin.set_one_lfo_speed(1, 1.0)
+        self.assertEqual(self.plugin.speeds, [0.5, 2.0, 0.75, 0.5])
+        self.run_for(0.4)
+        self.assertGreater(self.plugin.positions[2], self.plugin.positions[0])
+        self.plugin.set_lfo_speed(0.25)  # the one knob sets them all
+        self.assertEqual(self.plugin.speeds, [-1.0] * 4)
+
+    def test_random_waves(self):
+        self.plugin.set_target(0, (0, 0))
+        self.plugin.set_active(True)
+        for speed in (0.5, -0.5):
+            self.plugin.set_all_lfo_speeds(speed)
+            self.plugin.formula[0] = 'f_random_steps'
+            values = [v for _, _, v in self.run_for(20)]
+            self.assertTrue(all(0.0 <= v <= 1.0 for v in values))
+            self.assertIn(len(set(values)), (10, 11))
+            self.plugin.formula[0] = 'f_random_smooth'
+            values = [v for _, _, v in self.run_for(20)]
+            self.assertGreater(max(values) - min(values), 0.2)
+            self.assertLess(max(abs(a - b) for a, b in zip(values, values[1:])), 0.05)
+
+    def test_setup_is_remembered(self):
+        self.plugin.select_next_lfo_wave()
+        self.plugin.set_target(1, 'detour_mix')
+        saved = json.loads(json.dumps(self.collection.update_json.call_args[0][1]))
+        self.collection.read_json.return_value = saved
+        again = LFOModulationPlugin(self.collection)
+        self.assertEqual(again.formula, ['f_invert_sin', 'f_double_cos', 'f_invert_sin', 'f_linear'])
+        self.assertEqual(again.get_targets(1), ['detour_mix'])
+        self.assertEqual(LFOModulationPlugin.formula[0], 'f_sin')
+
     def test_page_draws(self):
-        display = mock.MagicMock()
+        display = mock.MagicMock(body_title='title')
+        display.get_bar.return_value = '_'
+        display.get_speed_indicator.return_value = '>_'
+        self.plugin.set_target(0, (1, 2))
+        self.plugin.set_target(1, 'detour_mix')
+        self.plugin.set_target(2, 'speed_2')
+        self.plugin.formula[2] = 'f_random_smooth'
         self.plugin.toggle_lfo_active()
         self.run_for(0.4)
         with mock.patch.dict('sys.modules', tkinter=mock.MagicMock()):
             self.plugin.show_plugin(display, 'LFOMODU')
         text = ''.join(c[0][1] for c in display.display_text.insert.call_args_list)
-        self.assertIn('moves layer 1 x2', text)
+        self.assertIn('*0 layer 1 x2', text)
+        self.assertLessEqual(text.count('\n'), 12)
+        self.assertLessEqual(max(len(line) for line in text.split('\n')), 47)
 
 
 if __name__ == '__main__':

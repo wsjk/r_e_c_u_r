@@ -2,7 +2,7 @@
 
 - [Edit single slots](#edit-single-slots)
 - [Random mix](#random-mix)
-- [LFOs on shader parameters](#lfos-on-shader-parameters)
+- [LFOs](#lfos)
 - [See which clips are 720p](#see-which-clips-are-720p)
 - [Convert clips to 720p](#convert-clips-to-720p)
 - [Video player backends](#video-player-backends)
@@ -47,21 +47,23 @@ While it runs:
 
 Two clips play all the time, even while one is shown, so use 720p clips.
 
-## LFOs on shader parameters
+## LFOs
 
-`LFOModulationPlugin` moves shader parameters up and down by itself. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. A shader must be running to see anything.
+`LFOModulationPlugin` moves shader parameters, shader speed and the detour mix up and down by itself. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. A shader must be running to see anything.
 
-Its settings are on the `LFOMODU` page. There are four LFOs, each with its own wave, and one speed for all of them.
+Its settings are on the `LFOMODU` page. There are four LFOs, each with its own wave and speed.
 
 | key | action | with `FN` |
 | --- | --- | --- |
-| `■` | start or stop the LFOs | |
+| `■` | start or stop the LFOs | next wave: sine, inverse sine, double, saw, random steps, random smooth |
 | `<` `>` | choose an LFO | slower, faster. Below zero runs backwards |
-| `[` `]` | how far the LFO swings | choose what it moves: nothing, or one of `x0`-`x3` on layer 0, 1 or 2 |
+| `[` `]` | how far the LFO swings | choose what it moves: nothing, `x0`-`x3` of layer 0, 1 or 2, the speed of a layer, or the detour mix |
 
 If no LFO has a target when you start them, the chosen LFO takes the shader parameter that is selected at that moment.
 
-The parameter swings around its own value, so set it near the middle for the full range. At 0 it rests there for half of each wave. It returns to its own value when the LFOs stop.
+The detour mix only shows in detour mode. The MIDI and OSC control for `set_lfo_speed` sets all four speeds; map `set_lfo_0_speed` to `set_lfo_3_speed` to set them apart.
+
+The parameter swings around its own value, so set it near the middle for the full range. At 0 it reaches only halfway up and rests at 0 for half of each wave. It returns to its own value when the LFOs stop.
 
 ## See which clips are 720p
 
