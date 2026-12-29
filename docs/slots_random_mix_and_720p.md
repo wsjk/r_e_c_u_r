@@ -61,6 +61,13 @@ Its settings are on the `LFOMODU` page. There are four LFOs, each with its own w
 
 If no LFO has a target when you start them, the chosen LFO takes the shader parameter that is selected at that moment.
 
+To fade clips, load one of these shaders and point an LFO at its `x0`:
+
+| shader | effect of `x0` |
+| --- | --- |
+| `1-input/fade.frag` | fades the picture to black: 0 is fully shown, 1 is black |
+| `2-input/blend_add.frag` | crossfades two clips that are both showing |
+
 The detour mix only shows in detour mode. The MIDI and OSC control for `set_lfo_speed` sets all four speeds; map `set_lfo_0_speed` to `set_lfo_3_speed` to set them apart.
 
 The parameter swings around its own value, so set it near the middle for the full range. At 0 it reaches only halfway up and rests at 0 for half of each wave. It returns to its own value when the LFOs stop.
