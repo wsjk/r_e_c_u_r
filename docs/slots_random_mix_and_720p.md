@@ -61,7 +61,7 @@ Its settings are on the `LFOMODU` page. There are four LFOs, each with its own w
 
 If no LFO has a target when you start them, the chosen LFO takes the shader parameter that is selected at that moment.
 
-Clip opacity fades the clip that is playing, down from fully shown. Behind it is the other clip if that is showing, or else black. It needs a c_o_n_j_u_r that can fade clips ([wsjk/c_o_n_j_u_r](https://github.com/wsjk/c_o_n_j_u_r), `feature/fade-players`); older ones ignore it.
+Clip opacity fades the clip that is playing, down from fully shown. Behind it is the other clip if that is showing, or else black. It needs a c_o_n_j_u_r with [this change](https://github.com/wsjk/c_o_n_j_u_r/pull/4); older ones ignore it.
 
 These shaders fade with any c_o_n_j_u_r. Point an LFO at `x0`:
 
