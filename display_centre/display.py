@@ -89,6 +89,8 @@ class Display(object):
             self._load_settings()
         elif self.data.display_mode == 'SAMPLER':
             self._load_sampler()
+        elif self.data.display_mode == 'SLOTS':
+            self._load_slots()
         elif self.data.display_mode == 'SHADERS':
             self._load_shaders()
         elif self.data.display_mode == 'SHDR_BNK':
@@ -111,6 +113,22 @@ class Display(object):
         plugin.show_plugin(self, display_mode)
 
     def _load_sampler(self):
+        self._load_bank()
+        # highlight the slot of the selected player
+        current_bank, current_slot = self._get_selected_player_slot()
+        if current_bank is self.data.bank_number:
+            self._highlight_this_row(current_slot)
+
+    def _load_slots(self):
+        self._load_bank()
+        # mark the slot of the selected player and highlight the slot being edited
+        current_bank, current_slot = self._get_selected_player_slot()
+        if current_bank is self.data.bank_number:
+            self.display_text.insert('{}.0'.format(int(self.ROW_OFFSET) + current_slot), '>')
+            self.display_text.delete('{}.1'.format(int(self.ROW_OFFSET) + current_slot))
+        self._highlight_this_row(self.data.selected_slot, tag='FUNCTION' if self.data.is_slot_held else 'SELECT')
+
+    def _load_bank(self):
         bank_data = self.data.bank_data[self.data.bank_number]
 
         self.display_text.insert(END, '{} \n'.format(self.body_title))
@@ -128,21 +146,23 @@ class Display(object):
             if self.data.is_this_path_broken(slot['location']):
                 self.display_text.tag_add("BROKEN_PATH", self.ROW_OFFSET + index,
                                           self.ROW_OFFSET + self.SELECTOR_WIDTH + index)
-        # highlight the slot of the selected player
+
+    def _get_selected_player_slot(self):
         if self.data.player_mode == 'next':
             bank_slot = self.video_driver.next_player.bankslot_number
         else:
             bank_slot = self.video_driver.current_player.bankslot_number
-        current_bank, current_slot = self.data.split_bankslot_number(bank_slot)
-        if current_bank is self.data.bank_number:
-            self._highlight_this_row(current_slot)
+        return self.data.split_bankslot_number(bank_slot)
 
     def _load_browser(self):
         browser_list = self.browser_menu.menu_list
         number_of_lines_displayed = 0
         self.display_text.insert(END, '{} \n'.format(self.body_title))
 
-        self.display_text.insert(END, '{:40} {:5} \n'.format('path', 'slot'))
+        column_name = 'path'
+        if self.data.slot_to_replace:
+            column_name = 'pick a clip for slot {}-{}'.format(*self.data.slot_to_replace)
+        self.display_text.insert(END, '{:40} {:5} \n'.format(column_name, 'slot'))
 
         number_of_browser_items = len(browser_list)
         for index in range(number_of_browser_items):
@@ -386,6 +406,10 @@ class Display(object):
         elif self.data.function_on:
             self.display_text.insert(END, '{:^47} \n'.format('< FUNCTION KEY ON >'))
             self.display_text.tag_add('FUNCTION', 16.0, 16.0 + self.SELECTOR_WIDTH)
+        elif self.data.control_mode == 'NAV_SLOTS':
+            hint = '< > : move clip   ■ : drop' if self.data.is_slot_held else '■ : move   [ : replace   ] : clear'
+            self.display_text.insert(END, '{:^47} \n'.format(hint))
+            self.display_text.tag_add('TITLE', 16.0, 16.0 + self.SELECTOR_WIDTH)
         else:
             feedback = ''
             if self.data.feedback_active:
@@ -394,8 +418,8 @@ class Display(object):
             self.display_text.insert(END, '{:8} {:<28} {:>5} \n'.format('CONTROL:', str(self.data.control_mode), feedback))
             self.display_text.tag_add('TITLE', 16.0, 16.0 + self.SELECTOR_WIDTH)
 
-    def _highlight_this_row(self, row, gray=False):
-        highlight_tag = "SELECT"
+    def _highlight_this_row(self, row, gray=False, tag="SELECT"):
+        highlight_tag = tag
         if gray:
             highlight_tag = "BROKEN_PATH"
         self.display_text.tag_remove("ZEBRA_STRIPE", self.ROW_OFFSET + row,

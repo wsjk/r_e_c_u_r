@@ -55,7 +55,55 @@ class Actions(object):
         self.display.browser_menu.navigate_menu_page_up()
 
     def enter_on_browser_selection(self):
-        self.display.browser_menu.enter_on_browser_selection()
+        slot_to_replace = self.data.slot_to_replace
+        if self.display.browser_menu.enter_on_browser_selection():
+            self.video_driver.renumber_players({'{}-{}'.format(*slot_to_replace): '*-*'})
+            self.set_display_mode('SLOTS')
+
+    def move_slot_selection_up(self):
+        self._move_slot_selection(-1)
+
+    def move_slot_selection_down(self):
+        self._move_slot_selection(1)
+
+    def _move_slot_selection(self, amount):
+        number_of_slots = len(self.data.bank_data[self.data.bank_number])
+        old_slot = self.data.selected_slot
+        new_slot = old_slot + amount
+        if self.data.is_slot_held:
+            if not 0 <= new_slot < number_of_slots:
+                return
+            self.video_driver.renumber_players(self.data.swap_slots(old_slot, new_slot))
+            self.display.browser_menu.generate_browser_list()
+        self.data.selected_slot = new_slot % number_of_slots
+
+    def toggle_hold_selected_slot(self):
+        if self.data.is_slot_held:
+            self.data.is_slot_held = False
+        elif self._is_selected_slot_empty():
+            self.message_handler.set_message('INFO', 'this slot is empty')
+        else:
+            self.data.is_slot_held = True
+
+    def replace_selected_slot(self):
+        self.set_display_mode('BROWSER')
+        self.data.slot_to_replace = (self.data.bank_number, self.data.selected_slot)
+
+    def clear_selected_slot(self):
+        self.data.is_slot_held = False
+        if self._is_selected_slot_empty():
+            self.message_handler.set_message('INFO', 'this slot is empty')
+            return
+        self.data.clear_slot(self.data.selected_slot)
+        self.video_driver.renumber_players({'{}-{}'.format(self.data.bank_number, self.data.selected_slot): '*-*'})
+        self.display.browser_menu.generate_browser_list()
+
+    def _is_selected_slot_empty(self):
+        return self.data.bank_data[self.data.bank_number][self.data.selected_slot]['location'] == ''
+
+    def _stop_editing_slots(self):
+        self.data.is_slot_held = False
+        self.data.slot_to_replace = None
 
     def move_settings_selection_down(self):
         self.display.settings_menu.navigate_menu_down()
@@ -171,6 +219,7 @@ class Actions(object):
                 self.video_driver.next_player.toggle_show()
 
     def set_display_mode(self, display_mode):
+        self._stop_editing_slots()
         mapmodes = {
             'shader': 'SHADERS',
             'shader_bank': 'SHDR_BNK'
@@ -187,6 +236,7 @@ class Actions(object):
                 self.data.control_mode = display_modes[i][1]
 
     def cycle_display_mode(self):
+        self._stop_editing_slots()
         display_modes = self.data.get_display_modes_list(with_nav_mode=True)
 
         current_mode_index = [index for index, i in enumerate(display_modes) if self.data.display_mode in i][0]
@@ -195,6 +245,7 @@ class Actions(object):
         self.data.control_mode = display_modes[next_mode_index][1]
 
     def cycle_display_mode_back(self):
+        self._stop_editing_slots()
         display_modes = self.data.get_display_modes_list(with_nav_mode=True)
 
         current_mode_index = [index for index, i in enumerate(display_modes) if self.data.display_mode in i][0]

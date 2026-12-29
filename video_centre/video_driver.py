@@ -142,6 +142,11 @@ class VideoDriver(object):
             self.current_player = VideoPlayer(self.root, self.message_handler, self.data, 'b.b')
             self.next_player = VideoPlayer(self.root, self.message_handler, self.data, 'c.c')
 
+    def renumber_players(self, changes):
+        ######## keeps each player tied to its clip when slots change. '*-*' means it has no slot ########
+        for player in [self.last_player, self.current_player, self.next_player]:
+            player.bankslot_number = changes.get(player.bankslot_number, player.bankslot_number)
+
     def reload_next_player(self):
         self.next_player.reload(self.get_next_layer_value(), is_current=False)
 

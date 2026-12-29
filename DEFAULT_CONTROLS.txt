@@ -63,6 +63,7 @@
 | control_change 42     | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | control_change 42     | LENGTH_SET    | record_fixed_length | |
 | control_change 42     | NAV_BROWSER   | enter_on_browser_selection | |
+| control_change 42     | NAV_SLOTS	| toggle_hold_selected_slot | |
 | control_change 42     | NAV_DETOUR    | toggle_detour_play | |
 | control_change 42     | NAV_LFO       | toggle_lfo_active | |
 | control_change 42     | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -77,6 +78,7 @@
 | control_change 43     | DEFAULT       | seek_back_on_player | decrease_seek_time | |
 | control_change 43     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 43     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
+| control_change 43     | NAV_SLOTS	| move_slot_selection_up | |
 | control_change 43     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | control_change 43     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | control_change 43     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -87,6 +89,7 @@
 | control_change 44     | DEFAULT       | seek_forward_on_player | increase_seek_time | |
 | control_change 44     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 44     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
+| control_change 44     | NAV_SLOTS	| move_slot_selection_down | |
 | control_change 44     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | control_change 44     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | control_change 44     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -111,6 +114,7 @@
 | control_change 58     | DEFAULT       | seek_back_on_player | decrease_seek_time | |
 | control_change 58     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 58     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
+| control_change 58     | NAV_SLOTS	| move_slot_selection_up | |
 | control_change 58     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | control_change 58     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | control_change 58     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -121,6 +125,7 @@
 | control_change 59     | DEFAULT       | seek_forward_on_player | increase_seek_time | |
 | control_change 59     | LENGTH_SET    | return_to_default_control_mode | |
 | control_change 59     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
+| control_change 59     | NAV_SLOTS	| move_slot_selection_down | |
 | control_change 59     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | control_change 59     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | control_change 59     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -132,11 +137,13 @@
 | control_change 6      | NAV_WJMX      | wj_set_back_colour:s | wj_set_current_modulation_slot_2_level | |
 | control_change 60     | DEFAULT       | toggle_function | |
 | control_change 61     | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
+| control_change 61     | NAV_SLOTS	| replace_selected_slot | |
 | control_change 61     | NAV_DETOUR    | decrease_mix_shader | |
 | control_change 61     | NAV_WJMX      | wj_select_previous_argument | |
 | control_change 61     | PLAY_SHADER   | decrease_param_focus | |
 | control_change 61     | SHADER_PARAM  | decrease_param_focus | |
 | control_change 62     | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
+| control_change 62     | NAV_SLOTS	| clear_selected_slot | |
 | control_change 62     | NAV_DETOUR    | increase_mix_shader | |
 | control_change 62     | NAV_WJMX      | wj_select_next_argument | |
 | control_change 62     | PLAY_SHADER   | increase_param_focus | |
@@ -158,6 +165,7 @@
 | note_on 36    | DEFAULT       | seek_back_on_player | decrease_seek_time | |
 | note_on 36    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 36    | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
+| note_on 36    | NAV_SLOTS	| move_slot_selection_up | |
 | note_on 36    | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | note_on 36    | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | note_on 36    | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -168,6 +176,7 @@
 | note_on 37    | DEFAULT       | seek_forward_on_player | increase_seek_time | |
 | note_on 37    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 37    | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
+| note_on 37    | NAV_SLOTS	| move_slot_selection_down | |
 | note_on 37    | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | note_on 37    | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | note_on 37    | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -178,6 +187,7 @@
 | note_on 38    | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | note_on 38    | LENGTH_SET    | record_fixed_length | |
 | note_on 38    | NAV_BROWSER   | enter_on_browser_selection | |
+| note_on 38    | NAV_SLOTS	| toggle_hold_selected_slot | |
 | note_on 38    | NAV_DETOUR    | toggle_detour_play | |
 | note_on 38    | NAV_LFO       | toggle_lfo_active | |
 | note_on 38    | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -191,11 +201,13 @@
 | note_on 39    | DEFAULT       | switch_to_next_player | toggle_player_mode | |
 | note_on 39    | NAV_DETOUR    | toggle_detour_record | toggle_detour_record_loop | |
 | note_on 40    | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
+| note_on 40    | NAV_SLOTS	| replace_selected_slot | |
 | note_on 40    | NAV_DETOUR    | decrease_mix_shader | |
 | note_on 40    | NAV_WJMX      | wj_select_previous_argument | |
 | note_on 40    | PLAY_SHADER   | decrease_param_focus | |
 | note_on 40    | SHADER_PARAM  | decrease_param_focus | |
 | note_on 41    | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
+| note_on 41    | NAV_SLOTS	| clear_selected_slot | |
 | note_on 41    | NAV_DETOUR    | increase_mix_shader | |
 | note_on 41    | NAV_WJMX      | wj_select_next_argument | |
 | note_on 41    | PLAY_SHADER   | increase_param_focus | |
@@ -234,6 +246,7 @@
 | note_on 72    | DEFAULT       | seek_back_on_player | decrease_seek_time | |
 | note_on 72    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 72    | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
+| note_on 72    | NAV_SLOTS	| move_slot_selection_up | |
 | note_on 72    | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | note_on 72    | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | note_on 72    | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -244,6 +257,7 @@
 | note_on 73    | DEFAULT       | seek_forward_on_player | increase_seek_time | |
 | note_on 73    | LENGTH_SET    | return_to_default_control_mode | |
 | note_on 73    | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
+| note_on 73    | NAV_SLOTS	| move_slot_selection_down | |
 | note_on 73    | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | note_on 73    | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | note_on 73    | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -254,6 +268,7 @@
 | note_on 74    | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | note_on 74    | LENGTH_SET    | record_fixed_length | |
 | note_on 74    | NAV_BROWSER   | enter_on_browser_selection | |
+| note_on 74    | NAV_SLOTS	| toggle_hold_selected_slot | |
 | note_on 74    | NAV_DETOUR    | toggle_detour_play | |
 | note_on 74    | NAV_LFO       | toggle_lfo_active | |
 | note_on 74    | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -267,11 +282,13 @@
 | note_on 75    | DEFAULT       | switch_to_next_player | toggle_player_mode | |
 | note_on 75    | NAV_DETOUR    | toggle_detour_record | toggle_detour_record_loop | |
 | note_on 76    | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
+| note_on 76    | NAV_SLOTS	| replace_selected_slot | |
 | note_on 76    | NAV_DETOUR    | decrease_mix_shader | |
 | note_on 76    | NAV_WJMX      | wj_select_previous_argument | |
 | note_on 76    | PLAY_SHADER   | decrease_param_focus | |
 | note_on 76    | SHADER_PARAM  | decrease_param_focus | |
 | note_on 77    | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
+| note_on 77    | NAV_SLOTS	| clear_selected_slot | |
 | note_on 77    | NAV_DETOUR    | increase_mix_shader | |
 | note_on 77    | NAV_WJMX      | wj_select_next_argument | |
 | note_on 77    | PLAY_SHADER   | increase_param_focus | |
@@ -359,6 +376,7 @@
 | a     | DEFAULT       | seek_back_on_player | decrease_seek_time | |
 | a     | LENGTH_SET    | return_to_default_control_mode | |
 | a     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
+| a     | NAV_SLOTS	| move_slot_selection_up | |
 | a     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
 | a     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | a     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
@@ -369,6 +387,7 @@
 | b     | DEFAULT       | seek_forward_on_player | increase_seek_time | |
 | b     | LENGTH_SET    | return_to_default_control_mode | |
 | b     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
+| b     | NAV_SLOTS	| move_slot_selection_down | |
 | b     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
 | b     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | b     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
@@ -379,6 +398,7 @@
 | c     | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | c     | LENGTH_SET    | record_fixed_length | |
 | c     | NAV_BROWSER   | enter_on_browser_selection | |
+| c     | NAV_SLOTS	| toggle_hold_selected_slot | |
 | c     | NAV_DETOUR    | toggle_detour_play | |
 | c     | NAV_LFO       | toggle_lfo_active | |
 | c     | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -392,11 +412,13 @@
 | d     | DEFAULT       | switch_to_next_player | toggle_player_mode | |
 | d     | NAV_DETOUR    | toggle_detour_record | toggle_detour_record_loop | |
 | e     | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
+| e     | NAV_SLOTS	| replace_selected_slot | |
 | e     | NAV_DETOUR    | decrease_mix_shader | |
 | e     | NAV_WJMX      | wj_select_previous_argument | |
 | e     | PLAY_SHADER   | decrease_param_focus | |
 | e     | SHADER_PARAM  | decrease_param_focus | |
 | f     | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
+| f     | NAV_SLOTS	| clear_selected_slot | |
 | f     | NAV_DETOUR    | increase_mix_shader | |
 | f     | NAV_WJMX      | wj_select_next_argument | |
 | f     | PLAY_SHADER   | increase_param_focus | |
@@ -504,6 +526,7 @@
 | a     | DEFAULT       | seek_back_on_player | decrease_seek_time | |
 | a     | LENGTH_SET    | return_to_default_control_mode | |
 | a     | NAV_BROWSER   | move_browser_selection_up | move_browser_selection_page_up | |
+| a     | NAV_SLOTS	| move_slot_selection_up | |
 | a     | NAV_LFO       | select_previous_lfo | decrease_lfo_speed | |
 | a     | NAV_MOD       | previous_shader_layer | |
 | a     | NAV_PLUGINS   | move_plugins_selection_up | move_plugins_selection_page_up | |
@@ -517,6 +540,7 @@
 | b     | DEFAULT       | seek_forward_on_player | increase_seek_time | |
 | b     | LENGTH_SET    | return_to_default_control_mode | |
 | b     | NAV_BROWSER   | move_browser_selection_down | move_browser_selection_page_down | |
+| b     | NAV_SLOTS	| move_slot_selection_down | |
 | b     | NAV_LFO       | select_next_lfo | increase_lfo_speed | |
 | b     | NAV_MOD       | next_shader_layer | |
 | b     | NAV_PLUGINS   | move_plugins_selection_down | move_plugins_selection_page_down | |
@@ -530,6 +554,7 @@
 | c     | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | c     | LENGTH_SET    | record_fixed_length | |
 | c     | NAV_BROWSER   | enter_on_browser_selection | |
+| c     | NAV_SLOTS	| toggle_hold_selected_slot | |
 | c     | NAV_DETOUR    | toggle_detour_play | |
 | c     | NAV_LFO       | toggle_lfo_active | |
 | c     | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -543,6 +568,7 @@
 | d     | DEFAULT       | switch_to_next_player | toggle_player_mode | |
 | d     | NAV_DETOUR    | toggle_detour_record | toggle_detour_record_loop | |
 | e     | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
+| e     | NAV_SLOTS	| replace_selected_slot | |
 | e     | NAV_DETOUR    | decrease_mix_shader | |
 | e     | NAV_LFO       | decrease_selected_lfo_level | |
 | e     | NAV_MOD       | select_previous_shader_modulation_slot | |
@@ -550,6 +576,7 @@
 | e     | PLAY_SHADER   | decrease_param_focus | |
 | e     | SHADER_PARAM  | decrease_param_focus | |
 | f     | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
+| f     | NAV_SLOTS	| clear_selected_slot | |
 | f     | NAV_DETOUR    | increase_mix_shader | |
 | f     | NAV_LFO       | increase_selected_lfo_level | |
 | f     | NAV_MOD       | select_next_shader_modulation_slot | |

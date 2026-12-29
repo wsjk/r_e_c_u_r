@@ -74,6 +74,11 @@ class Data(object):
         self.next_bankslot = '0-0'
         self.current_bankslot = '0-0'
 
+        ### state of the SLOTS page
+        self.selected_slot = 0
+        self.is_slot_held = False
+        self.slot_to_replace = None  # (bank, slot) waiting for a clip from the browser
+
         self.shader_layer = 0
 
         ### persisted data (use default if doesnt exits):
@@ -229,28 +234,60 @@ class Data(object):
 
     ##### setting and adding to sample mapping ######
 
-    def create_new_slot_mapping_in_first_open(self, file_name):
+    def create_new_slot_mapping_in_first_open(self, file_name, location=None):
         ######## used for mapping current video to next available slot ########
         for index, slot in enumerate(self.bank_data[self.bank_number]):
             if (not slot['name']):
-                self.create_new_slot_mapping(index, file_name)
+                self.create_new_slot_mapping(index, file_name, location)
                 return True
         return False
 
-    def create_new_slot_mapping(self, slot_number, file_name):
+    def create_new_slot_mapping(self, slot_number, file_name, location=None):
         ######## used for mapping current video to a specific slot ########
-        has_location, location = self._get_path_for_file(file_name)
+        has_location = location is not None
+        if not has_location:
+            has_location, location = self._get_path_for_file(file_name)
         print('file_name:{},has_location:{}, location:{}'.format(file_name, has_location, location))
         length = self._get_length_for_file(location)
         if length:
             new_slot = dict(name=file_name, location=location, length=length, start=-1, end=-1, rate=1)
             self._update_a_slots_data(slot_number, new_slot)
+            return True
+        return False
+
+    def swap_slots(self, slot_a, slot_b):
+        ######## swaps two slots of the current bank, returns the changed bankslot numbers ########
+        bank = self.bank_data[self.bank_number]
+        bank[slot_a], bank[slot_b] = bank[slot_b], bank[slot_a]
+        self._update_json(self.BANK_DATA_JSON, self.bank_data)
+
+        number_a = '{}-{}'.format(self.bank_number, slot_a)
+        number_b = '{}-{}'.format(self.bank_number, slot_b)
+        changes = {number_a: number_b, number_b: number_a}
+        self.next_bankslot = changes.get(self.next_bankslot, self.next_bankslot)
+        self.current_bankslot = changes.get(self.current_bankslot, self.current_bankslot)
+        return changes
+
+    def clear_slot(self, slot_number):
+        ######## empties one slot, and points whatever was due to load it at the next loaded slot ########
+        self._update_a_slots_data(slot_number, self.create_empty_bank()[0])
+
+        loaded_slots = self._get_list_of_loaded_slots_in_current_bank()
+        if loaded_slots:
+            cleared = '{}-{}'.format(self.bank_number, slot_number)
+            replacement = '{}-{}'.format(self.bank_number, self.get_next_loaded_slot(slot_number, loaded_slots))
+            if self.next_bankslot == cleared:
+                self.next_bankslot = replacement
+            if self.current_bankslot == cleared:
+                self.current_bankslot = replacement
 
     def clear_all_slots(self):
+        self.is_slot_held = False
         self.bank_data[self.bank_number] = self.create_empty_bank()
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
     def update_bank_number_by_amount(self, amount):
+        self.is_slot_held = False
         empty_bank = self.create_empty_bank()
         if (self.bank_data[-1] != empty_bank):
             self.bank_data.append(empty_bank)
@@ -261,7 +298,9 @@ class Data(object):
         self.bank_number = (self.bank_number + amount) % (len(self.bank_data))
 
     def update_next_slot_number(self, new_value, is_current=False):
-        if self.bank_data[self.bank_number][new_value]['location'] == '':
+        if not self._is_slot_number(new_value):
+            return False
+        elif self.bank_data[self.bank_number][new_value]['location'] == '':
             self.message_handler.set_message('INFO', 'the slot you pressed is empty')
             return False
         elif self.is_this_path_broken(self.bank_data[self.bank_number][new_value]['location']):
@@ -391,20 +430,31 @@ class Data(object):
 
     @staticmethod
     def get_next_loaded_slot(current_slot, loaded_slots):
-        i = (current_slot + 1) % len(loaded_slots)
-        while (i not in loaded_slots):
-            i = (i + 1) % len(loaded_slots)
-        return i
+        later_slots = [slot for slot in loaded_slots if slot > current_slot]
+        return min(later_slots) if later_slots else min(loaded_slots)
+
+    def _is_slot_number(self, slot_number):
+        ######## the playing clip has no slot ('*') once its slot was replaced or cleared ########
+        if slot_number == '*':
+            self.message_handler.set_message('INFO', 'this clip is not in a slot')
+            return False
+        return True
 
     def update_slot_start_to_this_time(self, slot_number, position):
+        if not self._is_slot_number(slot_number):
+            return
         self.bank_data[self.bank_number][slot_number]['start'] = position
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
     def update_slot_end_to_this_time(self, slot_number, position):
+        if not self._is_slot_number(slot_number):
+            return
         self.bank_data[self.bank_number][slot_number]['end'] = position
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
     def update_slot_rate_to_this(self, slot_number, rate):
+        if not self._is_slot_number(slot_number):
+            return
         self.bank_data[self.bank_number][slot_number]['rate'] = rate
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
@@ -477,6 +527,9 @@ class Data(object):
             from data_centre.plugin_collection import DisplayPlugin
             for plugin in self.plugins.get_plugins(DisplayPlugin):
                 display_modes.append(plugin.get_display_modes())
+
+        ## last, so it is one step back from the sampler and the other pages keep their numbers
+        display_modes.append(["SLOTS", 'NAV_SLOTS'])
 
         if not with_nav_mode:
             return [mode[0] for mode in display_modes]

@@ -87,23 +87,22 @@ class BrowserMenu(Menu):
         for browser_line in self.menu_list:
             is_file, name = self.extract_file_type_and_name_from_menu_format(browser_line['name'])
             if is_file:
-                is_slotted, bankslot_number = self._is_file_in_bank_data(name)
+                is_slotted, bankslot_number = self._is_file_in_bank_data(browser_line['path'])
                 if is_slotted:
                     browser_line['slot'] = bankslot_number
 
     def _add_folder_to_browser_list(self, current_path, current_level):
         ######## adds the folders and mp4 files at the current level to the results list. recursively recalls at deeper level if folder is open ########
-        # TODO make note of / investigate what happens with multiple folders of same name
         root, dirs, files = next(os.walk(current_path))
 
         indent = ' ' * 4 * (current_level)
         for folder in sorted(dirs):
             if folder[0]=='.':
                 continue
-            is_open, char = self._check_folder_state(folder)
-            self.menu_list.append(dict(name='{}{}{}'.format(indent, folder, char), slot='x'))
+            next_path = '{}/{}'.format(root, folder)
+            is_open, char = self._check_folder_state(next_path)
+            self.menu_list.append(dict(name='{}{}{}'.format(indent, folder, char), slot='x', path=next_path))
             if (is_open):
-                next_path = '{}/{}'.format(root, folder)
                 next_level = current_level + 1
                 self._add_folder_to_browser_list(next_path, next_level)
 
@@ -113,27 +112,32 @@ class BrowserMenu(Menu):
                 continue
             split_name = os.path.splitext(f)
             if (split_name[1].lower() in ['.mp4', '.mkv', '.avi', '.mov']):
-                self.menu_list.append(dict(name='{}{}'.format(indent, f), slot='-'))
+                self.menu_list.append(dict(name='{}{}'.format(indent, f), slot='-', path='{}/{}'.format(root, f)))
 
-    def _is_file_in_bank_data(self, file_name):
+    def _is_file_in_bank_data(self, path):
         ######## used for displaying the mappings in browser view ########
         for bank_index, bank in enumerate(self.data.bank_data):
             for slot_index, slot in enumerate(bank):
-                print('&&&&&&&&&&&&', slot)
-                if file_name == slot['name']:
+                if path == slot['location']:
                     return True, '{}-{}'.format(bank_index, slot_index)
         return False, ''
 
     def enter_on_browser_selection(self):
-        is_file, name = self.extract_file_type_and_name_from_menu_format(
-                self.menu_list[self.selected_list_index]['name'])
-        if is_file:
-            is_successful = self.data.create_new_slot_mapping_in_first_open(name)
+        ######## opens or closes a folder, or maps a clip. returns True if it replaced the clip in a slot ########
+        selected = self.menu_list[self.selected_list_index]
+        is_file, name = self.extract_file_type_and_name_from_menu_format(selected['name'])
+        has_replaced = False
+        if not is_file:
+            self.update_open_folders(selected['path'])
+        elif self.data.slot_to_replace:
+            self.data.bank_number, slot_number = self.data.slot_to_replace
+            has_replaced = self.data.create_new_slot_mapping(slot_number, name, selected['path'])
+        else:
+            is_successful = self.data.create_new_slot_mapping_in_first_open(name, selected['path'])
             if not is_successful:
                 self.message_handler.set_message('INFO', 'current bank is full')
-        else:
-            self.update_open_folders(name)
         self.generate_browser_list()
+        return has_replaced
 
 
 class SettingsMenu(Menu):
