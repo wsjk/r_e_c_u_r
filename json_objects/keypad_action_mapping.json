@@ -61,7 +61,7 @@
         "SHADER_PARAM": ["decrease_param_focus"],
         "PLAY_SHADER": ["decrease_param_focus"],
         "NAV_DETOUR": ["decrease_mix_shader"],
-		"NAV_LFO": ["decrease_selected_lfo_level"],
+		"NAV_LFO": ["decrease_selected_lfo_level", "select_previous_lfo_target"],
 		"NAV_WJMX": ["wj_select_previous_argument"],
 		"NAV_MOD": ["select_previous_shader_modulation_slot"]
 	},
@@ -71,7 +71,7 @@
         "SHADER_PARAM": ["increase_param_focus"],
         "PLAY_SHADER": ["increase_param_focus"],
         "NAV_DETOUR": ["increase_mix_shader"],
-		"NAV_LFO": ["increase_selected_lfo_level"],
+		"NAV_LFO": ["increase_selected_lfo_level", "select_next_lfo_target"],
 		"NAV_WJMX": ["wj_select_next_argument"],
         "NAV_QKSH": ["clear_current_preset"],
 		"NAV_MOD": ["select_next_shader_modulation_slot"]

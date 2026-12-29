@@ -343,8 +343,11 @@ class Data(object):
 
     def update_setting_value(self, setting_folder, setting_name, setting_value):
         self.settings[setting_folder][setting_name]['value'] = setting_value
-        self._update_json(self.SETTINGS_JSON, self.settings)
+        self.save_settings()
         return self.settings[setting_folder][setting_name]
+
+    def save_settings(self):
+        self._update_json(self.SETTINGS_JSON, self.settings)
 
     def _drop_removed_backends(self):
         ######## saved settings keep their own list of options, so it can still have ones that are gone ########

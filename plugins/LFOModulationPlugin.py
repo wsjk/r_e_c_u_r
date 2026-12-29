@@ -18,10 +18,11 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
     level = [0.0] * MAX_LFOS
     speed = 0.5
 
-    # TODO: enable assigning of LFOs to mod slots
-    # with combination/averaging...
-    # needs UI to control it and [ [ 0.0 ] * 4 ] * 4 to handle the mappings?
-    # currently each LFO maps directly to mod slot
+    # each LFO drives the modulation slot of the same number. which shader params a slot moves, and how far,
+    # is kept in shaders.modulation_level, so targets chosen here and levels set over MIDI/OSC are the same thing
+    TARGETS = [None] + [(layer, param) for layer in range(3) for param in range(4)]
+
+    frequency = 40  # ms between updates: the default of 100 is visibly steppy
 
     stop_flag = False
     pause_flag = False
@@ -39,11 +40,13 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
 
     def start_plugin(self):
         super().start_plugin()
+        self.last_delta = -1  # don't count the time spent disabled
         self.pc.shaders.root.after(0, self.run_automation)
 
     def stop_plugin(self):
         super().stop_plugin()
         self.save_presets()
+        self.release_params()
 
     def load_presets(self):
         print("trying load presets? %s " % self.PRESET_FILE_NAME)
@@ -72,9 +75,9 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             display.display_text.insert(END, "*" if self.selected_lfo == lfo else " ")
             display.display_text.insert(END, "lfo {} level: {:4.2f}% {}\t".format(lfo, value * 100, display.get_bar(value)))
             display.display_text.insert(END, "{}\t{}\n".format(self.last_lfo_status[lfo], display.get_bar(self.last_lfo_value[lfo])))
-            display.display_text.insert(END, "\tslot %s\t%s\n" % (display.get_mod_slot_label(lfo), self.formula[lfo]))
+            display.display_text.insert(END, "\tmoves %s\t%s\n" % (self.get_target_label(lfo), self.formula[lfo]))
 
-        display.display_text.insert(END, "\n")
+        display.display_text.insert(END, "<> lfo  [] level  FN+<> speed  FN+[] target\n")
 
     # AutomationSourcePlugin methods
     # methods/vars for AutomationSourcePlugin
@@ -93,7 +96,7 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             for slot, level in enumerate(data.get('levels')):
                 self.set_lfo_modulation_level(slot, level)
         if data.get('active') is not None:
-            self.active = data.get('active')
+            self.set_active(data.get('active'))
         if data.get('speed') is not None:
             self.set_lfo_speed_direct(data.get('speed'))
 
@@ -127,6 +130,8 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             (r"^decrease_selected_lfo_level$", self.decrease_selected_lfo_level),
             (r"^increase_lfo_speed", self.increase_lfo_speed),
             (r"^decrease_lfo_speed", self.decrease_lfo_speed),
+            (r"^select_next_lfo_target$", self.select_next_lfo_target),
+            (r"^select_previous_lfo_target$", self.select_previous_lfo_target),
             # TODO: changing formulas and LFO modes
         ]
 
@@ -135,6 +140,8 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             value = 0.0
         if (value > 1.0):
             value = 1.0
+        if value == 0.0 and self.level[slot] > 0.0:
+            self.release_param(slot)
         self.level[slot] = value
 
     def set_lfo_speed(self, speed):
@@ -148,8 +155,67 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
             self.speed = 2.0
 
     def toggle_lfo_active(self):
-        self.active = not self.active
+        self.set_active(not self.active)
+        if self.active:
+            self.ensure_something_moves()
         self.save_presets()
+
+    def set_active(self, active):
+        if self.active and not active:
+            self.release_params()
+        self.active = active
+
+    def release_param(self, lfo):
+        # 0.5 is the middle of the wave: puts the params back where their knobs are
+        self.pc.shaders.modulate_param_to_amount(lfo, 0.5)
+        self.last_lfo_value[lfo] = self.last_lfo_status[lfo] = None
+
+    def release_params(self):
+        for lfo in range(self.MAX_LFOS):
+            if self.level[lfo] > 0.0:
+                self.release_param(lfo)
+
+    def get_targets(self, lfo):
+        levels = self.pc.shaders.modulation_level
+        return [t for t in self.TARGETS if t is not None and levels[t[0]][t[1]][lfo] != 0]
+
+    def get_target_label(self, lfo):
+        targets = self.get_targets(lfo)
+        if not targets:
+            return "nothing"
+        if len(targets) > 1:
+            return "%s params" % len(targets)
+        return "layer %s x%s" % targets[0]
+
+    def set_target(self, lfo, target):
+        for layer, param in self.get_targets(lfo):
+            self.pc.shaders.set_param_layer_slot_modulation_level(param, layer, lfo, 0.0)
+        if target is not None:
+            layer, param = target
+            self.pc.shaders.set_param_layer_slot_modulation_level(param, layer, lfo, 1.0)
+        self.pc.data.save_settings()
+
+    def move_target(self, amount):
+        targets = self.get_targets(self.selected_lfo)
+        index = self.TARGETS.index(targets[0]) if targets else 0
+        self.set_target(self.selected_lfo, self.TARGETS[(index + amount) % len(self.TARGETS)])
+
+    def select_next_lfo_target(self):
+        self.move_target(1)
+
+    def select_previous_lfo_target(self):
+        self.move_target(-1)
+
+    def ensure_something_moves(self):
+        # without a target the LFOs run but nothing changes, so start with the param that is selected now
+        if any(self.level[lfo] > 0.0 and self.get_targets(lfo) for lfo in range(self.MAX_LFOS)):
+            return
+        lfo = self.selected_lfo
+        if not self.get_targets(lfo):
+            self.set_target(lfo, (self.pc.data.shader_layer, self.pc.shaders.focused_param))
+        if self.level[lfo] == 0.0:
+            self.level[lfo] = 1.0
+        self.pc.message_handler.set_message('INFO', 'lfo %s now moves %s' % (lfo, self.get_target_label(lfo)))
 
     def select_lfo(self, lfo):
         self.selected_lfo = lfo
@@ -233,23 +299,16 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
         return 1.0 - self.f_double_cos(position, level)
 
     def f_linear(self, position, level):
-        return position * level
+        return 0.5 + (position - 0.5) * level  # centred on 0.5 like the others
 
     # SequencePlugin methods
     def run_sequence(self, position):
-        import time
-        now = time.time()
-
         if self.pc.data.plugins is None:  # not initialised yet
             return
 
-        if not self.active:  # output is disabled
+        if not self.active or self.disabled:  # output is disabled
             return
 
         for lfo in range(0, self.MAX_LFOS):
-            # TODO: this is where would use assignable amounts and average across multiple inputs
             if self.level[lfo] > 0.0:
-                self.pc.actions.call_method_name(
-                        "modulate_param_%s_to_amount_continuous" % lfo,
-                        self.getLFO(position, lfo)
-                )
+                self.pc.shaders.modulate_param_to_amount(lfo, self.getLFO(position, lfo))

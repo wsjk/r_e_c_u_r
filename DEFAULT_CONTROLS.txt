@@ -587,7 +587,7 @@
 | e     | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
 | e     | NAV_SLOTS	| replace_selected_slot | |
 | e     | NAV_DETOUR    | decrease_mix_shader | |
-| e     | NAV_LFO       | decrease_selected_lfo_level | |
+| e     | NAV_LFO       | decrease_selected_lfo_level | select_previous_lfo_target | |
 | e     | NAV_MOD       | select_previous_shader_modulation_slot | |
 | e     | NAV_WJMX      | wj_select_previous_argument | |
 | e     | PLAY_SHADER   | decrease_param_focus | |
@@ -595,7 +595,7 @@
 | f     | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
 | f     | NAV_SLOTS	| clear_selected_slot | |
 | f     | NAV_DETOUR    | increase_mix_shader | |
-| f     | NAV_LFO       | increase_selected_lfo_level | |
+| f     | NAV_LFO       | increase_selected_lfo_level | select_next_lfo_target | |
 | f     | NAV_MOD       | select_next_shader_modulation_slot | |
 | f     | NAV_QKSH      | clear_current_preset | |
 | f     | NAV_WJMX      | wj_select_next_argument | |

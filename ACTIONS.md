@@ -203,6 +203,8 @@ for branch=dev
   * decrease_selected_lfo_level	(from LFOModulationPlugin)
   * increase_lfo_speed	(from LFOModulationPlugin)
   * decrease_lfo_speed	(from LFOModulationPlugin)
+  * select_next_lfo_target	(from LFOModulationPlugin)
+  * select_previous_lfo_target	(from LFOModulationPlugin)
   * (.*)&&(.*)	(from ManipulatePlugin)
   * invert|(.*)	(from ManipulatePlugin)
   * f:(.*):|(.*)	(from ManipulatePlugin)

@@ -226,9 +226,10 @@ class Shaders(object):
             self.update_param_layer(param, layer)
 
     def get_modulation_value_list(self, amount, values, levels):
-        l = []
-        for i, v in enumerate(values):
-            l.append(self.get_modulation_value(amount, v, levels[i]))
+        # only slots that are in use count, or the unused ones would water the modulation down
+        l = [self.get_modulation_value(amount, v, levels[i]) for i, v in enumerate(values) if levels[i] != 0]
+        if not l:
+            return amount
 
         # print ("got mean %s from amount %s with %s*%s" % (mean(l), amount, values, levels))
         return mean(l)
@@ -257,10 +258,8 @@ class Shaders(object):
             plugin.set_modulation_value(param, self.modulation_value[param])
         for layer, params in enumerate(self.selected_param_list):
             for ip, p in enumerate(params):
-                for p2, v in enumerate(self.modulation_level[layer][ip]):
-                    if v != 0:
-                        self.update_param_layer(ip, layer)
-                        break
+                if self.modulation_level[layer][ip][param] != 0:
+                    self.update_param_layer(ip, layer)
 
     def set_param_layer_offset_modulation_level(self, param, layer, level):
         layer = (self.data.shader_layer + layer) % 3
