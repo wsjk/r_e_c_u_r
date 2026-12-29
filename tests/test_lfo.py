@@ -40,6 +40,7 @@ class LFOTest(unittest.TestCase):
         self.data.detour_mix = 0.5
 
         self.collection = mock.MagicMock(data=self.data, shaders=self.shaders)
+        self.collection.actions.video_driver.current_player.alpha = 255
         self.collection.actions.send_detour_mix = lambda amount: self.sent.append(('detour', None, amount))
         self.collection.read_json.return_value = {'levels': [1.0] * 4, 'active': False, 'speed': 0.5}
         self.plugin = LFOModulationPlugin(self.collection)
