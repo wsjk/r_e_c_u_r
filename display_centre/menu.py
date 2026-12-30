@@ -122,6 +122,15 @@ class BrowserMenu(Menu):
                     return True, '{}-{}'.format(bank_index, slot_index)
         return False, ''
 
+    def get_selected_clip(self):
+        ######## name and path, or nothing if a folder is selected ########
+        if self.menu_list:
+            selected = self.menu_list[self.selected_list_index]
+            is_file, name = self.extract_file_type_and_name_from_menu_format(selected['name'])
+            if is_file:
+                return name, selected['path']
+        return None, None
+
     def enter_on_browser_selection(self):
         ######## opens or closes a folder, or maps a clip. returns True if it replaced the clip in a slot ########
         selected = self.menu_list[self.selected_list_index]

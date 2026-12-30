@@ -95,7 +95,7 @@
 | control_change 42     | CONFIRM       | perform_confirm_action | |
 | control_change 42     | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | control_change 42     | LENGTH_SET    | record_fixed_length | |
-| control_change 42     | NAV_BROWSER   | enter_on_browser_selection | |
+| control_change 42     | NAV_BROWSER   | enter_on_browser_selection | convert_selected_clip | |
 | control_change 42     | NAV_DETOUR    | toggle_detour_play | |
 | control_change 42     | NAV_LFO       | toggle_lfo_active | |
 | control_change 42     | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -226,7 +226,7 @@
 | note_on 38    | CONFIRM       | perform_confirm_action | |
 | note_on 38    | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | note_on 38    | LENGTH_SET    | record_fixed_length | |
-| note_on 38    | NAV_BROWSER   | enter_on_browser_selection | |
+| note_on 38    | NAV_BROWSER   | enter_on_browser_selection | convert_selected_clip | |
 | note_on 38    | NAV_DETOUR    | toggle_detour_play | |
 | note_on 38    | NAV_LFO       | toggle_lfo_active | |
 | note_on 38    | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -310,7 +310,7 @@
 | note_on 74    | CONFIRM       | perform_confirm_action | |
 | note_on 74    | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | note_on 74    | LENGTH_SET    | record_fixed_length | |
-| note_on 74    | NAV_BROWSER   | enter_on_browser_selection | |
+| note_on 74    | NAV_BROWSER   | enter_on_browser_selection | convert_selected_clip | |
 | note_on 74    | NAV_DETOUR    | toggle_detour_play | |
 | note_on 74    | NAV_LFO       | toggle_lfo_active | |
 | note_on 74    | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -443,7 +443,7 @@
 | c     | CONFIRM       | perform_confirm_action | |
 | c     | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | c     | LENGTH_SET    | record_fixed_length | |
-| c     | NAV_BROWSER   | enter_on_browser_selection | |
+| c     | NAV_BROWSER   | enter_on_browser_selection | convert_selected_clip | |
 | c     | NAV_DETOUR    | toggle_detour_play | |
 | c     | NAV_LFO       | toggle_lfo_active | |
 | c     | NAV_PLUGINS   | enter_on_plugins_selection | |
@@ -602,7 +602,7 @@
 | c     | CONFIRM       | perform_confirm_action | |
 | c     | DEFAULT       | toggle_action_on_player | toggle_show_on_player | |
 | c     | LENGTH_SET    | record_fixed_length | |
-| c     | NAV_BROWSER   | enter_on_browser_selection | |
+| c     | NAV_BROWSER   | enter_on_browser_selection | convert_selected_clip | |
 | c     | NAV_DETOUR    | toggle_detour_play | |
 | c     | NAV_LFO       | toggle_lfo_active | select_next_lfo_wave | |
 | c     | NAV_PLUGINS   | enter_on_plugins_selection | |

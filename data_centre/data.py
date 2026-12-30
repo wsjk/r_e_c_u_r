@@ -10,6 +10,7 @@ from shutil import copyfile
 from omxplayer.player import OMXPlayer
 
 from data_centre import plugin_collection
+from data_centre.clip_converter import ClipConverter
 from data_centre.clip_resolutions import ClipResolutions
 
 
@@ -78,6 +79,7 @@ class Data(object):
         self.current_bankslot = '0-0'
 
         self.clip_resolutions = ClipResolutions()
+        self.clip_converter = ClipConverter(self.PATHS_TO_BROWSER)
 
         ### state of the SLOTS page
         self.selected_slot = 0
@@ -111,6 +113,7 @@ class Data(object):
                                                    self.default_settings['user_input']['REMOTE_SERVER'])['value'] = 'disabled'  # remote server off at boot
             self._drop_removed_backends()
             self._confirm_before_reboot()
+            self.settings['system'].setdefault('CONVERT_ALL', self.default_settings['system']['CONVERT_ALL'])
 
         self.key_mappings = self._read_json(self.KEYPAD_MAPPING_JSON)
         self.osc_mappings = self._read_json(self.OSC_MAPPING_JSON)
@@ -274,6 +277,18 @@ class Data(object):
         self.next_bankslot = changes.get(self.next_bankslot, self.next_bankslot)
         self.current_bankslot = changes.get(self.current_bankslot, self.current_bankslot)
         return changes
+
+    def is_clip_in_a_slot(self, location):
+        return any(slot['location'] == location for bank in self.bank_data for slot in bank)
+
+    def replace_clip_in_slots(self, location, new_location, new_length):
+        ######## points every slot with this clip at another copy of it, and keeps the trim and speed ########
+        for bank in self.bank_data:
+            for slot in bank:
+                if slot['location'] == location:
+                    slot.update(name=os.path.basename(new_location), location=new_location, length=new_length,
+                                end=min(slot['end'], new_length))
+        self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
     def clear_slot(self, slot_number):
         ######## empties one slot, and points whatever was due to load it at the next loaded slot ########

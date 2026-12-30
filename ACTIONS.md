@@ -1,14 +1,19 @@
 # Auto-generated Actions list
 
-Wed Dec 30 09:47:30 MST 2026
+Wed Dec 30 11:09:24 MST 2026
 
 for branch=master
 
 # Methods
+  *   _check_conversions
+  *   _finish_conversion(conversion)
   *   _is_selected_slot_empty
+  *   _is_video_in_use
   *   _load_this_slot_into_next_player(slot)
   *   _move_slot_selection(amount)
+  *   _start_checking_conversions
   *   _stop_editing_slots
+  *   _use_copy_in_slots(conversion)
   *   change_composite_setting(setting_value)
   *   change_hdmi_settings(setting_value)
   *   change_output_mode(setting_value)
@@ -26,6 +31,8 @@ for branch=master
   *   confirm_reboot
   *   confirm_shutdown
   *   confirm_switch_dev_mode(state)
+  *   convert_all_clips
+  *   convert_selected_clip
   *   cycle_display_mode
   *   cycle_display_mode_back
   *   cycle_midi_port_index
@@ -182,6 +189,7 @@ for branch=master
   *   toggle_x3_as_speed
   *   toggle_x_autorepeat
   *   try_pull_code_and_reset
+  *   use_converted_clip
 
 ## Dynamic routes
   * play_shader_([0-9])_([0-9])

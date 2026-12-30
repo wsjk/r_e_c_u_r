@@ -91,14 +91,31 @@ The browser and the sampler have a `res` column with the shorter side of the pic
 
 ## Convert clips to 720p
 
-A pi 3 can mix two 720p clips smoothly, but not a 1080p clip with another. [utils/recur720](../utils/recur720) makes 720p copies on a computer that has `python3` and `ffmpeg`, and an ssh key for the pi:
+A pi 3 can mix two 720p clips smoothly, but not a 1080p clip with another. Make 720p copies on r_e_c_u_r itself, or faster on a computer. Both put copies in a `720p` folder with `_720p` added to their names, never change originals, limit clips to 30 fps and add a keyframe every half second, which makes start points more exact.
+
+### On r_e_c_u_r
+
+In the browser, select a clip and press `FN` + `■`. If the clip is in a slot, r_e_c_u_r asks whether the slot should use the copy: `■` for yes, `<` or `>` for no. The slot keeps its start, end and speed. Press `FN` + `■` on the clip again to stop converting it.
+
+`CONVERT_ALL` in the `system` settings converts every clip on the usb drive that is larger than 720p. Select it again to stop. It leaves the slots alone; press `FN` + `■` on a converted clip to use its copy.
+
+- it only works while no clip is playing and the camera is off, as they need the same video hardware. Pause with `■`; it goes on by itself
+- a 1 minute clip takes between 1 and 2 minutes on a pi 3. The browser shows the progress in the bottom line
+- it converts H.264 up to 1080p. Larger clips and HEVC need a computer
+- it is heavy work: with a weak power supply the pi can freeze. Use 5 V, 2.5 A
+
+The code is in `data_centre/clip_converter.py`.
+
+### On a computer
+
+[utils/recur720](../utils/recur720) makes 720p copies on a computer that has `python3` and `ffmpeg`, and an ssh key for the pi:
 
 ```
 recur720 --pi                convert the clips on the pi's usb drive
 recur720 CLIP_OR_FOLDER...   convert clips on this computer, then copy them to the pi's usb drive
 ```
 
-Copies go in a `720p` folder with `_720p` added to their names, and originals are never changed. Clips that are small enough or already converted are skipped, so it is safe to run again. It also limits clips to 30 fps and adds a keyframe every half second, which makes start points more exact.
+Clips that are small enough or already converted are skipped, so it is safe to run again.
 
 It connects to `pi@raspberrypi.local`; set `RECUR_PI` to use another address.
 

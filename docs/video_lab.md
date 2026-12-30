@@ -160,11 +160,29 @@ Higher resolutions need more decoding power. The `res` column on the `SAMPLER` a
 | `..` | The resolution is still being read. |
 | `?` | The resolution could not be read. |
 
-> 🔧 **CONVERT TO 720P**
-> Use 720p clips for random mix, parallel playback and 2-input shaders. A script converts clips on a computer and leaves the originals unchanged: see [Convert clips to 720p](slots_random_mix_and_720p.md#convert-clips-to-720p).
+### Convert clips to 720p
+
+Use 720p clips for random mix, parallel playback and 2-input shaders. r_e_c_u_r can transcode larger clips with the hardware encoder.
+
+1. **PRESS** `■` on the `SAMPLER` page to pause playback.
+2. Open the `BROWSER` page and select the clip.
+3. **HOLD** `FN` and **PRESS** `■` to start the conversion.
+4. If the clip is in a slot, **PRESS** `■` to use the copy in that slot, or `<` to keep the original.
+
+**CHECK** the progress in the bottom line of the `BROWSER`. The copy is saved in the `720p` folder on the same drive. The original is not changed, and the slot keeps its loop points and rate. `FN` + `■` on the same clip cancels the conversion.
+
+> ⭐ **CONVERT THE WHOLE DRIVE**
+> In `SETTINGS`, `system`, select `CONVERT_ALL` and **PRESS** `■`. Select it again to cancel. The slots are not changed.
+
+> ❗ **CONVERSION PAUSES DURING PLAYBACK**
+> Playback and capture use the same hardware. Conversion resumes when playback is paused. A 1-minute clip takes about 1 to 2 minutes.
+
+> 🔧 **REQUIREMENTS**
+> The source must be H.264, up to 1080p. For 4K or HEVC files, or large batches, [convert on a computer](slots_random_mix_and_720p.md#on-a-computer). Use a 5 V, 2.5 A power supply: conversion is a heavy load.
 
 🏁 **EXERCISE: Check your clips**
 - [ ] Find every clip in the bank that is larger than 720p
+- [ ] Convert one of them and use the copy in its slot
 
 ---
 
@@ -570,6 +588,7 @@ The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 
 | setting | function |
 | --- | --- |
+| `CONVERT_ALL` | converts every clip on the USB drive to 720p: see [Part 5](#part-5--clip-resolution) |
 | `EJECT_USB_DRIVES` | unmounts USB drives. Use it before removing a drive |
 | `CLEAR_MESSAGE_BAR` | clears the message bar |
 | `RESTART_PROGRAM` | restarts r_e_c_u_r |
@@ -606,6 +625,7 @@ The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 | No `SHDR_BNK` page | Enable `USE_SHADER_BANK` in `SETTINGS`, `shader` |
 | No `PLUGINS` page | Enable `USE_PLUGINS` in `system` and `USE_SHADER` in `shader` |
 | The display shows video instead of the interface | `FN` + `5` turns off screen mirror |
+| Conversion does not progress | Pause playback and stop the capture preview |
 | Web remote does not respond | Enable `REMOTE_SERVER` again, and check `OSC_INPUT` |
 | Video output is frozen but the interface responds | `SETTINGS`, `system`, `RESTART_OPENFRAMEWORKS` |
 | r_e_c_u_r is unstable | `SETTINGS`, `system`, `RESTART_PROGRAM`. If that fails, `REBOOT_PI`: `■` confirms, `<` or `>` cancels |
@@ -632,6 +652,7 @@ The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 | `<` `>` on `SAMPLER` | decrease, increase playback rate |
 | `[` `]` on `SAMPLER` | clear start, end point |
 | `■` on `SAMPLER` | show or hide the clip |
+| `■` on `BROWSER` | convert the clip to 720p, or cancel |
 | `<` `>` on `LFOMODU` | decrease, increase LFO rate |
 | `[` `]` on `LFOMODU` | select LFO target |
 | `■` on `LFOMODU` | next waveform |
