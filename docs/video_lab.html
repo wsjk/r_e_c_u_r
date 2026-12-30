@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Video Lab for r_e_c_u_r</title><style>
+@page { size: A4; margin: 13mm 14mm 16mm; @bottom-center { content: counter(page); font: bold 10pt Verdana, sans-serif; color: #888 } }
+@page cover { margin: 0; @bottom-center { content: none } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { margin: 0; background: #e9ebf1; color: #22232b; font: 17px/1.5 Poppins, Verdana, 'DejaVu Sans', sans-serif }
+h1, h2, h3, .part, .mission b, .box b:first-child { font-family: 'Arial Rounded MT Bold', 'Baloo 2', Nunito, Verdana, sans-serif }
+section { max-width: 860px; margin: 28px auto; padding: 0 44px 34px; background: #fff; border-radius: 18px; overflow: hidden }
+.part { margin: 0 -44px 26px; padding: 9px 44px; background: var(--c); color: #fff; font-size: 14px; letter-spacing: 1px }
+h2 { margin: 0 0 18px; font-size: 38px; line-height: 1.15 }
+h2::after { content: ''; display: block; width: 90px; height: 9px; margin-top: 12px; border-radius: 5px; background: var(--c) }
+h3 { margin: 26px 0 8px; font-size: 23px }
+a { color: var(--c) }
+svg { display: block; width: 100%; height: auto; margin: 18px 0 }
+code { padding: 1px 7px; border-radius: 6px; background: #2d2e36; color: #fff; font: bold .84em Menlo, 'DejaVu Sans Mono', Consolas, monospace; white-space: nowrap }
+.do { padding: 1px 9px; border: 2px solid #ea4c74; border-radius: 99px; color: #d6335d; font-size: .76em; font-weight: bold; letter-spacing: .5px }
+ol { margin: 16px 0; padding: 0; list-style: none; counter-reset: step }
+ol li { position: relative; min-height: 34px; margin: 11px 0; padding: 3px 0 0 48px; counter-increment: step }
+ol li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; font: bold 17px/34px Verdana, sans-serif; text-align: center }
+table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 16px }
+th { padding: 8px 10px; background: var(--c); color: #fff; text-align: left }
+td { padding: 8px 10px; border-bottom: 1px solid #d9dce5; vertical-align: top }
+.box { margin: 16px 0; padding: 13px 20px; border: 2px solid; border-radius: 16px }
+.box p { margin: 0 } .box b:first-child { display: block }
+.tip { border-color: #3d7bf5; background: #eaf1ff } .tip b:first-child { color: #2257c5 }
+.oops { border-color: #ea4c74; background: #fff0f3 } .oops b:first-child { color: #c52b52 }
+.help { border-color: #2f9c5a; background: #ebf8f0 } .help b:first-child { color: #22763f }
+.mission { margin: 20px 0 0; padding: 14px 20px; border: 3px dashed #e0a100; border-radius: 16px; background: #fff9e3 }
+.mission ul { margin: 8px 0 0; padding: 0; list-style: none } .mission li { margin: 6px 0 }
+.mission li::before { content: ''; display: inline-block; width: 17px; height: 17px; margin-right: 11px; border: 2px solid #22232b; border-radius: 4px; vertical-align: -3px }
+.cover { padding: 90px 44px; background: #0d0e13; color: #fff; text-align: center }
+.cover h1 { margin: 0; font-size: 84px; line-height: 1.1 } .cover p { font-size: 21px } .cover svg { margin: 50px 0 }
+@media (max-width: 640px) { section { margin: 0; padding: 0 18px 28px; border-radius: 0 } .part { margin: 0 -18px 20px; padding: 9px 18px }
+  .cover { padding: 50px 18px } .cover h1 { font-size: 52px } h2 { font-size: 30px } code { white-space: normal } td, th { padding: 6px } }
+@media print {
+  body { background: #fff; font-size: 11pt; line-height: 1.4 } table { font-size: 10.5pt }
+  p, svg, ol, table, .box, .mission { margin: 10px 0 } ol li { margin: 6px 0 } .box, .mission { padding: 9px 16px }
+  section { max-width: none; margin: 0; padding: 0; border-radius: 0; overflow: visible; break-before: page }
+  .part { margin: 0 0 14px; padding: 6px 16px; border-radius: 9px }
+  .cover p { margin: 24px 0 } .cover { page: cover; height: 296mm; padding: 38mm 16mm; break-before: auto }
+  svg, .box, .mission, table, ol { break-inside: avoid } h2, h3 { break-after: avoid }
+}
+</style></head><body>
+<section class="cover"><h1>🎬 VIDEO LAB</h1><p><b>Everything your r_e_c_u_r can do, one step at a time.</b></p><svg role="img" aria-label="The r_e_c_u_r screen and its keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SAMPLER</text>
+<text x='38' y='78' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0-slot name              length start end   res</text>
+<rect x='34' y='83' width='516' height='21' fill='#fff'/>
+<text x='38' y='99' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  0    beach             00:12              720</text>
+<text x='38' y='120' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  1    city              00:10              720</text>
+<text x='38' y='141' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  2    dog               00:31             1080</text>
+<text x='38' y='162' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  3    robot             00:08              720</text>
+<text x='38' y='183' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  4</text>
+<text x='38' y='204' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  5</text>
+<text x='38' y='225' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  6</text>
+<text x='38' y='246' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  7</text>
+<text x='38' y='267' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  8</text>
+<text x='38' y='288' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  9</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: PLAYER</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+</svg><p>This lab belongs to: ______________________</p>
+<p>This book is like a LEGO manual for video. The pictures have numbered dots. Do the dots in order and something cool happens.</p></section>
+<section id="how-this-book-works" style="--c:#3d7bf5"><div class="part">VIDEO LAB</div><h2>How this book works</h2>
+<table><tr><th>you see</th><th>you do</th></tr><tr><td><span class="do">TAP</span></td><td>press the key and let go</td></tr><tr><td><span class="do">HOLD</span></td><td>keep your finger down while you do the next thing</td></tr><tr><td><span class="do">LOOK</span></td><td>check the little screen</td></tr><tr><td><code>FN</code> + <code>&gt;</code></td><td>hold <code>FN</code>, and while you hold it, tap <code>&gt;</code></td></tr></table>
+<ul><li>⭐ <b>PRO TIP</b>: an extra trick</li><li>❗ <b>OOPS!</b>: how to fix it when something goes wrong. It will. That's fine.</li><li>🏁 <b>MISSION</b>: something to try. There are no wrong answers. If it looks cool, it IS cool.</li></ul>
+<p><b>Your journey:</b> <a href="#part-1--meet-your-r_e_c_u_r">1 · Meet it</a> → <a href="#part-2--play-your-clips">2 · Play</a> → <a href="#part-3--shuffle-your-slots">3 · Slots</a> → <a href="#part-4--fast-and-slow">4 · Speed</a> → <a href="#part-5--big-clips-and-small-clips">5 · Clip size</a> → <a href="#part-6--house-rules">6 · Rules</a> → <a href="#part-7--lights-camera">7 · Camera</a> → <a href="#part-8--magic-glasses">8 · Effects</a> → <a href="#part-9--echoes-and-flashes">9 · Echoes</a> → <a href="#part-10--the-robot-dj">10 · Robot DJ</a> → <a href="#part-11--make-it-wobble">11 · Wobble</a> → <a href="#part-12--more-plugins">12 · Plugins</a> → <a href="#part-13--the-flip-book">13 · Flip-book</a> → <a href="#part-14--knobs-sliders-and-your-phone">14 · Remote</a> → <a href="#part-15--the-control-room">15 · Settings</a> → <a href="#help">HELP!</a> → <a href="#cheat-sheet">Cheat sheet</a></p>
+<p>Parts 1 to 5 are the start. After that, pick whatever looks fun.</p></section>
+<section id="part-1--meet-your-r_e_c_u_r" style="--c:#3d7bf5"><div class="part">PART 1</div><h2>Meet your r_e_c_u_r</h2>
+<svg role="img" aria-label="The r_e_c_u_r screen and its keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SAMPLER</text>
+<text x='38' y='78' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0-slot name              length start end   res</text>
+<rect x='34' y='83' width='516' height='21' fill='#fff'/>
+<text x='38' y='99' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  0    beach             00:12              720</text>
+<text x='38' y='120' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  1    city              00:10              720</text>
+<text x='38' y='141' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  2    dog               00:31             1080</text>
+<text x='38' y='162' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  3    robot             00:08              720</text>
+<text x='38' y='183' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  4</text>
+<text x='38' y='204' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  5</text>
+<text x='38' y='225' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  6</text>
+<text x='38' y='246' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  7</text>
+<text x='38' y='267' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  8</text>
+<text x='38' y='288' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  9</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: PLAYER</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+</svg>
+<p>r_e_c_u_r is a video player you can play like a drum machine. Each video is called a <b>clip</b>. Clips sit in <b>slots</b>, numbered <code>0</code> to <code>9</code>. Ten slots together make a <b>bank</b>.</p>
+<h3>Switch it on</h3>
+<ol><li><div>Put some videos on a USB stick and plug it in.</div></li><li><div>Plug r_e_c_u_r into your TV or projector.</div></li><li><div>Plug in the power. After a moment the little screen wakes up.</div></li></ol>
+<div class="box tip"><p><b>⭐ THE BIG SECRET: FN</b> Almost every key has two jobs. Tap it for job one. Hold <code>FN</code> and tap it for job two.</p></div>
+<h3>Turn the pages</h3>
+<ol><li><div><span class="do">TAP</span> <code>DSPLY</code> to see the next page. Every page does a different job.</div></li><li><div><span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>DSPLY</code> to go back one page.</div></li><li><div><span class="do">LOOK</span> at the pink word at the top. It tells you which page you are on.</div></li></ol>
+<div class="box tip"><p><b>⭐ SHORTCUT</b> <span class="do">HOLD</span> <code>DSPLY</code> and <span class="do">TAP</span> a number to jump: <code>0</code> is <code>SAMPLER</code>, <code>1</code> is <code>BROWSER</code>, <code>2</code> is <code>SETTINGS</code>.</p></div>
+<h3>Load your clips</h3>
+<ol><li><div>Go to the <code>BROWSER</code> page. It shows your USB stick and the videos inside r_e_c_u_r.</div></li><li><div><span class="do">TAP</span> <code>&lt;</code> or <code>&gt;</code> to move. <code>FN</code> with them jumps a whole page.</div></li><li><div><span class="do">TAP</span> <code>■</code> to open a folder, or to put a clip in the next free slot.</div></li></ol>
+<div class="box oops"><p><b>❗ MY VIDEO IS NOT THERE?</b> It only shows files ending in <code>.mp4</code>, <code>.mkv</code>, <code>.mov</code> or <code>.avi</code>. <code>.mp4</code> works best.</p></div>
+<div class="mission">🏁 <b>MISSION: Ready to go</b><ul><li>Find the <code>SAMPLER</code>, <code>BROWSER</code> and <code>SETTINGS</code> pages</li><li>Put 4 clips in slots 0 to 3</li></ul></div></section>
+<section id="part-2--play-your-clips" style="--c:#ea4c74"><div class="part">PART 2</div><h2>Play your clips</h2>
+<p>Go to the <code>SAMPLER</code> page. This is home.</p>
+<svg role="img" aria-label="The SAMPLER page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SAMPLER</text>
+<text x='38' y='78' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0-slot name              length start end   res</text>
+<rect x='34' y='83' width='516' height='21' fill='#fff'/>
+<text x='38' y='99' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  0    beach             00:12 00:03 00:07  720</text>
+<text x='38' y='120' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  1    city              00:10              720</text>
+<text x='38' y='141' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  2    dog               00:31             1080</text>
+<text x='38' y='162' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  3    robot             00:08              720</text>
+<text x='38' y='183' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  4</text>
+<text x='38' y='204' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  5</text>
+<text x='38' y='225' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  6</text>
+<text x='38' y='246' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  7</text>
+<text x='38' y='267' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  8</text>
+<text x='38' y='288' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  9</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: PLAYER</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#ea4c74' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#ea4c74' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#ea4c74' stroke-width='6'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#ea4c74' stroke-width='6'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#ea4c74' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#ea4c74' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='739' cy='43' r='15' fill='#ea4c74' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='657' cy='125' r='15' fill='#ea4c74' stroke='#fff' stroke-width='3'/>
+<text x='657' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='739' cy='125' r='15' fill='#ea4c74' stroke='#fff' stroke-width='3'/>
+<text x='739' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='985' cy='125' r='15' fill='#ea4c74' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+</svg>
+<h3>Jump between clips</h3>
+<p><span class="do">TAP</span> a number key and that clip gets ready. <span class="do">TAP</span> <code>→</code> to jump to it now. If you don't, it starts by itself when the clip on screen ends. The top of the screen shows what plays <code>NOW</code> and what is <code>NEXT</code>.</p>
+<p><span class="do">TAP</span> <code>■</code> to pause. <span class="do">TAP</span> it again to go on.</p>
+<h3>Loop the best bit</h3>
+<ol><li><div><span class="do">TAP</span> <code>&lt;</code> or <code>&gt;</code> to jump back or forward in the clip.</div></li><li><div>Just before the best bit, <span class="do">TAP</span> <code>[</code>. The clip now starts here.</div></li><li><div>Just after it, <span class="do">TAP</span> <code>]</code>. The clip now ends here.</div></li><li><div>Changed your mind? <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>[</code> or <code>]</code> to take the mark away.</div></li></ol>
+<div class="box tip"><p><b>⭐ BIG JUMPS, SMALL JUMPS</b> <code>FN</code> + <code>3</code> makes the jumps of <code>&lt;</code> and <code>&gt;</code> smaller, <code>FN</code> + <code>4</code> makes them bigger: from half a second to two minutes.</p></div>
+<h3>More banks</h3>
+<p>One bank full? There are more. <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>1</code> for the next bank, or <code>0</code> for the one before.</p>
+<div class="box oops"><p><b>❗ BE CAREFUL WITH <code>FN</code> + <code>2</code></b> It empties the whole bank. There is no undo. The video files are safe.</p></div>
+<div class="mission">🏁 <b>MISSION: First jam</b><ul><li>Jump between 4 clips in time with a song</li><li>Find the funniest second of a clip and loop only that</li></ul></div></section>
+<section id="part-3--shuffle-your-slots" style="--c:#f27437"><div class="part">PART 3</div><h2>Shuffle your slots</h2>
+<p>Clips in the wrong order? The <code>SLOTS</code> page is where you tidy up.</p>
+<svg role="img" aria-label="The SLOTS page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SLOTS</text>
+<text x='38' y='78' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0-slot name              length start end   res</text>
+<text x='38' y='99' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>&gt; 0    beach             00:12              720</text>
+<text x='38' y='120' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  1    city              00:10              720</text>
+<rect x='34' y='125' width='516' height='21' fill='#fff'/>
+<text x='38' y='141' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  2    dog               00:31             1080</text>
+<text x='38' y='162' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  3    robot             00:08              720</text>
+<text x='38' y='183' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  4</text>
+<text x='38' y='204' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  5</text>
+<text x='38' y='225' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  6</text>
+<text x='38' y='246' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  7</text>
+<text x='38' y='267' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  8</text>
+<text x='38' y='288' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  9</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>■ : move   [ : replace   ] : clear</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#f27437' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#f27437' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#f27437' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#f27437' stroke-width='6'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#f27437' stroke-width='6'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#f27437' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='739' cy='43' r='15' fill='#f27437' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='821' cy='43' r='15' fill='#f27437' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='657' cy='125' r='15' fill='#f27437' stroke='#fff' stroke-width='3'/>
+<text x='657' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='739' cy='125' r='15' fill='#f27437' stroke='#fff' stroke-width='3'/>
+<text x='739' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+</svg>
+<p><b>Get there:</b> from the <code>SAMPLER</code> page, <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>DSPLY</code>. It is one page back.</p>
+<ol><li><div><span class="do">TAP</span> <code>&lt;</code> or <code>&gt;</code> to choose a slot. The white bar shows where you are.</div></li><li><div><span class="do">TAP</span> <code>■</code> to pick the clip up. Now <code>&lt;</code> and <code>&gt;</code> carry it around. <span class="do">TAP</span> <code>■</code> again to drop it.</div></li><li><div><span class="do">TAP</span> <code>[</code> to swap this clip for a different one. The <code>BROWSER</code> opens. Choose a clip and you come straight back.</div></li><li><div><span class="do">TAP</span> <code>]</code> to empty the slot.</div></li></ol>
+<div class="box oops"><p><b>❗ BE CAREFUL WITH <code>]</code></b> There is no undo. The video file is safe, but you have to load it into the slot again.</p></div>
+<div class="box tip"><p><b>⭐ CHANGED YOUR MIND?</b> Pressed <code>[</code> by accident? <span class="do">TAP</span> <code>DSPLY</code> and nothing is swapped.</p></div>
+<div class="mission">🏁 <b>MISSION: Tidy up</b><ul><li>Move your best clip to slot 0</li><li>Swap your most boring clip for a better one</li></ul></div></section>
+<section id="part-4--fast-and-slow" style="--c:#2f97cf"><div class="part">PART 4</div><h2>Fast and slow</h2>
+<svg role="img" aria-label="The speed keys with numbered dots" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SAMPLER</text>
+<text x='38' y='78' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0-slot name              length start end   res</text>
+<rect x='34' y='83' width='516' height='21' fill='#fff'/>
+<text x='38' y='99' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  0    beach             00:12              720</text>
+<text x='38' y='120' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  1    city              00:10              720</text>
+<text x='38' y='141' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  2    dog               00:31             1080</text>
+<text x='38' y='162' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  3    robot             00:08              720</text>
+<text x='38' y='183' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  4</text>
+<text x='38' y='204' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  5</text>
+<text x='38' y='225' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  6</text>
+<text x='38' y='246' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  7</text>
+<text x='38' y='267' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  8</text>
+<text x='38' y='288' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  9</text>
+<rect x='34' y='324' width='516' height='28' fill='#2747e8'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#fff' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>changing rate to 1.25</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#3fa7dc' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#3fa7dc' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#3fa7dc' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#3fa7dc' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='739' cy='43' r='15' fill='#3fa7dc' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='985' cy='125' r='15' fill='#3fa7dc' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+</svg>
+<p>Start on the <code>SAMPLER</code> page with a clip playing.</p>
+<ol><li><div><span class="do">HOLD</span> <code>FN</code>.</div></li><li><div><span class="do">TAP</span> <code>&lt;</code> to go slower.</div></li><li><div><span class="do">TAP</span> <code>&gt;</code> to go faster.</div></li></ol>
+<p><span class="do">LOOK</span>: the screen tells you the speed. <code>1</code> is normal, <code>0.5</code> is half speed, <code>2</code> is double. Each tap is a little step of 0.25, and 3 is the fastest. r_e_c_u_r remembers the speed for that slot.</p>
+<div class="box tip"><p><b>⭐ BACKWARDS?</b> That only works with a different video player inside. In <code>SETTINGS</code>, <code>video</code>, change <code>VIDEOPLAYER_BACKEND</code> to <code>ofvideoplayer</code>. It makes r_e_c_u_r work much harder, so change it back afterwards. Then go below 0.</p></div>
+<div class="box oops"><p><b>❗ STUCK ON SUPER SLOW?</b> You went down to 0 or lower. <span class="do">HOLD</span> <code>FN</code> and keep tapping <code>&gt;</code> until the screen says <code>1</code>.</p></div>
+<div class="mission">🏁 <b>MISSION: Time bender</b><ul><li>Find a clip that looks better at 0.25</li><li>Find a clip that is funny at 3</li></ul></div></section>
+<section id="part-5--big-clips-and-small-clips" style="--c:#7a5c3e"><div class="part">PART 5</div><h2>Big clips and small clips</h2>
+<p>A video is made of tiny dots. More dots means a sharper picture, but also more work for r_e_c_u_r.</p>
+<p><span class="do">LOOK</span> at the <code>res</code> column on the <code>SAMPLER</code> page. It tells you how big each clip is.</p>
+<table><tr><th>it says</th><th>it means</th></tr><tr><td><code>720</code></td><td>Good size! Two of these can play at the same time.</td></tr><tr><td><code>1080</code></td><td>Heavy. Fine alone, too much to mix with another clip.</td></tr><tr><td><code>..</code></td><td>Still checking. Wait a moment.</td></tr><tr><td><code>?</code></td><td>Could not find out.</td></tr></table>
+<p>Think of carrying shopping bags. Two <code>720</code> bags? Easy. A <code>1080</code> bag in one hand and another bag as well? You slow down.</p>
+<div class="box help"><p><b>🧑 GET A GROWN-UP</b> A computer can make smaller copies of your heavy clips. Your originals are never changed. Show a grown-up the page <a href="https://github.com/wsjk/r_e_c_u_r/blob/master/docs/slots_random_mix_and_720p.md#convert-clips-to-720p">Convert clips to 720p</a>.</p></div>
+<div class="mission">🏁 <b>MISSION: Clip detective</b><ul><li>Find out which of your clips is the heaviest</li></ul></div></section>
+<section id="part-6--house-rules" style="--c:#4a6fa5"><div class="part">PART 6</div><h2>House rules</h2>
+<p>What happens when a clip ends? You make the rules! They are on the <code>SETTINGS</code> page.</p>
+<ol><li><div>Go to <code>SETTINGS</code>. Move with <code>&lt;</code> and <code>&gt;</code>.</div></li><li><div>Move to <code>sampler</code> and <span class="do">TAP</span> <code>■</code> to open it.</div></li><li><div>Move to a rule and <span class="do">TAP</span> <code>■</code> to change it.</div></li></ol>
+<table><tr><th>rule</th><th>what it does</th></tr><tr><td><code>LOAD_NEXT</code></td><td>what plays next: the same clip (<code>now</code>), a surprise (<code>random</code>), or the next slot (<code>consecutive</code>)</td></tr><tr><td><code>RAND_START_MODE</code></td><td><code>on</code>: clips start somewhere in the middle, a different place each time</td></tr><tr><td><code>FIXED_LENGTH_MODE</code></td><td><code>on</code>: every clip plays for the same short time</td></tr><tr><td><code>FIXED_LENGTH</code></td><td>how long that is. Choose it, then <span class="do">TAP</span> <code>■</code> again and again in time with your song. <code>&lt;</code> when done</td></tr><tr><td><code>FIXED_LENGTH_MULTIPLY</code></td><td>makes that time 1, 2, 4, 8 or 16 times as long</td></tr><tr><td><code>ON_FINISH</code></td><td><code>switch</code> plays the next clip by itself, <code>nothing</code> waits for you</td></tr><tr><td><code>ON_LOAD</code> and <code>ON_START</code></td><td>clips start showing or hidden, playing or paused</td></tr><tr><td><code>ON_ACTION</code></td><td>what <code>■</code> does: pause the clip, hide it, or both</td></tr><tr><td><code>ACTION_GATED</code></td><td><code>on</code>: <code>■</code> works only as long as you hold it</td></tr><tr><td><code>FUNC_GATED</code></td><td><code>on</code>: hold <code>FN</code>. <code>off</code>: tap <code>FN</code> once, then the other key</td></tr><tr><td><code>RESET_PLAYERS</code></td><td>stops everything and empties both players</td></tr></table>
+<h3>Two clips side by side in time</h3>
+<p>r_e_c_u_r has two players inside. Normally one plays while the other gets the next clip ready. Set <code>LOOP_TYPE</code> to <code>parallel</code> and you can use both yourself:</p>
+<ul><li><span class="do">TAP</span> a number key: the clip starts straight away in the player you picked</li><li><code>FN</code> + <code>→</code>: pick the other player. Yellow bar: player one. Blue bar: player two</li><li><code>→</code>: swap which one you see</li><li><code>FN</code> + <code>■</code>: show or hide the player you picked</li></ul>
+<p>Set <code>LOOP_TYPE</code> back to <code>seamless</code> for clips that follow each other without a gap.</p>
+<div class="mission">🏁 <b>MISSION: Surprise machine</b><ul><li>Set <code>LOAD_NEXT</code> to <code>random</code> and <code>RAND_START_MODE</code> to <code>on</code>, then sit back</li></ul></div></section>
+<section id="part-7--lights-camera" style="--c:#d9480f"><div class="part">PART 7</div><h2>Lights, camera</h2>
+<p>Plug in a camera and put yourself in the show.</p>
+<div class="box help"><p><b>🧑 GET A GROWN-UP</b> The camera must be plugged in before the power goes on. In <code>SETTINGS</code>, <code>capture</code>, set <code>TYPE</code> to <code>piCamera</code>, <code>usb</code>, or <code>piCaptureSd1</code> for a box that takes old video cables. For that box, <code>PICAPTURE_INPUT</code> says which plug you use. Then set <code>DEVICE</code> to <code>enabled</code>.</p></div>
+<svg role="img" aria-label="The camera keys with numbered dots" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SAMPLER</text>
+<text x='38' y='78' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0-slot name              length start end   res</text>
+<rect x='34' y='83' width='516' height='21' fill='#fff'/>
+<text x='38' y='99' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  0    beach             00:12              720</text>
+<text x='38' y='120' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  1    city              00:10              720</text>
+<text x='38' y='141' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  2    dog               00:31             1080</text>
+<text x='38' y='162' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  3    robot             00:08              720</text>
+<text x='38' y='183' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  4</text>
+<text x='38' y='204' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  5</text>
+<text x='38' y='225' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  6</text>
+<text x='38' y='246' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  7</text>
+<text x='38' y='267' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  8</text>
+<text x='38' y='288' font-size='16.5' textLength='31' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  9</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: PLAYER</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#d9480f' stroke-width='6'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#d9480f' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='821' cy='125' r='15' fill='#d9480f' stroke='#fff' stroke-width='3'/>
+<text x='821' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='985' cy='125' r='15' fill='#d9480f' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+</svg>
+<ol><li><div><span class="do">TAP</span> <code>⦿</code>. You see the camera instead of your clip. <span class="do">TAP</span> it again to go back.</div></li><li><div><span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>⦿</code> to start recording. Do it again to stop.</div></li></ol>
+<p>Wait until <code>saving</code> is gone. Your recording goes in the next free slot by itself! You also find it in the <code>BROWSER</code>, in the folder <code>recordings</code>.</p>
+<div class="box tip"><p><b>⭐ TV STAR</b> Effects work on the camera too. See the next part.</p></div>
+<div class="box oops"><p><b>❗ BLACK PICTURE?</b> Check the cable and <code>TYPE</code>. The Pi camera has shown a black picture on some r_e_c_u_rs, and nobody knows why yet. Try a USB camera.</p></div>
+<div class="mission">🏁 <b>MISSION: Movie star</b><ul><li>Record yourself dancing for 5 seconds</li><li>Loop the best bit and mix it with your other clips</li></ul></div></section>
+<section id="part-8--magic-glasses" style="--c:#0c938b"><div class="part">PART 8</div><h2>Magic glasses</h2>
+<p>A <b>shader</b> is a special effect. Think of magic glasses for your video: put them on and everything turns into a kaleidoscope, or wobbles, or changes colour. The clip itself never changes.</p>
+<h3>Put the glasses on</h3>
+<svg role="img" aria-label="The SHADERS page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SHADERS</text>
+<text x='38' y='78' font-size='16.5' textLength='468' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0»▄▶:1  kaleidoscope.fra x0:30x1:00x2:00x3:00</text>
+<text x='38' y='99' font-size='16.5' textLength='437' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    displace.frag                        -</text>
+<text x='38' y='120' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    fade.frag                            1in</text>
+<text x='38' y='141' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    gray_divisions.frag                  1in</text>
+<text x='38' y='162' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    hsv_control.frag                     1in</text>
+<text x='38' y='183' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    hsv_control_fine.frag                1in</text>
+<text x='38' y='204' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    invert_effect.frag                   1in</text>
+<rect x='34' y='209' width='516' height='21' fill='#fff'/>
+<text x='38' y='225' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    kaleidoscope.frag                    1in</text>
+<text x='38' y='246' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    mirror.frag                          1in</text>
+<text x='38' y='267' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    rotate.frag                          1in</text>
+<text x='38' y='288' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    rotate_fine.frag                     1in</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: NAV_SHADERS</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='739' cy='43' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='821' cy='43' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='985' cy='125' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='739' cy='289' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='739' y='295' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+</svg>
+<p>Start a clip, then <span class="do">TAP</span> <code>DSPLY</code> until you see <code>SHADERS</code>.</p>
+<ol><li><div><span class="do">TAP</span> <code>&lt;</code> or <code>&gt;</code> to move. Go to the folder <code>1-input</code>, open it with <code>■</code>, and move to <code>kaleidoscope.frag</code>.</div></li><li><div><span class="do">TAP</span> <code>■</code> to load it.</div></li><li><div><span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>6</code> to switch it on. <span class="do">LOOK</span>: a <code>▶</code> in the top line means it is on. The same keys switch it off.</div></li></ol>
+<div class="box oops"><p><b>❗ LOOKS THE SAME?</b> Some effects start with their knobs at zero, so you hardly see them. Turn a knob!</p></div>
+<h3>Turn the knobs</h3>
+<p>Every effect has up to four knobs: <code>x0</code>, <code>x1</code>, <code>x2</code> and <code>x3</code>. The top line shows where they are, from <code>00</code> to <code>99</code>.</p>
+<ol><li><div><span class="do">TAP</span> <code>■</code> on the effect you loaded. The bottom line now says <code>SHADER_PARAM</code>.</div></li><li><div><span class="do">TAP</span> <code>&gt;</code> a few times to turn the knob up. <code>&lt;</code> turns it down.</div></li><li><div><span class="do">TAP</span> <code>]</code> for the next knob, <code>[</code> for the one before.</div></li><li><div><span class="do">TAP</span> <code>■</code> when you are done.</div></li></ol>
+<h3>Three kinds of effects</h3>
+<table><tr><th>folder</th><th>what it does</th></tr><tr><td><code>0-input</code></td><td>draws its own pictures. No clip needed!</td></tr><tr><td><code>1-input</code></td><td>changes your clip</td></tr><tr><td><code>2-input</code></td><td>mixes two pictures together</td></tr></table>
+<h3>Your shader bank</h3>
+<p>Clips have a bank, and effects can have one too. Fill it with your favourites and jump between them with the number keys.</p>
+<p><b>Switch it on (only once):</b> on the <code>SETTINGS</code> page open <code>shader</code>, move to <code>USE_SHADER_BANK</code> and <span class="do">TAP</span> <code>■</code> until it says <code>enabled</code>.</p>
+<p><b>Fill it:</b> on the <code>SHADERS</code> page, move to an effect. <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>■</code>. It goes in the next free slot. Do this for a few effects.</p>
+<p><b>Play it:</b> <span class="do">TAP</span> <code>DSPLY</code> until you see <code>SHDR_BNK</code>.</p>
+<svg role="img" aria-label="The SHDR_BNK page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SHDR_BNK</text>
+<text x='38' y='78' font-size='16.5' textLength='468' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  0 »▄ name        type  x0:30x1:00x2:00x3:00</text>
+<rect x='34' y='83' width='516' height='21' fill='#fff'/>
+<text x='38' y='99' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  0    kaleidoscope      -</text>
+<text x='38' y='120' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  1    mirror            -</text>
+<text x='38' y='141' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  2    wobble            -</text>
+<text x='38' y='162' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  3    hsv_control       -</text>
+<text x='38' y='183' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  4                      -</text>
+<text x='38' y='204' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  5                      -</text>
+<text x='38' y='225' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  6                      -</text>
+<text x='38' y='246' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  7                      -</text>
+<text x='38' y='267' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  8                      -</text>
+<text x='38' y='288' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  9                      -</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: PLAY_SHADER</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<circle cx='739' cy='43' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<circle cx='821' cy='43' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='657' cy='125' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='657' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='739' cy='125' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='739' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='657' cy='207' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='657' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='739' cy='207' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='739' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='821' cy='207' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='821' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='903' cy='207' r='15' fill='#0c938b' stroke='#fff' stroke-width='3'/>
+<text x='903' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+</svg>
+<ol><li><div><span class="do">TAP</span> a number key to pick an effect.</div></li><li><div><span class="do">TAP</span> <code>■</code> to switch it on or off. White line: on. Grey line: off.</div></li><li><div><span class="do">TAP</span> <code>[</code> or <code>]</code> to choose a knob.</div></li><li><div><span class="do">TAP</span> <code>&lt;</code> or <code>&gt;</code> to turn it.</div></li></ol>
+<div class="box oops"><p><b>❗ BE CAREFUL WITH <code>FN</code> + <code>2</code></b> It empties the whole shader bank you are looking at. There is no undo.</p></div>
+<div class="box tip"><p><b>⭐ THREE PAIRS OF GLASSES</b> You can wear three effects on top of each other. Each pair is called a <b>layer</b>, and each layer has its own shader bank. <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>1</code> for the next layer, or <code>0</code> for the one before. The first number in the top line tells you which layer you are on: <code>0</code>, <code>1</code> or <code>2</code>.</p></div>
+<div class="box tip"><p><b>⭐ FREEZE!</b> On the <code>SHDR_BNK</code> page, <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>■</code>. An effect that moves by itself stands still. Do it again to let it go.</p></div>
+<div class="box oops"><p><b>❗ PLAYING WITH THE ROBOT DJ?</b> The robot uses layer 0. Put your own effects on layer 1 or 2.</p></div>
+<div class="mission">🏁 <b>MISSION: Mad scientist</b><ul><li>Fill a shader bank with 4 effects you like</li><li>Put <code>kaleidoscope</code> on layer 0 and <code>wobble</code> on layer 1, and switch both on</li><li>Jump between your effects in time with a song</li></ul></div></section>
+<section id="part-9--echoes-and-flashes" style="--c:#b8860b"><div class="part">PART 9</div><h2>Echoes and flashes</h2>
+<h3>Echoes</h3>
+<p>Point a camera at its own TV and you see a tunnel of TVs. <b>Feedback</b> does that without a camera: r_e_c_u_r looks at its own picture.</p>
+<svg role="img" aria-label="The feedback keys with numbered dots" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SHADERS</text>
+<text x='38' y='78' font-size='16.5' textLength='468' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0»▄▶:1  kaleidoscope.fra x0:30x1:00x2:00x3:00</text>
+<text x='38' y='99' font-size='16.5' textLength='437' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    displace.frag                        -</text>
+<text x='38' y='120' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    fade.frag                            1in</text>
+<text x='38' y='141' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    gray_divisions.frag                  1in</text>
+<text x='38' y='162' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    hsv_control.frag                     1in</text>
+<text x='38' y='183' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    hsv_control_fine.frag                1in</text>
+<text x='38' y='204' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    invert_effect.frag                   1in</text>
+<rect x='34' y='209' width='516' height='21' fill='#fff'/>
+<text x='38' y='225' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    kaleidoscope.frag                    1in</text>
+<text x='38' y='246' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    mirror.frag                          1in</text>
+<text x='38' y='267' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    rotate.frag                          1in</text>
+<text x='38' y='288' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    rotate_fine.frag                     1in</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: NAV_SHADERS     FDBCK</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#b8860b' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#b8860b' stroke-width='6'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='985' cy='125' r='15' fill='#b8860b' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='903' cy='289' r='15' fill='#b8860b' stroke='#fff' stroke-width='3'/>
+<text x='903' y='295' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+</svg>
+<ol><li><div><span class="do">HOLD</span> <code>FN</code>.</div></li><li><div><span class="do">TAP</span> <code>8</code>. <span class="do">LOOK</span>: <code>FDBCK</code> shows at the bottom. The same keys switch it off.</div></li></ol>
+<div class="box tip"><p><b>⭐ IT NEEDS AN EFFECT</b> Feedback shines with a shader from the folder <code>2-input</code>, which mixes the clip with its own echo. Try <code>luma_key.frag</code> and turn <code>x0</code> slowly.</p></div>
+<h3>Flashes</h3>
+<p><b>Strobe</b> makes the picture move in jumps, like a robot. In <code>SETTINGS</code>, <code>shader</code>, move to <code>STROBE_AMOUNT</code> and <span class="do">TAP</span> <code>■</code>. <code>0</code> is off, <code>10</code> is the most.</p>
+<div class="box help"><p><b>🧑 ASK FIRST</b> Flashing pictures can make some people ill, especially people with epilepsy. Ask everyone who is watching before you use strobe or fast cuts.</p></div>
+<div class="mission">🏁 <b>MISSION: Tunnel</b><ul><li>Make an echo tunnel, then wobble it by turning a knob</li></ul></div></section>
+<section id="part-10--the-robot-dj" style="--c:#9b59f0"><div class="part">PART 10</div><h2>The robot DJ</h2>
+<p><b>Random mix</b> is a robot DJ. It picks clips from your bank and plays them. Sometimes one, sometimes two mixed together.</p>
+<h3>Switch the plugins on (only once)</h3>
+<p>A <b>plugin</b> is an extra that you can switch on.</p>
+<ol><li><div>Go to the <code>SETTINGS</code> page. Move to <code>system</code> and <span class="do">TAP</span> <code>■</code> to open it.</div></li><li><div>Move to <code>USE_PLUGINS</code> and <span class="do">TAP</span> <code>■</code> until it says <code>enabled</code>.</div></li><li><div>Now there is a <code>PLUGINS</code> page. Go there, move to <code>RandomMixPlugin</code> and <span class="do">TAP</span> <code>■</code>.</div></li><li><div><span class="do">TAP</span> <code>DSPLY</code> until you see <code>RND_MIX</code>.</div></li></ol>
+<h3>Play with it</h3>
+<svg role="img" aria-label="The RND_MIX page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>RND_MIX</text>
+<text x='38' y='78' font-size='16.5' textLength='104' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>now: blend</text>
+<text x='38' y='99' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>random mix              on</text>
+<text x='38' y='120' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>mix this often          50%</text>
+<rect x='34' y='125' width='516' height='21' fill='#fff'/>
+<text x='38' y='141' font-size='16.5' textLength='270' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>shortest part           5s</text>
+<text x='38' y='162' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>longest part            20s</text>
+<text x='38' y='183' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>use blend               yes</text>
+<text x='38' y='204' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>use wipe                yes</text>
+<text x='38' y='225' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>use luma key            yes</text>
+<text x='38' y='246' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>use chroma key          yes</text>
+<text x='38' y='267' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>use add                 yes</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: NAV_RMIX</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#9b59f0' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#9b59f0' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#9b59f0' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#9b59f0' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='739' cy='43' r='15' fill='#9b59f0' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='821' cy='43' r='15' fill='#9b59f0' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+</svg>
+<p>Put at least <b>two</b> clips in your bank and start one. The robot takes over!</p>
+<ol><li><div><span class="do">TAP</span> <code>&lt;</code> or <code>&gt;</code> to choose a line.</div></li><li><div><span class="do">TAP</span> <code>■</code> to change it.</div></li></ol>
+<table><tr><th>line</th><th>what it does</th></tr><tr><td><code>random mix</code></td><td>the robot is <code>on</code> or <code>off</code></td></tr><tr><td><code>mix this often</code></td><td><code>25%</code> is a few mixes, <code>100%</code> is mixes all the time</td></tr><tr><td><code>shortest part</code></td><td>no part is planned shorter than this</td></tr><tr><td><code>longest part</code></td><td>no part is planned longer than this</td></tr><tr><td><code>use ...</code></td><td>which kinds of mix the robot may pick</td></tr></table>
+<div class="box tip"><p><b>⭐ YOU ARE STILL THE BOSS</b> <span class="do">TAP</span> a number key while the robot plays. Your clip comes in next.</p></div>
+<div class="box oops"><p><b>❗ NOTHING HAPPENS?</b> Read the top line of the page. <code>waiting: needs 2 clips in this bank</code> means just that. <code>waiting for a clip to play</code> means start one.</p></div>
+<div class="box oops"><p><b>❗ JERKY VIDEO?</b> The robot plays two clips all the time, even when you see one. Use <code>720</code> clips.</p></div>
+<div class="mission">🏁 <b>MISSION: Robot party</b><ul><li>Fill a bank with 10 clips and let the robot play for a whole song</li><li>Try <code>mix this often</code> at <code>100%</code> with short parts. Too much? You decide!</li></ul></div></section>
+<section id="part-11--make-it-wobble" style="--c:#2f9c5a"><div class="part">PART 11</div><h2>Make it wobble</h2>
+<p>An <b>LFO</b> is an invisible hand that turns a knob up and down, again and again. You have four of them. Let's make a clip breathe: fade out, fade in, fade out...</p>
+<p><b>First:</b> on the <code>PLUGINS</code> page, switch on <code>LFOModulationPlugin</code>, just like the robot DJ. Then go to the <code>LFOMODU</code> page.</p>
+<svg role="img" aria-label="The LFOMODU page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>LFOMODU</text>
+<text x='38' y='78' font-size='16.5' textLength='156' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>LFOs are ACTIVE</text>
+<text x='38' y='99' font-size='16.5' textLength='333' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>&lt;&gt; lfo   [] swing   ■ start/stop</text>
+<text x='38' y='120' font-size='16.5' textLength='291' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>*0 clip opacity         sine</text>
+<text x='38' y='141' font-size='16.5' textLength='395' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ speed   50%›▂ out  95%▇</text>
+<text x='38' y='162' font-size='16.5' textLength='312' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'> 1 nothing              double</text>
+<text x='38' y='183' font-size='16.5' textLength='395' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ speed   50%›▂ out  91%▇</text>
+<text x='38' y='204' font-size='16.5' textLength='374' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'> 2 nothing              inverse sine</text>
+<text x='38' y='225' font-size='16.5' textLength='395' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ speed   50%›▂ out   5%_</text>
+<text x='38' y='246' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'> 3 nothing              saw</text>
+<text x='38' y='267' font-size='16.5' textLength='395' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ speed   50%›▂ out  82%▆</text>
+<text x='38' y='288' font-size='16.5' textLength='416' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>FN+ &lt;&gt; speed   [] what it moves   ■ wave</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: NAV_LFO</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#3fae6a' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#3fae6a' stroke-width='6'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#3fae6a' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='821' cy='43' r='15' fill='#3fae6a' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='657' cy='125' r='15' fill='#3fae6a' stroke='#fff' stroke-width='3'/>
+<text x='657' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='985' cy='125' r='15' fill='#3fae6a' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+</svg>
+<p>Start a clip first, so there is something to see.</p>
+<ol><li><div><span class="do">HOLD</span> <code>FN</code>.</div></li><li><div><span class="do">TAP</span> <code>[</code> once. <span class="do">LOOK</span>: LFO 0 now says <code>clip opacity</code>. That means how see-through the clip is.</div></li><li><div>Let go of <code>FN</code> and <span class="do">TAP</span> <code>■</code>. The screen says <code>ACTIVE</code> and your clip starts to breathe!</div></li></ol>
+<p><span class="do">TAP</span> <code>■</code> again to stop. Everything goes back to how it was.</p>
+<h3>Now play with it</h3>
+<table><tr><th>keys</th><th>what happens</th></tr><tr><td><code>[</code> or <code>]</code></td><td>smaller or bigger swing</td></tr><tr><td><code>FN</code> + <code>&lt;</code> or <code>&gt;</code></td><td>slower or faster</td></tr><tr><td><code>FN</code> + <code>■</code></td><td>a different wave: smooth, jumpy, random...</td></tr><tr><td><code>FN</code> + <code>[</code> or <code>]</code></td><td>choose what the hand moves</td></tr><tr><td><code>&lt;</code> or <code>&gt;</code></td><td>choose another LFO, so two things move at once</td></tr></table>
+<div class="box tip"><p><b>⭐ WOBBLE A SHADER</b> Switch on an effect from <a href="#part-8--magic-glasses">Part 8</a>, then let an LFO move <code>layer 0 x0</code>. That is knob <code>x0</code> of the effect on layer 0. Now it turns itself!</p></div>
+<div class="box oops"><p><b>❗ THE CLIP DOES NOT FADE?</b> Your r_e_c_u_r may have an older video player inside. Ask a grown-up to check <a href="https://github.com/wsjk/r_e_c_u_r/blob/master/docs/slots_random_mix_and_720p.md#lfos">LFOs</a>. Meanwhile, run the shader <code>fade.frag</code> and let the LFO move its <code>x0</code>.</p></div>
+<div class="mission">🏁 <b>MISSION: Breathe</b><ul><li>Make a clip breathe slowly, then fast</li><li>Let one LFO turn <code>x0</code> and another one turn <code>x1</code></li></ul></div></section>
+<section id="part-12--more-plugins" style="--c:#5b5bd6"><div class="part">PART 12</div><h2>More plugins</h2>
+<p>Switch these on from the <code>PLUGINS</code> page, just like the robot DJ in <a href="#part-10--the-robot-dj">Part 10</a>.</p>
+<h3>Snapshots: ShaderQuickPresetPlugin</h3>
+<p>Made a cool look with effects? Take a snapshot and get it back with one key. You have 8 of them, on the <code>QUIKSHDR</code> page.</p>
+<svg role="img" aria-label="The QUIKSHDR page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>QUIKSHDR</text>
+<text x='38' y='78' font-size='16.5' textLength='447' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>ShaderQuickPresetPluginSelected: [/#==____]</text>
+<text x='38' y='99' font-size='16.5' textLength='291' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>Showing stored preset slot 1</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: [&#x27;NAV_QKSH&#x27;, &#x27;PLAY_SHADER&#x27;]</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#5b5bd6' stroke-width='6'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='739' cy='43' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='821' cy='43' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='985' cy='125' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='657' cy='207' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='657' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='739' cy='207' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='739' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='821' cy='207' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='821' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='903' cy='207' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='903' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='985' cy='207' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='985' y='213' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='657' cy='289' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='657' y='295' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='739' cy='289' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='739' y='295' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='821' cy='289' r='15' fill='#5b5bd6' stroke='#fff' stroke-width='3'/>
+<text x='821' y='295' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+</svg>
+<ol><li><div><span class="do">TAP</span> <code>&lt;</code> or <code>&gt;</code> to choose a place for your snapshot.</div></li><li><div><span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>■</code> to save the look you have now.</div></li><li><div><span class="do">TAP</span> <code>0</code> to <code>7</code> to jump to a snapshot.</div></li></ol>
+<p><code>■</code> brings back the chosen one. <code>]</code> clears it, and there is no undo. In the row of 8 on the screen, <code>=</code> means full and <code>_</code> means empty.</p>
+<h3>Dance to the music: SoundReactPlugin</h3>
+<p>r_e_c_u_r listens to music and moves your effects. You need a USB sound box with a microphone or cable, and a MIDI controller. The page is <code>SOUNDMOD</code>, and <code>■</code> starts and stops it. Loud music gives a big push, quiet music a small one.</p>
+<div class="box tip"><p><b>⭐ WHAT DOES IT PUSH?</b> A push needs to know which knob to turn. In <code>SETTINGS</code>, <code>shader</code>, set <code>USE_SHADER_MOD</code> to <code>enabled</code>. On the <code>SHDR_MOD</code> page, <code>&lt;</code> <code>&gt;</code> choose the effect layer and <code>[</code> <code>]</code> choose the pusher: <code>A</code>, <code>B</code>, <code>C</code> or <code>D</code>. Music is <code>C</code>. Then hold <code>FN</code> and move MIDI slider 5: that is how hard <code>x0</code> gets pushed. Sliders 6, 7 and 8 do <code>x1</code>, <code>x2</code> and <code>x3</code>.</p></div>
+<h3>The others</h3>
+<table><tr><th>plugin</th><th>what it does</th></tr><tr><td><code>ShaderLoopRecordPlugin</code></td><td>records how you turn the knobs and plays it back, in 8 loops. Page <code>LOOPREC</code>. Its keys are ready on an Akai APC Key 25 or a Launchpad. For anything else a grown-up must choose some</td></tr><tr><td><code>MidiFeedbackAPCKey25Plugin</code>, <code>MidiFeedbackLaunchpadPlugin</code></td><td>light up the pads of those two controllers</td></tr><tr><td><code>WJSendPlugin</code></td><td>controls big Panasonic video mixers over a cable. Page <code>WJMXSEND</code></td></tr><tr><td><code>SerialSendPlugin</code></td><td>sends messages to a homemade gadget, the veboard</td></tr><tr><td><code>ManipulatePlugin</code>, <code>MultiActionsPlugin</code></td><td>for grown-ups: one knob or key does several things, or does them with maths. Page <code>MANIPULA</code></td></tr><tr><td><code>TestPlugin</code></td><td>for people who write plugins</td></tr></table>
+<div class="mission">🏁 <b>MISSION: Snap!</b><ul><li>Save 4 looks and jump between them in time with a song</li></ul></div></section>
+<section id="part-13--the-flip-book" style="--c:#c2255c"><div class="part">PART 13</div><h2>The flip-book</h2>
+<p>A <b>detour</b> is a flip-book. r_e_c_u_r catches pictures while your video plays, and then you can flip through them fast, slowly or backwards.</p>
+<div class="box oops"><p><b>❗ THIS ONE IS WILD</b> It is an experiment, and sometimes it crashes. If the picture freezes: <code>SETTINGS</code>, <code>system</code>, <code>RESTART_OPENFRAMEWORKS</code>. You need a MIDI controller to flip.</p></div>
+<p><b>Switch it on (only once):</b> in <code>SETTINGS</code>, <code>detour</code>, set <code>TRY_DEMO</code> to <code>enabled</code>. Now there is a <code>FRAMES</code> page. Go there with a clip playing.</p>
+<svg role="img" aria-label="The FRAMES page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>FRAMES</text>
+<text x='38' y='78' font-size='16.5' textLength='385' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>        SETTING                 VALUE</text>
+<text x='38' y='99' font-size='16.5' textLength='291' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>          DETOUR_ACTIVE True</text>
+<text x='38' y='120' font-size='16.5' textLength='260' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>         current_detour 0</text>
+<text x='38' y='141' font-size='16.5' textLength='291' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>             is_playing True</text>
+<text x='38' y='162' font-size='16.5' textLength='302' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>           is_recording False</text>
+<text x='38' y='183' font-size='16.5' textLength='302' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>            record_loop False</text>
+<text x='38' y='204' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>            detour_size 180</text>
+<text x='38' y='225' font-size='16.5' textLength='281' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>           detour_speed 0.5</text>
+<text x='38' y='246' font-size='16.5' textLength='302' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>            memory_full False</text>
+<text x='38' y='267' font-size='16.5' textLength='385' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>             mix_shader luma_key.frag</text>
+<text x='38' y='288' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>|--[---------------*-----------------]--------|</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: NAV_DETOUR</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#c2255c' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#c2255c' stroke-width='6'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#c2255c' stroke-width='6'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#c2255c' stroke-width='6'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='821' cy='43' r='15' fill='#c2255c' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='985' cy='43' r='15' fill='#c2255c' stroke='#fff' stroke-width='3'/>
+<text x='985' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<circle cx='985' cy='125' r='15' fill='#c2255c' stroke='#fff' stroke-width='3'/>
+<text x='985' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<circle cx='821' cy='289' r='15' fill='#c2255c' stroke='#fff' stroke-width='3'/>
+<text x='821' y='295' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+</svg>
+<ol><li><div><span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>7</code> to open the flip-book. Do it again to close it.</div></li><li><div><span class="do">TAP</span> <code>→</code> to start catching pictures. <span class="do">TAP</span> it again to stop.</div></li><li><div><span class="do">TAP</span> <code>■</code> to play your flip-book.</div></li></ol>
+<p>Now move the sliders of your MIDI controller:</p>
+<table><tr><th>slider</th><th>what it does</th></tr><tr><td>1</td><td>speed and direction while it plays. When it is paused, you flip by hand</td></tr><tr><td>2</td><td>where the flip-book starts</td></tr><tr><td>3</td><td>where it ends</td></tr></table>
+<table><tr><th>keys</th><th>what happens</th></tr><tr><td><code>0</code> to <code>3</code></td><td>choose one of four flip-books. Together they hold about 500 pictures</td></tr><tr><td><code>FN</code> + <code>0</code> or <code>1</code></td><td>see the live picture or the flip-book</td></tr><tr><td><code>[</code> or <code>]</code></td><td>choose how the two are mixed</td></tr><tr><td><code>FN</code> + <code>→</code></td><td>paint new pictures over the old ones instead of adding more</td></tr><tr><td><code>FN</code> + <code>2</code></td><td>empty this flip-book</td></tr></table>
+<div class="mission">🏁 <b>MISSION: Time machine</b><ul><li>Catch someone jumping, and make them float</li></ul></div></section>
+<section id="part-14--knobs-sliders-and-your-phone" style="--c:#2b8a3e"><div class="part">PART 14</div><h2>Knobs, sliders and your phone</h2>
+<h3>MIDI controllers</h3>
+<p>A <b>MIDI controller</b> is a box with real knobs and sliders. Much more fun than tapping <code>&gt;</code> twenty times!</p>
+<ol><li><div>Plug it into a USB socket of r_e_c_u_r.</div></li><li><div>In <code>SETTINGS</code>, <code>user_input</code>, set <code>MIDI_INPUT</code> to <code>usb</code>. <span class="do">LOOK</span>: the name of your controller pops up.</div></li><li><div>Start an effect and move the sliders.</div></li></ol>
+<p>On a Korg nanoKONTROL, sliders 1 to 4 turn the four knobs of the effect on the layer you are on, and 5 to 8 those of the layer after it. Set <code>FIX_PARAM_OFFSET_LAYER</code> in <code>shader</code> to <code>enabled</code> and they always stay on layers 0 and 1.</p>
+<div class="box oops"><p><b>❗ NOTHING MOVES?</b> Try <code>CYCLE_MIDI_PORT</code> a few times. Check that <code>MIDI_CHANNEL</code> is the same number as on your controller. <code>MIDI_STATUS</code> tells you if it is connected.</p></div>
+<h3>Your phone is a remote!</h3>
+<p>r_e_c_u_r can make its own little website. Open it on a phone or tablet and play from the sofa.</p>
+<svg role="img" aria-label="The two pages of the web remote" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 470'>
+<rect x='215' y='6' width='250' height='424' rx='30' fill='#08080f' stroke='#444b4d' stroke-width='7'/>
+<text x='340' y='458' text-anchor='middle' font-size='19' font-weight='bold' fill='#23242b' font-family='Verdana,DejaVu Sans,sans-serif'>Keyboard</text>
+<rect x='555' y='6' width='250' height='424' rx='30' fill='#08080f' stroke='#444b4d' stroke-width='7'/>
+<text x='680' y='458' text-anchor='middle' font-size='19' font-weight='bold' fill='#23242b' font-family='Verdana,DejaVu Sans,sans-serif'>ShaderParams</text>
+<rect x='229' y='110' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='274' y='110' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='319' y='110' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='364' y='110' width='84' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='406.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='229' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<rect x='274' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<rect x='319' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<rect x='364' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='382.0' y='198' text-anchor='middle' font-size='10' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='409' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='427.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='229' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<rect x='274' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<rect x='319' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<rect x='364' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='382.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='409' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='427.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='229' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<rect x='274' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<rect x='319' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<rect x='364' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='382.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<rect x='409' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='427.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='680' y='70' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>ShaderParams</text>
+<rect x='595' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='595' y='218.0' width='8' height='162.0' rx='4' fill='#ffe600'/>
+<circle cx='599' cy='218.0' r='20' fill='#808080'/><rect x='592' y='216.0' width='14' height='5' fill='#ccc'/>
+<rect x='649' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='649' y='312.5' width='8' height='67.5' rx='4' fill='#ffe600'/>
+<circle cx='653' cy='312.5' r='20' fill='#808080'/><rect x='646' y='310.5' width='14' height='5' fill='#ccc'/>
+<rect x='703' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='703' y='164.0' width='8' height='216.0' rx='4' fill='#ffe600'/>
+<circle cx='707' cy='164.0' r='20' fill='#808080'/><rect x='700' y='162.0' width='14' height='5' fill='#ccc'/>
+<rect x='757' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='757' y='258.5' width='8' height='121.5' rx='4' fill='#ffe600'/>
+<circle cx='761' cy='258.5' r='20' fill='#808080'/><rect x='754' y='256.5' width='14' height='5' fill='#ccc'/>
+</svg>
+<ol><li><div>In <code>SETTINGS</code>, <code>user_input</code>, set <code>REMOTE_SERVER</code> to <code>enabled</code>. Wait a few seconds.</div></li><li><div>Set <code>OSC_INPUT</code> to <code>enabled</code>.</div></li><li><div><span class="do">TAP</span> <code>■</code> on <code>SHOW_IP</code>. <span class="do">LOOK</span>: it shows an address, like <code>192.168.1.20:8080</code>.</div></li><li><div>On your phone, join the same Wi-Fi as r_e_c_u_r. Open the browser and type <code>http://</code> and then that address.</div></li><li><div>Choose <code>Keyboard</code> or <code>ShaderParams</code>.</div></li></ol>
+<ul><li><code>Keyboard</code> has all the keys of r_e_c_u_r</li><li><code>ShaderParams</code> has four sliders for <code>x0</code> to <code>x3</code> of the effect on the layer you are on</li></ul>
+<div class="box tip"><p><b>⭐ FN ON THE PHONE</b> You can't hold keys on the phone. <span class="do">TAP</span> <code>FN</code>, then the other key, then <code>FN</code> again to let go.</p></div>
+<div class="box tip"><p><b>⭐ NO WI-FI AT THE PARTY?</b> Set <code>ACCESS_POINT</code> to <code>enabled</code> and r_e_c_u_r makes its own Wi-Fi. Join that with your phone. A grown-up knows its name and password.</p></div>
+<div class="box oops"><p><b>❗ THE PAGE DOES NOT WORK?</b> The remote switches off each time r_e_c_u_r restarts, so set <code>REMOTE_SERVER</code> to <code>enabled</code> again. Got <code>404 not found</code>? Go back to the first page: type only the address, with nothing after <code>8080</code>.</p></div>
+<div class="box help"><p><b>🧑 FOR GROWN-UPS</b> The remote is a separate program, <a href="https://github.com/guergana/r_e_m_o_t_e">r_e_m_o_t_e</a>, and must be installed on the Pi. The <a href="https://github.com/wsjk/r_e_c_u_r/blob/master/dotfiles/README.md">setup notes</a> cover it, and the Wi-Fi name and password of the access point. It has no password of its own: anyone on the same Wi-Fi can press every key, shutdown included. Use it only on a network you trust.</p></div>
+<h3>Other ways to play</h3>
+<table><tr><th>what</th><th>how</th></tr><tr><td>OSC apps, for example TouchOSC</td><td>set <code>OSC_INPUT</code> to <code>enabled</code> and send to the address from <code>SHOW_IP</code>. The names are in <a href="https://github.com/wsjk/r_e_c_u_r/blob/master/DEFAULT_CONTROLS.txt">DEFAULT_CONTROLS.txt</a></td></tr><tr><td>a mouse</td><td>set <code>MOUSE_INPUT</code> to <code>enabled</code>. Moving it turns <code>x0</code> and <code>x1</code></td></tr><tr><td>the i_n_c_u_r board, with four knobs</td><td>set <code>ANALOG_INPUT</code> to <code>enabled</code>. For old round MIDI cables, set <code>MIDI_INPUT</code> to <code>serial</code></td></tr><tr><td>a normal keyboard</td><td>the letters <code>a</code> to <code>s</code> are the keys</td></tr></table>
+<div class="mission">🏁 <b>MISSION: Sofa DJ</b><ul><li>Open the remote on a phone and change clips from the other side of the room</li></ul></div></section>
+<section id="part-15--the-control-room" style="--c:#495057"><div class="part">PART 15</div><h2>The control room</h2>
+<p>The last things on the <code>SETTINGS</code> page. You won't need them often.</p>
+<h3><code>video</code></h3>
+<table><tr><th>setting</th><th>what it does</th></tr><tr><td><code>VIDEOPLAYER_BACKEND</code></td><td>the video player inside. Leave it on <code>ofxomxplayer</code>, the fast one</td></tr><tr><td><code>HDMI_MODE</code></td><td>no picture, or it drops out? Try another one</td></tr><tr><td><code>COMPOSITE_TYPE</code>, <code>COMPOSITE_RATIO</code>, <code>COMPOSITE_PROGRESSIVE</code></td><td>for old TVs with a yellow plug. <code>PAL</code> or <code>NTSC</code> depends on your country</td></tr></table>
+<h3><code>shader</code></h3>
+<table><tr><th>setting</th><th>what it does</th></tr><tr><td><code>USE_SHADER</code></td><td>shows the pages for effects and plugins</td></tr><tr><td><code>SHADER_PARAM</code></td><td>how far one tap turns a knob</td></tr><tr><td><code>X3_AS_SPEED</code></td><td>knob <code>x3</code> sets the speed of the effect instead</td></tr></table>
+<h3><code>detour</code></h3>
+<table><tr><th>setting</th><th>what it does</th></tr><tr><td><code>SHADER_POSITION</code></td><td>your effect comes before the flip-book (<code>input</code>) or after it (<code>output</code>)</td></tr><tr><td><code>DELAY_MODE</code></td><td>an experiment that uses the flip-book to show the picture later</td></tr></table>
+<h3><code>system</code></h3>
+<table><tr><th>setting</th><th>what it does</th></tr><tr><td><code>EJECT_USB_DRIVES</code></td><td>do this before you pull out the USB stick</td></tr><tr><td><code>CLEAR_MESSAGE_BAR</code></td><td>removes a message that won't go away</td></tr><tr><td><code>RESTART_PROGRAM</code></td><td>starts r_e_c_u_r again</td></tr><tr><td><code>RESTART_OPENFRAMEWORKS</code></td><td>starts only the video part again</td></tr><tr><td><code>REBOOT_PI</code></td><td>starts the whole computer again. Asks if you are sure</td></tr><tr><td><code>SHUTDOWN_PI</code></td><td>switches off, straight away</td></tr><tr><td><code>QUIT</code></td><td>stops r_e_c_u_r. For grown-ups</td></tr><tr><td><code>UPDATE_CODE</code></td><td>for grown-ups: gets the newest version from the internet. Resets your settings</td></tr><tr><td><code>DEV_MODE_RESET</code></td><td>for grown-ups: puts the controls on the TV, for working on the code</td></tr></table>
+<div class="box tip"><p><b>⭐ SEE THE VIDEO ON THE LITTLE SCREEN</b> <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>5</code>. The little screen shows the video instead of the pages. Do it again to go back.</p></div>
+<div class="box oops"><p><b>❗ ALWAYS SAY GOODNIGHT</b> Don't just pull the plug. <span class="do">HOLD</span> <code>FN</code> and <span class="do">TAP</span> <code>9</code>, then <span class="do">TAP</span> <code>■</code> for yes. Wait until the little screen stops, then unplug.</p></div>
+<div class="mission">🏁 <b>FINAL MISSION: The big show</b><ul><li>Fill a bank with your favourite clips, in the best order</li><li>Save 4 looks with your best effects</li><li>Switch on the robot DJ and an LFO</li><li>Give the phone to a friend</li><li>Put on a song and show your family. Take a bow.</li></ul></div></section>
+<section id="help" style="--c:#d6335d"><div class="part">VIDEO LAB</div><h2>HELP!</h2>
+<table><tr><th>what's wrong</th><th>fix it</th></tr><tr><td>I'm lost</td><td><span class="do">TAP</span> <code>DSPLY</code> until the pink word says <code>SAMPLER</code></td></tr><tr><td>A key does something strange</td><td>Yellow bar at the bottom? <code>FN</code> is on. Let go of it, or tap it again</td></tr><tr><td>My clip is too fast or too slow</td><td><code>SAMPLER</code> page, then <code>FN</code> + <code>&lt;</code> or <code>&gt;</code> until it says <code>1</code></td></tr><tr><td>The robot DJ won't stop</td><td><code>RND_MIX</code> page, go to <code>random mix</code>, <span class="do">TAP</span> <code>■</code></td></tr><tr><td>My effect vanished while the robot plays</td><td>The robot borrows effect layer 0. You get it back when it stops. Layers 1 and 2 are still yours</td></tr><tr><td>My effect does nothing</td><td>Is there a <code>▶</code> in the top line of <code>SHADERS</code>? If not, <code>FN</code> + <code>6</code>. Then turn a knob</td></tr><tr><td>No <code>SHDR_BNK</code> page</td><td>Check <code>USE_SHADER_BANK</code> in <code>SETTINGS</code>, <code>shader</code></td></tr><tr><td>The little screen shows video, not the pages</td><td><code>FN</code> + <code>5</code></td></tr><tr><td>The phone remote is dead</td><td>Set <code>REMOTE_SERVER</code> to <code>enabled</code> again</td></tr><tr><td>No <code>PLUGINS</code> page</td><td>Check <code>USE_PLUGINS</code> in <code>SETTINGS</code>, <code>system</code>. <code>USE_SHADER</code> in <code>shader</code> must be on too</td></tr><tr><td>The picture froze, but the keys work</td><td><code>SETTINGS</code>, <code>system</code>, <code>RESTART_OPENFRAMEWORKS</code></td></tr><tr><td>Everything is stuck</td><td><code>SETTINGS</code>, <code>system</code>, <code>RESTART_PROGRAM</code>. Still stuck? <code>REBOOT_PI</code>. It asks if you are sure: <span class="do">TAP</span> <code>■</code> for yes, <code>&lt;</code> or <code>&gt;</code> for no</td></tr></table></section>
+<section id="cheat-sheet" style="--c:#3d7bf5"><div class="part">VIDEO LAB</div><h2>Cheat sheet</h2>
+<table><tr><th>page</th><th><code>&lt;</code> <code>&gt;</code></th><th><code>■</code></th><th><code>[</code></th><th><code>]</code></th></tr><tr><td><code>SAMPLER</code></td><td>jump back, forward</td><td>pause, play</td><td>start here</td><td>end here</td></tr><tr><td><code>BROWSER</code></td><td>move</td><td>open, load</td><td></td><td></td></tr><tr><td><code>SLOTS</code></td><td>choose a slot, or carry a clip</td><td>pick up, drop</td><td>swap</td><td>empty</td></tr><tr><td><code>RND_MIX</code></td><td>choose a line</td><td>change it</td><td></td><td></td></tr><tr><td><code>SHADERS</code></td><td>move</td><td>open, load, then knobs</td><td></td><td></td></tr><tr><td><code>SHDR_BNK</code></td><td>turn the knob</td><td>effect on, off</td><td>knob before</td><td>next knob</td></tr><tr><td><code>QUIKSHDR</code></td><td>choose a snapshot</td><td>bring it back</td><td></td><td>clear it</td></tr><tr><td><code>FRAMES</code></td><td></td><td>play</td><td>mix before</td><td>next mix</td></tr><tr><td><code>LFOMODU</code></td><td>choose an LFO</td><td>start, stop</td><td>swing less</td><td>swing more</td></tr></table>
+<table><tr><th>with <code>FN</code></th><th>does</th></tr><tr><td><code>&lt;</code> <code>&gt;</code> on <code>SAMPLER</code></td><td>slower, faster</td></tr><tr><td><code>&lt;</code> <code>&gt;</code> on <code>LFOMODU</code></td><td>wobble slower, faster</td></tr><tr><td><code>[</code> <code>]</code> on <code>LFOMODU</code></td><td>choose what moves</td></tr><tr><td><code>■</code> on <code>LFOMODU</code></td><td>next wave</td></tr><tr><td><code>[</code> <code>]</code> on <code>SAMPLER</code></td><td>take the start or end mark away</td></tr><tr><td><code>■</code> on <code>SAMPLER</code></td><td>show or hide the clip</td></tr><tr><td><code>■</code> on <code>QUIKSHDR</code></td><td>save a snapshot</td></tr><tr><td><code>→</code></td><td>use the other player. On <code>FRAMES</code>: paint over old pictures</td></tr><tr><td><code>⦿</code></td><td>record the camera</td></tr><tr><td><code>DSPLY</code></td><td>one page back</td></tr><tr><td><code>0</code> <code>1</code></td><td>bank before, next bank. On the shader pages: layer before, next layer</td></tr><tr><td><code>5</code></td><td>video on the little screen</td></tr><tr><td><code>6</code></td><td>effect on, off</td></tr><tr><td><code>7</code></td><td>flip-book on, off</td></tr><tr><td><code>8</code></td><td>echoes on, off</td></tr><tr><td><code>9</code></td><td>switch r_e_c_u_r off</td></tr><tr><td><code>■</code> on <code>SHADERS</code></td><td>put the effect in the shader bank</td></tr><tr><td><code>■</code> on <code>SHDR_BNK</code></td><td>freeze the effect</td></tr><tr><td><code>2</code></td><td>empty the whole bank. No undo!</td></tr><tr><td><code>3</code> <code>4</code></td><td>smaller or bigger jumps for <code>&lt;</code> and <code>&gt;</code></td></tr></table>
+<p><b>For grown-ups:</b> more details on slots, speed, random mix, LFOs and 720p clips are in <a href="https://github.com/wsjk/r_e_c_u_r/blob/master/docs/slots_random_mix_and_720p.md">Slots page, random mix, and 720p clips</a>. Every action you can put on a key or knob is in <a href="https://github.com/wsjk/r_e_c_u_r/blob/master/ACTIONS.md">ACTIONS.md</a>.</p></section>
+</body></html>

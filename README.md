@@ -16,7 +16,7 @@ __r_e_c_u_r__ is an embedded python/openframeworks application on _raspberry pi3
 - intuitively _browse_ video files from external and internal disk and map them into __r_e_c_u_r__
 - load and trigger video samples from numbered slots in the _sampler_ bank
 - reorder, replace or clear single slots, let it mix random clips, and see which clips are light enough to mix: [slots, random mix and 720p clips](docs/slots_random_mix_and_720p.md)
-- dynamically set and clear the start/end points of each sample as it plays
+- dynamically set and clear the start/end points of each sample as it plays, and [change its speed](docs/slots_random_mix_and_720p.md#clip-speed)
 - control and sequence all inputs and more with midi-usb
 - many sampler modes for varied playback including: repeat, one-shot, gated, random, fixed-length, random-start and more 
 - exhaustive and extendable _settings_ menu  to suit your use
@@ -29,6 +29,7 @@ as of _V2.0_ the __r_e_c_u_r__ platform has been extended in a number of directi
 - _\_conjur\__ : glsl shader engine, map and trigger shader files and control parameters in real time; generate video or process and mix existing sources
 - _\_detour\__ : in-memory frame sampling (up to 500 frames), video scrubbing, playback speed and direction control, finger drumming
 - toggling internal feedback + strobe effect 
+- plugins: [random mix](docs/slots_random_mix_and_720p.md#random-mix) cuts and mixes clips by itself, and [LFOs](docs/slots_random_mix_and_720p.md#lfos) move shader parameters, shader speed, detour mix and clip opacity
 
 _NOTE: most of the new V2.0 features are optimised for sd composite video output. Some of these extensions will work over HDMI but they are not fully supported - especially the live video input struggles_
 
@@ -46,9 +47,11 @@ _NOTE: most of the new V2.0 features are optimised for sd composite video output
 
 ## documentation:
 
+- [video lab](docs/video_lab.md) - everything r_e_c_u_r can do, step by step with pictures, for kids and beginners. also as [pdf](docs/video_lab.pdf) to print, or [html](docs/video_lab.html) to download and open in a browser
 - [operating] - how to use r_e_c_u_r
 - [building] - how to diy r_e_c_u_r
 - [developing] - how to contribute to r_e_c_u_r
+- [ACTIONS.md](ACTIONS.md) and [DEFAULT_CONTROLS.txt](DEFAULT_CONTROLS.txt) - every action, and what each key, midi and osc control does
 
 many other things documented on the [wiki]
 

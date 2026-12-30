@@ -1,10 +1,14 @@
 # Auto-generated Actions list
 
-Thu 23 Jul 17:24:45 UTC 2020
+Wed Dec 30 09:47:30 MST 2026
 
-for branch=dev
+for branch=master
 
 # Methods
+  *   _is_selected_slot_empty
+  *   _load_this_slot_into_next_player(slot)
+  *   _move_slot_selection(amount)
+  *   _stop_editing_slots
   *   change_composite_setting(setting_value)
   *   change_hdmi_settings(setting_value)
   *   change_output_mode(setting_value)
@@ -15,9 +19,11 @@ for branch=dev
   *   clear_message
   *   clear_playing_sample_end_time
   *   clear_playing_sample_start_time
+  *   clear_selected_slot
   *   clear_shader_bank
   *   clear_this_detour
   *   confirm_quit
+  *   confirm_reboot
   *   confirm_shutdown
   *   confirm_switch_dev_mode(state)
   *   cycle_display_mode
@@ -58,7 +64,6 @@ for branch=dev
   *   load_slot_8_into_next_player
   *   load_slot_9_into_next_player
   *   load_this_detour_shader
-  *   _load_this_slot_into_next_player(slot)
   *   map_on_shaders_selection
   *   move_browser_selection_down
   *   move_browser_selection_page_down
@@ -76,6 +81,8 @@ for branch=dev
   *   move_shaders_selection_page_down
   *   move_shaders_selection_page_up
   *   move_shaders_selection_up
+  *   move_slot_selection_down
+  *   move_slot_selection_up
   *   next_bank
   *   next_shader_layer
   *   perform_confirm_action
@@ -93,7 +100,9 @@ for branch=dev
   *   previous_bank
   *   previous_shader_layer
   *   quit_the_program
+  *   reboot_pi
   *   record_fixed_length
+  *   replace_selected_slot
   *   reset_players
   *   restart_openframeworks
   *   restart_the_program
@@ -101,6 +110,7 @@ for branch=dev
   *   seek_back_on_player
   *   seek_forward_on_player
   *   seek_to_location_on_player(position)
+  *   send_detour_mix(amount)
   *   set_capture_object(value)
   *   set_detour_delay_mode(state)
   *   set_detour_end_continuous(amount)
@@ -160,13 +170,14 @@ for branch=dev
   *   toggle_detour_record_loop
   *   toggle_feedback
   *   toggle_function
+  *   toggle_hold_selected_slot
   *   toggle_of_screen_size(value)
-  *   toggle_player_mode
   *   toggle_play_on_player
+  *   toggle_player_mode
   *   toggle_screen_mirror
   *   toggle_shader_layer(layer)
-  *   toggle_shaders
   *   toggle_shader_speed
+  *   toggle_shaders
   *   toggle_show_on_player
   *   toggle_x3_as_speed
   *   toggle_x_autorepeat
@@ -194,6 +205,7 @@ for branch=dev
   * set_lfo_modulation_([0-3])_level	(from LFOModulationPlugin)
   * toggle_lfo_active	(from LFOModulationPlugin)
   * set_lfo_speed	(from LFOModulationPlugin)
+  * set_lfo_([0-3])_speed	(from LFOModulationPlugin)
   * select_lfo	(from LFOModulationPlugin)
   * select_previous_lfo	(from LFOModulationPlugin)
   * select_next_lfo	(from LFOModulationPlugin)
@@ -206,7 +218,6 @@ for branch=dev
   * select_next_lfo_target	(from LFOModulationPlugin)
   * select_previous_lfo_target	(from LFOModulationPlugin)
   * select_next_lfo_wave	(from LFOModulationPlugin)
-  * set_lfo_([0-3])_speed	(from LFOModulationPlugin)
   * (.*)&&(.*)	(from ManipulatePlugin)
   * invert|(.*)	(from ManipulatePlugin)
   * f:(.*):|(.*)	(from ManipulatePlugin)
@@ -214,6 +225,10 @@ for branch=dev
   * ([A-Z0-9]+)>(.*)	(from ManipulatePlugin)
   * (.*)>&(.*)	(from ManipulatePlugin)
   * (.*)&&(.*)	(from MultiActionsPlugin)
+  * toggle_random_mix	(from RandomMixPlugin)
+  * select_previous_random_mix_setting	(from RandomMixPlugin)
+  * select_next_random_mix_setting	(from RandomMixPlugin)
+  * change_random_mix_setting	(from RandomMixPlugin)
   * run_automation	(from ShaderLoopRecordPlugin)
   * stop_automation	(from ShaderLoopRecordPlugin)
   * toggle_pause_automation	(from ShaderLoopRecordPlugin)

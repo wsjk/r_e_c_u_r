@@ -60,7 +60,9 @@ for a page, `SequencePlugin` for timing. `plugins/RandomMixPlugin.py` is a full 
 ## On the Pi
 
 Use the `recur-hw-test` skill if it is installed: it deploys, builds, benchmarks and rolls back over SSH. User docs for slots, random mix and 720p clips are in
-[docs/slots_random_mix_and_720p.md](docs/slots_random_mix_and_720p.md); update them when behaviour changes.
+[docs/slots_random_mix_and_720p.md](docs/slots_random_mix_and_720p.md); update them when behaviour changes, and the version for kids and beginners, [docs/video_lab.md](docs/video_lab.md)
+(its pictures come from `docs/images/make_pictures.py`). `docs/make_video_lab.py` makes the html and pdf from it: run it after each edit. `ACTIONS.md` and `DEFAULT_CONTROLS.txt` are generated, so don't edit
+them by hand: `Data.__init__` prints the tables of the second at startup through `utils/docs.py`.
 
 This is a fork of [cyberboy666/r_e_c_u_r](https://github.com/cyberboy666/r_e_c_u_r). Open pull requests against the fork, not upstream:
 `gh pr create -R wsjk/r_e_c_u_r`.
