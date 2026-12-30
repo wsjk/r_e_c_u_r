@@ -112,6 +112,10 @@ class Capture(object):
         if self.use_capture == False:
             self.message_handler.set_message('INFO', 'capture not enabled')
             return
+        folder = self.data.get_recording_folder()
+        if not folder:
+            return
+        self.video_dir = folder
         if not self.check_available_disk_space():
             return
         if self.device is None or self.device.closed:

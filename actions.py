@@ -11,6 +11,7 @@ from pythonosc import dispatcher
 from pythonosc import osc_server
 
 import data_centre.length_setter as length_setter
+from data_centre import card
 from video_centre.capture import Capture
 from video_centre.of_capture import OfCapture
 
@@ -877,6 +878,7 @@ class Actions(object):
 
     def run_script(self, script_name, first_argument='', second_argument=''):
         print('first arg is {} , second is {}'.format(first_argument, second_argument))
+        card.wait_until_kept()  # some scripts restart the pi
         subprocess.call(['/home/pi/r_e_c_u_r/dotfiles/{}.sh'.format(script_name), first_argument, second_argument])
 
     def toggle_x_autorepeat(self):
@@ -903,6 +905,7 @@ class Actions(object):
 
     def restart_the_program(self):
         self.quit_the_program()
+        card.wait_until_kept()
         os.execv('/usr/bin/python3', [sys.argv[0], '/home/pi/r_e_c_u_r/r_e_c_u_r.py'])
 
     def set_shader_param_mode(self):
@@ -1091,6 +1094,9 @@ class Actions(object):
 
     def try_pull_code_and_reset(self):
         # self.message_handler.set_message('INFO', 'checkin fo updates pls wait')
+        if card.is_locked():  # the update would be gone after a restart
+            self.message_handler.set_message('INFO', 'card is read only: unlock to update')
+            return
         recur_repo = git.Repo("~/r_e_c_u_r")
         conjur_repo = git.Repo(self.data.PATH_TO_OPENFRAMEWORKS + "apps/myApps/c_o_n_j_u_r")
         ofxVideoArtTools_repo = git.Repo(self.data.PATH_TO_OPENFRAMEWORKS + "/addons/ofxVideoArtTools")
@@ -1130,9 +1136,11 @@ class Actions(object):
     #        self.restart_the_program()
 
     def reboot_pi(self):
+        card.wait_until_kept()
         subprocess.call(['sudo', 'reboot'])
 
     def shutdown_pi(self):
+        card.wait_until_kept()
         subprocess.call(['sudo', 'shutdown', '-h', 'now'])
 
     def clear_message(self):

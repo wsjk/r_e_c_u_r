@@ -2,6 +2,8 @@ import json
 import os
 import threading
 
+from data_centre import card
+
 # plugins save from their own threads. one save at a time, so two can't share a temporary file
 write_lock = threading.Lock()
 
@@ -22,6 +24,7 @@ def write_safely(path, content):
             os.fsync(folder_handle)  # so the new name is on the card too
         finally:
             os.close(folder_handle)
+    card.keep(path)
 
 
 def write_json_safely(path, data):

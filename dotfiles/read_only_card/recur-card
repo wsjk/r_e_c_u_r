@@ -1,0 +1,55 @@
+#!/bin/bash
+# Keeps the sd card read only. Installed by install.sh, see docs/read_only_card.md
+CARD=/mnt/card
+CMDLINE=/boot/cmdline.txt
+ENTRY=init=/sbin/recur-card-init
+
+locked() { mountpoint -q $CARD; }
+
+change_cmdline() {
+    locked && mount -o remount,rw /boot
+    cp $CMDLINE $CMDLINE.new && sed -i "$1" $CMDLINE.new && [ "$(wc -l < $CMDLINE.new)" -le 1 ] && grep -q root= $CMDLINE.new &&
+        sync $CMDLINE.new && mv $CMDLINE.new $CMDLINE
+    result=$?
+    sync
+    locked && mount -o remount,ro /boot
+    [ $result = 0 ] && echo "restart the pi to finish: sudo reboot"
+    return $result
+}
+
+lock_card() {
+    sync
+    for try in 1 2 3 4 5 6 7 8 9 10; do
+        mount -o remount,ro $CARD && return
+        sleep 0.5
+    done
+    echo "recur-card: THE CARD IS STILL WRITABLE" >&2
+}
+
+save() {
+    locked || return 0  # the files are on the card already
+    exec 9> /run/recur-card.lock
+    flock 9
+    trap lock_card EXIT
+    mount -o remount,rw $CARD || exit 1
+    failed=0
+    for path in "$@"; do
+        if [ -f "$path" ]; then
+            mkdir -p "$CARD$(dirname "$path")" && cp -p "$path" "$CARD$path.recur-new" && sync "$CARD$path.recur-new" &&
+                mv "$CARD$path.recur-new" "$CARD$path" || failed=1
+        else
+            rm -f "$CARD$path" || failed=1
+        fi
+    done
+    date -u '+%Y-%m-%d %H:%M:%S' > $CARD/etc/fake-hwclock.data  # the pi has no clock of its own
+    exit $failed
+}
+
+case $1 in
+    status) locked && echo "card: read only" || echo "card: writable"
+            grep -q $ENTRY $CMDLINE && echo "after a restart: read only" || echo "after a restart: writable" ;;
+    lock)   grep -q $ENTRY $CMDLINE && echo "already set" || change_cmdline "1s#\$# $ENTRY#" ;;
+    unlock) change_cmdline "s# *$ENTRY##" ;;
+    save)   shift; save "$@" ;;
+    *)      echo "use: sudo recur-card status | lock | unlock | save FILE..."; exit 1 ;;
+esac

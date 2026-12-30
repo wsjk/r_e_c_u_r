@@ -8,7 +8,7 @@ from random import randint
 
 from omxplayer.player import OMXPlayer
 
-from data_centre import plugin_collection
+from data_centre import card, plugin_collection
 from data_centre.clip_converter import ClipConverter
 from data_centre.clip_resolutions import ClipResolutions
 from data_centre.safe_write import write_json_safely, write_safely
@@ -41,6 +41,7 @@ class Data(object):
     EMPTY_SLOT = dict(name='', location='', length=-1, start=-1, end=-1, rate=1)
     PATH_TO_DATA_OBJECTS = '/home/pi/r_e_c_u_r/json_objects/'
     PATH_TO_EXTERNAL_DEVICES = '/media/pi'
+    PATH_TO_RECORDINGS = '/home/pi/Videos/'
     PATH_TO_OPENFRAMEWORKS = '/home/pi/openframeworks10.1/'
     PATH_TO_CONJUR_DATA = PATH_TO_OPENFRAMEWORKS + 'apps/myApps/c_o_n_j_u_r/bin/data/settings.xml'
     PATH_TO_DEFAULT_CONJUR_DATA = PATH_TO_OPENFRAMEWORKS + 'apps/myApps/c_o_n_j_u_r/bin/data/settings_default.xml'
@@ -572,6 +573,17 @@ class Data(object):
             return [mode[0] for mode in display_modes]
         return display_modes
 
+    def get_recording_folder(self):
+        ######## a read only card can't hold recordings, so they go on the usb drive then ########
+        if not card.is_locked():
+            return self.PATH_TO_RECORDINGS
+        for name in sorted(os.listdir(self.PATH_TO_EXTERNAL_DEVICES)):
+            drive = os.path.join(self.PATH_TO_EXTERNAL_DEVICES, name)
+            if os.path.ismount(drive):
+                return drive + '/'
+        self.message_handler.set_message('INFO', 'insert a usb drive to record')
+        return None
+
     @staticmethod
     def _get_mb_free_diskspace(path):
         st = os.statvfs(path)
@@ -609,3 +621,4 @@ class Data(object):
     def try_remove_file(path):
         if os.path.exists(path):
             os.remove(path)
+            card.keep(path)
