@@ -30,6 +30,9 @@ class Actions(object):
         self.serial_port_process = None
         self.openframeworks_process = None
         self.remote_process = None
+        self.asked_conversion = None  # waiting for an answer: should the slots use the 720p copy?
+        self.is_checking_conversions = False
+        self.converted_all = None  # how many clips CONVERT_ALL has converted, and how many failed
         self.set_capture_object('value')
         self.server = self.setup_osc_server()
 
@@ -59,6 +62,82 @@ class Actions(object):
         if self.display.browser_menu.enter_on_browser_selection():
             self.video_driver.renumber_players({'{}-{}'.format(*slot_to_replace): '*-*'})
             self.set_display_mode('SLOTS')
+
+    def convert_selected_clip(self):
+        ######## makes a 720p copy of the clip selected in the browser, or stops making it ########
+        converter = self.data.clip_converter
+        name, path = self.display.browser_menu.get_selected_clip()
+        if not path:
+            self.message_handler.set_message('INFO', 'select a clip to convert')
+            return
+        conversion = converter.find(path)
+        if conversion:
+            converter.cancel(conversion)
+            self.message_handler.set_message('INFO', 'stopped converting')
+            return
+        conversion = converter.add(path)
+        self._start_checking_conversions()
+        if self.data.is_clip_in_a_slot(path):
+            self.asked_conversion = conversion
+            self.start_confirm_action('use_converted_clip', message='720p copy in slot')
+        else:
+            self.message_handler.set_message('INFO', 'converting ' + name)
+
+    def use_converted_clip(self):
+        ######## the answer was yes. the copy may be ready already ########
+        conversion, self.asked_conversion = self.asked_conversion, None
+        conversion.use_in_slots = True
+        self._use_copy_in_slots(conversion)
+        self.return_to_default_control_mode()
+
+    def convert_all_clips(self):
+        converter = self.data.clip_converter
+        if converter.is_working():
+            converter.cancel_all()
+            self.message_handler.set_message('INFO', 'stopped converting')
+            return
+        self.converted_all = [0, 0]
+        converter.add(self.data.PATH_TO_EXTERNAL_DEVICES)
+        self._start_checking_conversions()
+        self.message_handler.set_message('INFO', 'converting all clips on usb')
+
+    def _start_checking_conversions(self):
+        if not self.is_checking_conversions:
+            self.is_checking_conversions = True
+            self._check_conversions()
+
+    def _check_conversions(self):
+        converter = self.data.clip_converter
+        is_working = converter.is_working()  # looked up first, so nothing can finish unseen after it says no
+        converter.set_paused(self._is_video_in_use())
+        while not converter.finished.empty():
+            self._finish_conversion(converter.finished.get())
+        if is_working:
+            self.tk.after(500, self._check_conversions)
+            return
+        self.is_checking_conversions = False
+        if self.converted_all:
+            self.message_handler.set_message('INFO', 'converted {} clips, {} failed'.format(*self.converted_all))
+            self.converted_all = None
+
+    def _finish_conversion(self, conversion):
+        self._use_copy_in_slots(conversion)
+        self.display.browser_menu.generate_browser_list()
+        if not conversion.is_part_of_all:
+            self.message_handler.set_message('INFO', conversion.message)
+        elif self.converted_all and conversion.message == 'converted':
+            self.converted_all[0] += 1
+        elif self.converted_all and not conversion.message.startswith('already'):
+            self.converted_all[1] += 1
+
+    def _use_copy_in_slots(self, conversion):
+        if conversion.use_in_slots and conversion.copy:
+            self.data.replace_clip_in_slots(conversion.source, conversion.copy, conversion.length)
+            self.display.browser_menu.generate_browser_list()
+
+    def _is_video_in_use(self):
+        players = [self.video_driver.last_player, self.video_driver.current_player, self.video_driver.next_player]
+        return any(player.status == 'PLAYING' for player in players) or bool(self.capture.is_previewing or self.capture.is_recording)
 
     def move_slot_selection_up(self):
         self._move_slot_selection(-1)
@@ -804,6 +883,7 @@ class Actions(object):
             self.data.auto_repeat_on = True
 
     def quit_the_program(self):
+        self.data.clip_converter.cancel_all()
         self.data._update_json(self.data.SETTINGS_JSON, self.data.settings)
         self.data.plugins.quit_plugins()
         self.video_driver.exit_all_players()
@@ -871,7 +951,7 @@ class Actions(object):
             message = action_title
         self.data.confirm_action = action_title
         self.data.control_mode = 'CONFIRM'
-        self.message_handler.set_message('INFO', 'confirm: {} ■:y < >:no'.format(action_title[:22]))
+        self.message_handler.set_message('INFO', 'confirm: {} ■:y < >:no'.format(message[:22]))
 
     def confirm_reboot(self):
         self.start_confirm_action('reboot_pi')
@@ -1062,6 +1142,7 @@ class Actions(object):
             os.remove(path)
 
     def eject_all_usb_drives(self):
+        self.data.clip_converter.cancel_all()
         for i in range(1, 4):
             if os.path.exists('/dev/sda{}'.format(i)):
                 subprocess.call(['sudo', 'eject', '/dev/sda{}'.format(i)])

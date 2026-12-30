@@ -412,6 +412,9 @@ class Display(object):
             hint = '< > : move clip   ■ : drop' if self.data.is_slot_held else '■ : move   [ : replace   ] : clear'
             self.display_text.insert(END, '{:^47} \n'.format(hint))
             self.display_text.tag_add('TITLE', 16.0, 16.0 + self.SELECTOR_WIDTH)
+        elif self.data.control_mode == 'NAV_BROWSER' and self.data.clip_converter.get_status():
+            self.display_text.insert(END, '{:^47} \n'.format(self.data.clip_converter.get_status()))
+            self.display_text.tag_add('TITLE', 16.0, 16.0 + self.SELECTOR_WIDTH)
         else:
             feedback = ''
             if self.data.feedback_active:

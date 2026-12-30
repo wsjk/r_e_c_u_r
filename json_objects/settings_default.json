@@ -159,6 +159,11 @@
         }
     },
     "system": {
+        "CONVERT_ALL": {
+            "action": "convert_all_clips",
+            "options": [],
+            "value": null
+        },
         "UPDATE_CODE": {
             "action": "try_pull_code_and_reset",
             "options": [],
