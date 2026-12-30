@@ -47,7 +47,7 @@ _NOTE: most of the new V2.0 features are optimised for sd composite video output
 
 ## documentation:
 
-- [video lab](docs/video_lab.md) - everything r_e_c_u_r can do, step by step with pictures, for kids and beginners. also as [pdf](docs/video_lab.pdf) to print, or [html](docs/video_lab.html) to download and open in a browser
+- [video lab](docs/video_lab.md) - the complete user guide: every function, step by step with pictures. also as [pdf](docs/video_lab.pdf) to print, or [html](docs/video_lab.html) to download and open in a browser
 - [operating] - how to use r_e_c_u_r
 - [building] - how to diy r_e_c_u_r
 - [developing] - how to contribute to r_e_c_u_r

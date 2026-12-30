@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'https://github.com/wsjk/r_e_c_u_r/blob/master/docs/'
 COLOURS = ['#3d7bf5', '#ea4c74', '#f27437', '#2f97cf', '#7a5c3e', '#4a6fa5', '#d9480f', '#0c938b',
            '#b8860b', '#9b59f0', '#2f9c5a', '#5b5bd6', '#c2255c', '#2b8a3e', '#495057']  # one for each part
-BOXES = {'⭐': 'tip', '❗': 'oops', '🧑': 'help'}
+BOXES = {'⭐': 'tip', '❗': 'oops', '🔧': 'help'}
 CSS = """
 @page { size: A4; margin: 13mm 14mm 16mm; @bottom-center { content: counter(page); font: bold 10pt Verdana, sans-serif; color: #888 } }
 @page cover { margin: 0; @bottom-center { content: none } }
@@ -72,7 +72,7 @@ def inline(text):
 
     text = escape(re.sub(r'`([^`]+)`', keep, text), quote=False)
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, text)
-    text = re.sub(r'\*\*(TAP|HOLD|LOOK)(:?)\*\*', r'<span class="do">\1</span>\2', text)
+    text = re.sub(r'\*\*(PRESS|HOLD|CHECK)(:?)\*\*', r'<span class="do">\1</span>\2', text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
     return re.sub('\0(\\d+)\0', lambda m: codes[int(m.group(1))], text)
 
@@ -128,7 +128,7 @@ def make_html(markdown):
     for section in sections:
         heading, body = section.split('\n', 1)
         part = re.match(r'PART (\d+) · (.*)', heading)
-        colour = COLOURS[int(part.group(1)) - 1] if part else '#d6335d' if heading == 'HELP!' else '#3d7bf5'
+        colour = COLOURS[int(part.group(1)) - 1] if part else '#d6335d' if heading == 'Troubleshooting' else '#3d7bf5'
         html.append('<section id="{}" style="--c:{}"><div class="part">{}</div><h2>{}</h2>\n{}</section>'.format(
             slug(heading), colour, 'PART ' + part.group(1) if part else 'VIDEO LAB', part.group(2) if part else heading, blocks(body)))
     return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'

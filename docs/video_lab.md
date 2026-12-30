@@ -1,660 +1,653 @@
 # 🎬 VIDEO LAB
 
-**Everything your r_e_c_u_r can do, one step at a time.**
+**The complete r_e_c_u_r user guide.**
 
-This lab belongs to: ______________________
+Every function of the r_e_c_u_r video sampler, with step-by-step procedures. Numbers on the pictures match the numbered steps.
 
-This book is like a LEGO manual for video. The pictures have numbered dots. Do the dots in order and something cool happens.
+## Conventions
 
-## How this book works
-
-| you see | you do |
+| notation | meaning |
 | --- | --- |
-| **TAP** | press the key and let go |
-| **HOLD** | keep your finger down while you do the next thing |
-| **LOOK** | check the little screen |
-| `FN` + `>` | hold `FN`, and while you hold it, tap `>` |
+| **PRESS** | press the key and release it |
+| **HOLD** | keep the key down during the next action |
+| **CHECK** | confirm the result on the display |
+| `FN` + `>` | hold `FN` and press `>` |
 
-- ⭐ **PRO TIP**: an extra trick
-- ❗ **OOPS!**: how to fix it when something goes wrong. It will. That's fine.
-- 🏁 **MISSION**: something to try. There are no wrong answers. If it looks cool, it IS cool.
+- ⭐ **TIP**: a shortcut or related function
+- ❗ **NOTE**: a limitation, a destructive action, or a fix
+- 🔧 **SETUP**: hardware, installation or safety requirements
+- 🏁 **EXERCISE**: practice for the functions in that part
 
-**Your journey:** [1 · Meet it](#part-1--meet-your-r_e_c_u_r) → [2 · Play](#part-2--play-your-clips) → [3 · Slots](#part-3--shuffle-your-slots) → [4 · Speed](#part-4--fast-and-slow) → [5 · Clip size](#part-5--big-clips-and-small-clips) → [6 · Rules](#part-6--house-rules) → [7 · Camera](#part-7--lights-camera) → [8 · Effects](#part-8--magic-glasses) → [9 · Echoes](#part-9--echoes-and-flashes) → [10 · Robot DJ](#part-10--the-robot-dj) → [11 · Wobble](#part-11--make-it-wobble) → [12 · Plugins](#part-12--more-plugins) → [13 · Flip-book](#part-13--the-flip-book) → [14 · Remote](#part-14--knobs-sliders-and-your-phone) → [15 · Settings](#part-15--the-control-room) → [HELP!](#help) → [Cheat sheet](#cheat-sheet)
+**Contents:** [1 · Overview](#part-1--overview) → [2 · Playback](#part-2--playback) → [3 · Slots](#part-3--slot-editing) → [4 · Speed](#part-4--playback-speed) → [5 · Resolution](#part-5--clip-resolution) → [6 · Sampler](#part-6--sampler-settings) → [7 · Capture](#part-7--capture) → [8 · Shaders](#part-8--shaders) → [9 · Feedback](#part-9--feedback-and-strobe) → [10 · Random mix](#part-10--random-mix) → [11 · LFOs](#part-11--lfo-modulation) → [12 · Plugins](#part-12--other-plugins) → [13 · Detour](#part-13--detour-frame-sampler) → [14 · Control](#part-14--external-control) → [15 · Settings](#part-15--video-and-system-settings) → [Troubleshooting](#troubleshooting) → [Key reference](#key-reference)
 
-Parts 1 to 5 are the start. After that, pick whatever looks fun.
+Parts 1 to 5 cover basic operation. The other parts can be read in any order.
 
 ---
 
-## PART 1 · Meet your r_e_c_u_r
+## PART 1 · Overview
 
 ![The r_e_c_u_r screen and its keys](images/keys.svg)
 
-r_e_c_u_r is a video player you can play like a drum machine. Each video is called a **clip**. Clips sit in **slots**, numbered `0` to `9`. Ten slots together make a **bank**.
+r_e_c_u_r is a video sampler for the Raspberry Pi. It triggers and loops video files, called **clips**. Each clip is loaded into a **slot**, numbered `0` to `9`. Ten slots form a **bank**.
 
-### Switch it on
+### Start up
 
-1. Put some videos on a USB stick and plug it in.
-2. Plug r_e_c_u_r into your TV or projector.
-3. Plug in the power. After a moment the little screen wakes up.
+1. Copy video files to a USB drive and connect it.
+2. Connect the video output to a display or projector.
+3. Connect the power supply. The interface appears when the Pi has booted.
 
-> ⭐ **THE BIG SECRET: FN**
-> Almost every key has two jobs. Tap it for job one. Hold `FN` and tap it for job two.
+> ⭐ **SECONDARY FUNCTIONS**
+> Most keys have a second function, reached by holding `FN`.
 
-### Turn the pages
+### Navigate the pages
 
-1. **TAP** `DSPLY` to see the next page. Every page does a different job.
-2. **HOLD** `FN` and **TAP** `DSPLY` to go back one page.
-3. **LOOK** at the pink word at the top. It tells you which page you are on.
+1. **PRESS** `DSPLY` to go to the next page.
+2. **HOLD** `FN` and **PRESS** `DSPLY` to go to the previous page.
+3. **CHECK** the page name at the top right of the display.
 
-> ⭐ **SHORTCUT**
-> **HOLD** `DSPLY` and **TAP** a number to jump: `0` is `SAMPLER`, `1` is `BROWSER`, `2` is `SETTINGS`.
+> ⭐ **DIRECT PAGE ACCESS**
+> **HOLD** `DSPLY` and **PRESS** a number to open a page by position: `0` is `SAMPLER`, `1` is `BROWSER`, `2` is `SETTINGS`.
 
-### Load your clips
+### Load clips
 
-1. Go to the `BROWSER` page. It shows your USB stick and the videos inside r_e_c_u_r.
-2. **TAP** `<` or `>` to move. `FN` with them jumps a whole page.
-3. **TAP** `■` to open a folder, or to put a clip in the next free slot.
+1. Open the `BROWSER` page. It lists USB drives and the internal `Videos` folder.
+2. **PRESS** `<` or `>` to move the selection. With `FN` it moves one screen at a time.
+3. **PRESS** `■` to open a folder, or to load a file into the next empty slot.
 
-> ❗ **MY VIDEO IS NOT THERE?**
-> It only shows files ending in `.mp4`, `.mkv`, `.mov` or `.avi`. `.mp4` works best.
+> ❗ **SUPPORTED FILES**
+> The browser lists `.mp4`, `.mkv`, `.mov` and `.avi` files. `.mp4` is recommended.
 
-🏁 **MISSION: Ready to go**
-- [ ] Find the `SAMPLER`, `BROWSER` and `SETTINGS` pages
-- [ ] Put 4 clips in slots 0 to 3
+🏁 **EXERCISE: Load a bank**
+- [ ] Open the `SAMPLER`, `BROWSER` and `SETTINGS` pages
+- [ ] Load 4 clips into slots 0 to 3
 
 ---
 
-## PART 2 · Play your clips
+## PART 2 · Playback
 
-Go to the `SAMPLER` page. This is home.
+Playback is controlled from the `SAMPLER` page.
 
 ![The SAMPLER page with numbered keys](images/loop.svg)
 
-### Jump between clips
+### Trigger clips
 
-**TAP** a number key and that clip gets ready. **TAP** `→` to jump to it now. If you don't, it starts by itself when the clip on screen ends. The top of the screen shows what plays `NOW` and what is `NEXT`.
+**PRESS** a number key to load that slot into the next player. **PRESS** `→` to switch to it immediately. Otherwise it starts when the current clip ends, with the default settings. The status lines show the current player (`NOW`) and the queued player (`NEXT`).
 
-**TAP** `■` to pause. **TAP** it again to go on.
+**PRESS** `■` to pause or resume playback.
 
-### Loop the best bit
+### Set loop points
 
-1. **TAP** `<` or `>` to jump back or forward in the clip.
-2. Just before the best bit, **TAP** `[`. The clip now starts here.
-3. Just after it, **TAP** `]`. The clip now ends here.
-4. Changed your mind? **HOLD** `FN` and **TAP** `[` or `]` to take the mark away.
+1. **PRESS** `<` or `>` to seek backward or forward.
+2. **PRESS** `[` to set the start point at the current position.
+3. **PRESS** `]` to set the end point at the current position.
+4. **HOLD** `FN` and **PRESS** `[` or `]` to clear the start or end point.
 
-> ⭐ **BIG JUMPS, SMALL JUMPS**
-> `FN` + `3` makes the jumps of `<` and `>` smaller, `FN` + `4` makes them bigger: from half a second to two minutes.
+> ⭐ **SEEK TIME**
+> `FN` + `3` decreases the seek time and `FN` + `4` increases it. The range is 0.5 to 120 seconds and the default is 5.
 
-### More banks
+### Change banks
 
-One bank full? There are more. **HOLD** `FN` and **TAP** `1` for the next bank, or `0` for the one before.
+**HOLD** `FN` and **PRESS** `1` for the next bank or `0` for the previous bank.
 
-> ❗ **BE CAREFUL WITH `FN` + `2`**
-> It empties the whole bank. There is no undo. The video files are safe.
+> ❗ **`FN` + `2` CLEARS THE BANK**
+> This empties all ten slots of the current bank and cannot be undone. The video files are not deleted.
 
-🏁 **MISSION: First jam**
-- [ ] Jump between 4 clips in time with a song
-- [ ] Find the funniest second of a clip and loop only that
+🏁 **EXERCISE: Trigger and loop**
+- [ ] Switch between 4 clips in time with a track
+- [ ] Set a one-second loop within a clip
 
 ---
 
-## PART 3 · Shuffle your slots
+## PART 3 · Slot editing
 
-Clips in the wrong order? The `SLOTS` page is where you tidy up.
+The `SLOTS` page moves, replaces and clears individual slots.
 
 ![The SLOTS page with numbered keys](images/slots.svg)
 
-**Get there:** from the `SAMPLER` page, **HOLD** `FN` and **TAP** `DSPLY`. It is one page back.
+**Open the page:** from the `SAMPLER` page, **HOLD** `FN` and **PRESS** `DSPLY`.
 
-1. **TAP** `<` or `>` to choose a slot. The white bar shows where you are.
-2. **TAP** `■` to pick the clip up. Now `<` and `>` carry it around. **TAP** `■` again to drop it.
-3. **TAP** `[` to swap this clip for a different one. The `BROWSER` opens. Choose a clip and you come straight back.
-4. **TAP** `]` to empty the slot.
+1. **PRESS** `<` or `>` to select a slot. The highlighted row is the selected slot.
+2. **PRESS** `■` to pick up the clip, `<` or `>` to move it, and `■` again to place it.
+3. **PRESS** `[` to replace the clip. The `BROWSER` opens; select a file to load it into this slot.
+4. **PRESS** `]` to clear the slot.
 
-> ❗ **BE CAREFUL WITH `]`**
-> There is no undo. The video file is safe, but you have to load it into the slot again.
+> ❗ **`]` CANNOT BE UNDONE**
+> The video file is not deleted, but the clip must be loaded into the slot again.
 
-> ⭐ **CHANGED YOUR MIND?**
-> Pressed `[` by accident? **TAP** `DSPLY` and nothing is swapped.
+> ⭐ **CANCEL A REPLACEMENT**
+> After pressing `[`, **PRESS** `DSPLY` to leave the browser without replacing the clip.
 
-🏁 **MISSION: Tidy up**
-- [ ] Move your best clip to slot 0
-- [ ] Swap your most boring clip for a better one
+🏁 **EXERCISE: Reorder a bank**
+- [ ] Move a clip to slot 0
+- [ ] Replace a clip with another file
 
 ---
 
-## PART 4 · Fast and slow
+## PART 4 · Playback speed
+
+The playback rate is set per slot, in steps of 0.25, and saved with the slot.
 
 ![The speed keys with numbered dots](images/speed.svg)
 
 Start on the `SAMPLER` page with a clip playing.
 
 1. **HOLD** `FN`.
-2. **TAP** `<` to go slower.
-3. **TAP** `>` to go faster.
+2. **PRESS** `<` to decrease the rate.
+3. **PRESS** `>` to increase the rate.
 
-**LOOK:** the screen tells you the speed. `1` is normal, `0.5` is half speed, `2` is double. Each tap is a little step of 0.25, and 3 is the fastest. r_e_c_u_r remembers the speed for that slot.
+**CHECK** the rate in the message bar. `1` is normal speed, `0.5` is half speed, and the maximum is `3`.
 
-> ⭐ **BACKWARDS?**
-> That only works with a different video player inside. In `SETTINGS`, `video`, change `VIDEOPLAYER_BACKEND` to `ofvideoplayer`. It makes r_e_c_u_r work much harder, so change it back afterwards. Then go below 0.
+> ⭐ **REVERSE PLAYBACK**
+> Rates below 0 play in reverse, but only with the `ofvideoplayer` backend. Select it with `VIDEOPLAYER_BACKEND` in `SETTINGS`, `video`. It decodes less efficiently than the default, `ofxomxplayer`.
 
-> ❗ **STUCK ON SUPER SLOW?**
-> You went down to 0 or lower. **HOLD** `FN` and keep tapping `>` until the screen says `1`.
+> ❗ **RATES AT OR BELOW 0**
+> With `ofxomxplayer`, negative rates are ignored and rate 0 plays at about 0.06x. **HOLD** `FN` and **PRESS** `>` until the message bar shows `1`.
 
-🏁 **MISSION: Time bender**
-- [ ] Find a clip that looks better at 0.25
-- [ ] Find a clip that is funny at 3
+🏁 **EXERCISE: Change the rate**
+- [ ] Play one clip at 0.25 and another at 3
+- [ ] Trigger both slots again and check that each kept its rate
 
 ---
 
-## PART 5 · Big clips and small clips
+## PART 5 · Clip resolution
 
-A video is made of tiny dots. More dots means a sharper picture, but also more work for r_e_c_u_r.
+Higher resolutions need more decoding power. The `res` column on the `SAMPLER` and `BROWSER` pages shows the shorter side of each clip in pixels.
 
-**LOOK** at the `res` column on the `SAMPLER` page. It tells you how big each clip is.
-
-| it says | it means |
+| value | meaning |
 | --- | --- |
-| `720` | Good size! Two of these can play at the same time. |
-| `1080` | Heavy. Fine alone, too much to mix with another clip. |
-| `..` | Still checking. Wait a moment. |
-| `?` | Could not find out. |
+| `720` | Two 720p clips can be mixed at 30 fps on a Raspberry Pi 3. |
+| `1080` | Plays on its own. Mixing it with another clip drops frames. |
+| `..` | The resolution is still being read. |
+| `?` | The resolution could not be read. |
 
-Think of carrying shopping bags. Two `720` bags? Easy. A `1080` bag in one hand and another bag as well? You slow down.
+> 🔧 **CONVERT TO 720P**
+> Use 720p clips for random mix, parallel playback and 2-input shaders. A script converts clips on a computer and leaves the originals unchanged: see [Convert clips to 720p](slots_random_mix_and_720p.md#convert-clips-to-720p).
 
-> 🧑 **GET A GROWN-UP**
-> A computer can make smaller copies of your heavy clips. Your originals are never changed. Show a grown-up the page [Convert clips to 720p](slots_random_mix_and_720p.md#convert-clips-to-720p).
-
-🏁 **MISSION: Clip detective**
-- [ ] Find out which of your clips is the heaviest
+🏁 **EXERCISE: Check your clips**
+- [ ] Find every clip in the bank that is larger than 720p
 
 ---
 
-## PART 6 · House rules
+## PART 6 · Sampler settings
 
-What happens when a clip ends? You make the rules! They are on the `SETTINGS` page.
+The `sampler` settings define how clips are loaded, started and ended.
 
-1. Go to `SETTINGS`. Move with `<` and `>`.
-2. Move to `sampler` and **TAP** `■` to open it.
-3. Move to a rule and **TAP** `■` to change it.
+1. Open the `SETTINGS` page. Move the selection with `<` and `>`.
+2. Select `sampler` and **PRESS** `■` to open it.
+3. Select a setting and **PRESS** `■` to change its value.
 
-| rule | what it does |
+| setting | function |
 | --- | --- |
-| `LOAD_NEXT` | what plays next: the same clip (`now`), a surprise (`random`), or the next slot (`consecutive`) |
-| `RAND_START_MODE` | `on`: clips start somewhere in the middle, a different place each time |
-| `FIXED_LENGTH_MODE` | `on`: every clip plays for the same short time |
-| `FIXED_LENGTH` | how long that is. Choose it, then **TAP** `■` again and again in time with your song. `<` when done |
-| `FIXED_LENGTH_MULTIPLY` | makes that time 1, 2, 4, 8 or 16 times as long |
-| `ON_FINISH` | `switch` plays the next clip by itself, `nothing` waits for you |
-| `ON_LOAD` and `ON_START` | clips start showing or hidden, playing or paused |
-| `ON_ACTION` | what `■` does: pause the clip, hide it, or both |
-| `ACTION_GATED` | `on`: `■` works only as long as you hold it |
-| `FUNC_GATED` | `on`: hold `FN`. `off`: tap `FN` once, then the other key |
-| `RESET_PLAYERS` | stops everything and empties both players |
+| `LOAD_NEXT` | the slot loaded next: the same slot (`now`), a `random` slot, or the `consecutive` slot |
+| `RAND_START_MODE` | `on`: playback starts at a random position |
+| `FIXED_LENGTH_MODE` | `on`: every clip plays for a fixed duration |
+| `FIXED_LENGTH` | the fixed duration. Select it, then **PRESS** `■` repeatedly to tap the tempo. `<` exits |
+| `FIXED_LENGTH_MULTIPLY` | multiplies the fixed duration by 1, 2, 4, 8 or 16 |
+| `ON_FINISH` | `switch`: start the next player when a clip ends. `nothing`: wait for a manual switch |
+| `ON_LOAD` | `show` or `hide` a clip when it has loaded |
+| `ON_START` | the state of a clip when it starts: playing or paused, shown or hidden |
+| `ON_ACTION` | the function of `■`: play/pause, show/hide, or both |
+| `ACTION_GATED` | `on`: `■` is momentary and reverts on release |
+| `FUNC_GATED` | `on`: `FN` is momentary. `off`: `FN` latches for the next key press |
+| `RESET_PLAYERS` | stops and unloads all players |
 
-### Two clips side by side in time
+### Parallel playback
 
-r_e_c_u_r has two players inside. Normally one plays while the other gets the next clip ready. Set `LOOP_TYPE` to `parallel` and you can use both yourself:
+In `seamless` mode one player runs while the other preloads the next clip. Set `LOOP_TYPE` to `parallel` to control both players independently:
 
-- **TAP** a number key: the clip starts straight away in the player you picked
-- `FN` + `→`: pick the other player. Yellow bar: player one. Blue bar: player two
-- `→`: swap which one you see
-- `FN` + `■`: show or hide the player you picked
+- number key: load and start the slot in the selected player
+- `FN` + `→`: select the other player. The status line is yellow for `NOW` and cyan for `NEXT`
+- `→`: switch which player is visible
+- `FN` + `■`: show or hide the selected player
 
-Set `LOOP_TYPE` back to `seamless` for clips that follow each other without a gap.
+Set `LOOP_TYPE` back to `seamless` for gapless playback.
 
-🏁 **MISSION: Surprise machine**
-- [ ] Set `LOAD_NEXT` to `random` and `RAND_START_MODE` to `on`, then sit back
+🏁 **EXERCISE: Generative playback**
+- [ ] Set `LOAD_NEXT` to `random` and `RAND_START_MODE` to `on`
+- [ ] Turn on `FIXED_LENGTH_MODE` and tap in a tempo
 
 ---
 
-## PART 7 · Lights, camera
+## PART 7 · Capture
 
-Plug in a camera and put yourself in the show.
+r_e_c_u_r can preview and record a live video input.
 
-> 🧑 **GET A GROWN-UP**
-> The camera must be plugged in before the power goes on. In `SETTINGS`, `capture`, set `TYPE` to `piCamera`, `usb`, or `piCaptureSd1` for a box that takes old video cables. For that box, `PICAPTURE_INPUT` says which plug you use. Then set `DEVICE` to `enabled`.
+> 🔧 **CAPTURE DEVICE**
+> Connect the device before powering on. In `SETTINGS`, `capture`, set `TYPE` to `piCamera`, `usb`, or `piCaptureSd1` for an analog capture board. Select its input with `PICAPTURE_INPUT`. Then set `DEVICE` to `enabled`.
 
 ![The camera keys with numbered dots](images/camera.svg)
 
-1. **TAP** `⦿`. You see the camera instead of your clip. **TAP** it again to go back.
-2. **HOLD** `FN` and **TAP** `⦿` to start recording. Do it again to stop.
+1. **PRESS** `⦿` to start or stop the live preview.
+2. **HOLD** `FN` and **PRESS** `⦿` to start or stop recording.
 
-Wait until `saving` is gone. Your recording goes in the next free slot by itself! You also find it in the `BROWSER`, in the folder `recordings`.
+Wait until the `saving` status clears. The recording is then loaded into the next empty slot. The file is stored in the `recordings` folder, available in the `BROWSER`.
 
-> ⭐ **TV STAR**
-> Effects work on the camera too. See the next part.
+> ⭐ **SHADERS ON LIVE INPUT**
+> Shaders also process the capture preview. See [Part 8](#part-8--shaders).
 
-> ❗ **BLACK PICTURE?**
-> Check the cable and `TYPE`. The Pi camera has shown a black picture on some r_e_c_u_rs, and nobody knows why yet. Try a USB camera.
+> ❗ **BLACK PREVIEW**
+> Check the cable and the `TYPE` setting. A black Pi camera preview is a known issue with no confirmed cause. A USB camera is an alternative.
 
-🏁 **MISSION: Movie star**
-- [ ] Record yourself dancing for 5 seconds
-- [ ] Loop the best bit and mix it with your other clips
+🏁 **EXERCISE: Sample a live source**
+- [ ] Record 5 seconds from the camera
+- [ ] Set loop points on the recording
 
 ---
 
-## PART 8 · Magic glasses
+## PART 8 · Shaders
 
-A **shader** is a special effect. Think of magic glasses for your video: put them on and everything turns into a kaleidoscope, or wobbles, or changes colour. The clip itself never changes.
+A **shader** is a GLSL program that generates or processes video in real time on the GPU. The source clip is not changed.
 
-### Put the glasses on
+### Load a shader
 
 ![The SHADERS page with numbered keys](images/shaders.svg)
 
-Start a clip, then **TAP** `DSPLY` until you see `SHADERS`.
+Start a clip and open the `SHADERS` page.
 
-1. **TAP** `<` or `>` to move. Go to the folder `1-input`, open it with `■`, and move to `kaleidoscope.frag`.
-2. **TAP** `■` to load it.
-3. **HOLD** `FN` and **TAP** `6` to switch it on. **LOOK:** a `▶` in the top line means it is on. The same keys switch it off.
+1. **PRESS** `<` or `>` to move the selection. Open the folder `1-input` with `■` and select `kaleidoscope.frag`.
+2. **PRESS** `■` to load the shader.
+3. **HOLD** `FN` and **PRESS** `6` to turn shader processing on or off. **CHECK** for `▶` in the header line.
 
-> ❗ **LOOKS THE SAME?**
-> Some effects start with their knobs at zero, so you hardly see them. Turn a knob!
+> ❗ **NO VISIBLE CHANGE**
+> Some shaders have little effect while their parameters are at 0. Raise a parameter.
 
-### Turn the knobs
+### Adjust parameters
 
-Every effect has up to four knobs: `x0`, `x1`, `x2` and `x3`. The top line shows where they are, from `00` to `99`.
+A shader has up to four parameters, `x0` to `x3`. The header line shows their values from `00` to `99`.
 
-1. **TAP** `■` on the effect you loaded. The bottom line now says `SHADER_PARAM`.
-2. **TAP** `>` a few times to turn the knob up. `<` turns it down.
-3. **TAP** `]` for the next knob, `[` for the one before.
-4. **TAP** `■` when you are done.
+1. **PRESS** `■` on the loaded shader. The control mode changes to `SHADER_PARAM`.
+2. **PRESS** `>` to increase the parameter or `<` to decrease it.
+3. **PRESS** `]` for the next parameter or `[` for the previous one.
+4. **PRESS** `■` to leave `SHADER_PARAM` mode.
 
-### Three kinds of effects
+### Shader types
 
-| folder | what it does |
+| folder | type |
 | --- | --- |
-| `0-input` | draws its own pictures. No clip needed! |
-| `1-input` | changes your clip |
-| `2-input` | mixes two pictures together |
+| `0-input` | generators: create video without a source |
+| `1-input` | processors: transform one source |
+| `2-input` | mixers: combine two sources |
 
-### Your shader bank
+### Shader banks
 
-Clips have a bank, and effects can have one too. Fill it with your favourites and jump between them with the number keys.
+A shader bank holds ten shaders for direct access from the number keys.
 
-**Switch it on (only once):** on the `SETTINGS` page open `shader`, move to `USE_SHADER_BANK` and **TAP** `■` until it says `enabled`.
+**Enable it:** in `SETTINGS`, `shader`, set `USE_SHADER_BANK` to `enabled`.
 
-**Fill it:** on the `SHADERS` page, move to an effect. **HOLD** `FN` and **TAP** `■`. It goes in the next free slot. Do this for a few effects.
+**Fill it:** on the `SHADERS` page, select a shader, **HOLD** `FN` and **PRESS** `■`. It is assigned to the next empty slot.
 
-**Play it:** **TAP** `DSPLY` until you see `SHDR_BNK`.
+**Use it:** open the `SHDR_BNK` page.
 
 ![The SHDR_BNK page with numbered keys](images/shader_bank.svg)
 
-1. **TAP** a number key to pick an effect.
-2. **TAP** `■` to switch it on or off. White line: on. Grey line: off.
-3. **TAP** `[` or `]` to choose a knob.
-4. **TAP** `<` or `>` to turn it.
+1. **PRESS** a number key to load the shader in that slot.
+2. **PRESS** `■` to turn it on or off. The row is white when on and grey when off.
+3. **PRESS** `[` or `]` to select a parameter.
+4. **PRESS** `<` or `>` to change its value.
 
-> ❗ **BE CAREFUL WITH `FN` + `2`**
-> It empties the whole shader bank you are looking at. There is no undo.
+> ❗ **`FN` + `2` CLEARS THE SHADER BANK**
+> On the shader pages this empties the shader bank of the current layer and cannot be undone.
 
-> ⭐ **THREE PAIRS OF GLASSES**
-> You can wear three effects on top of each other. Each pair is called a **layer**, and each layer has its own shader bank. **HOLD** `FN` and **TAP** `1` for the next layer, or `0` for the one before. The first number in the top line tells you which layer you are on: `0`, `1` or `2`.
+> ⭐ **SHADER LAYERS**
+> Three layers, `0` to `2`, are processed in series. Each has its own shader bank. **HOLD** `FN` and **PRESS** `1` for the next layer or `0` for the previous one. The first number in the header line is the current layer.
 
-> ⭐ **FREEZE!**
-> On the `SHDR_BNK` page, **HOLD** `FN` and **TAP** `■`. An effect that moves by itself stands still. Do it again to let it go.
+> ⭐ **FREEZE A SHADER**
+> On the `SHDR_BNK` page, `FN` + `■` sets the speed of a time-based shader to 0. Press it again to resume.
 
-> ❗ **PLAYING WITH THE ROBOT DJ?**
-> The robot uses layer 0. Put your own effects on layer 1 or 2.
+> ❗ **RANDOM MIX USES LAYER 0**
+> While random mix runs, use layers 1 and 2 for your own shaders.
 
-🏁 **MISSION: Mad scientist**
-- [ ] Fill a shader bank with 4 effects you like
-- [ ] Put `kaleidoscope` on layer 0 and `wobble` on layer 1, and switch both on
-- [ ] Jump between your effects in time with a song
+🏁 **EXERCISE: Build a shader chain**
+- [ ] Assign 4 shaders to a shader bank
+- [ ] Load `kaleidoscope` on layer 0 and `wobble` on layer 1, and turn both on
+- [ ] Switch shaders in time with a track
 
 ---
 
-## PART 9 · Echoes and flashes
+## PART 9 · Feedback and strobe
 
-### Echoes
+### Feedback
 
-Point a camera at its own TV and you see a tunnel of TVs. **Feedback** does that without a camera: r_e_c_u_r looks at its own picture.
+**Feedback** routes the video output back into the shader chain as an input. This produces trails, echoes and tunnel patterns.
 
 ![The feedback keys with numbered dots](images/feedback.svg)
 
 1. **HOLD** `FN`.
-2. **TAP** `8`. **LOOK:** `FDBCK` shows at the bottom. The same keys switch it off.
+2. **PRESS** `8` to turn feedback on or off. **CHECK** for `FDBCK` in the bottom line.
 
-> ⭐ **IT NEEDS AN EFFECT**
-> Feedback shines with a shader from the folder `2-input`, which mixes the clip with its own echo. Try `luma_key.frag` and turn `x0` slowly.
+> ⭐ **USE A 2-INPUT SHADER**
+> Feedback needs a mixer shader to combine the source with the previous output. Load `luma_key.frag` from `2-input` and adjust `x0`.
 
-### Flashes
+### Strobe
 
-**Strobe** makes the picture move in jumps, like a robot. In `SETTINGS`, `shader`, move to `STROBE_AMOUNT` and **TAP** `■`. `0` is off, `10` is the most.
+`STROBE_AMOUNT` in `SETTINGS`, `shader`, reduces the refresh rate of the output: the picture updates only every nth frame. `0` is off and `10` is the maximum.
 
-> 🧑 **ASK FIRST**
-> Flashing pictures can make some people ill, especially people with epilepsy. Ask everyone who is watching before you use strobe or fast cuts.
+> 🔧 **PHOTOSENSITIVE EPILEPSY**
+> Flashing images and rapid cuts can trigger seizures. Warn the audience before using strobe or fast switching.
 
-🏁 **MISSION: Tunnel**
-- [ ] Make an echo tunnel, then wobble it by turning a knob
+🏁 **EXERCISE: Feedback patch**
+- [ ] Combine a clip with feedback through `luma_key.frag`
+- [ ] Find the range of `x0` where the trails stay stable
 
 ---
 
-## PART 10 · The robot DJ
+## PART 10 · Random mix
 
-**Random mix** is a robot DJ. It picks clips from your bank and plays them. Sometimes one, sometimes two mixed together.
+`RandomMixPlugin` sequences random clips from the current bank, either one at a time or mixed in pairs.
 
-### Switch the plugins on (only once)
+### Enable plugins
 
-A **plugin** is an extra that you can switch on.
+1. In `SETTINGS`, select `system` and **PRESS** `■` to open it.
+2. Set `USE_PLUGINS` to `enabled`.
+3. Open the `PLUGINS` page, select `RandomMixPlugin` and **PRESS** `■`.
+4. **PRESS** `DSPLY` until the `RND_MIX` page opens.
 
-1. Go to the `SETTINGS` page. Move to `system` and **TAP** `■` to open it.
-2. Move to `USE_PLUGINS` and **TAP** `■` until it says `enabled`.
-3. Now there is a `PLUGINS` page. Go there, move to `RandomMixPlugin` and **TAP** `■`.
-4. **TAP** `DSPLY` until you see `RND_MIX`.
-
-### Play with it
+### Configure random mix
 
 ![The RND_MIX page with numbered keys](images/random_mix.svg)
 
-Put at least **two** clips in your bank and start one. The robot takes over!
+The bank needs at least **two** clips, and one must be playing.
 
-1. **TAP** `<` or `>` to choose a line.
-2. **TAP** `■` to change it.
+1. **PRESS** `<` or `>` to select a setting.
+2. **PRESS** `■` to change its value.
 
-| line | what it does |
+| setting | function |
 | --- | --- |
-| `random mix` | the robot is `on` or `off` |
-| `mix this often` | `25%` is a few mixes, `100%` is mixes all the time |
-| `shortest part` | no part is planned shorter than this |
-| `longest part` | no part is planned longer than this |
-| `use ...` | which kinds of mix the robot may pick |
+| `random mix` | turns random mix `on` or `off` |
+| `mix this often` | the probability that a part is a two-clip mix |
+| `shortest part` | the minimum planned duration of a part |
+| `longest part` | the maximum planned duration of a part |
+| `use ...` | includes or excludes a mix type |
 
-> ⭐ **YOU ARE STILL THE BOSS**
-> **TAP** a number key while the robot plays. Your clip comes in next.
+> ⭐ **MANUAL OVERRIDE**
+> **PRESS** a number key while random mix runs to queue that slot as the next clip.
 
-> ❗ **NOTHING HAPPENS?**
-> Read the top line of the page. `waiting: needs 2 clips in this bank` means just that. `waiting for a clip to play` means start one.
+> ❗ **STATUS MESSAGES**
+> `waiting: needs 2 clips in this bank` means the bank has too few clips. `waiting for a clip to play` means playback has not started.
 
-> ❗ **JERKY VIDEO?**
-> The robot plays two clips all the time, even when you see one. Use `720` clips.
+> ❗ **DROPPED FRAMES**
+> Both players decode continuously, even while one clip is visible. Use 720p clips.
 
-🏁 **MISSION: Robot party**
-- [ ] Fill a bank with 10 clips and let the robot play for a whole song
-- [ ] Try `mix this often` at `100%` with short parts. Too much? You decide!
+🏁 **EXERCISE: Automatic set**
+- [ ] Run random mix on a bank of 10 clips
+- [ ] Compare `mix this often` at `25%` and `100%`
 
 ---
 
-## PART 11 · Make it wobble
+## PART 11 · LFO modulation
 
-An **LFO** is an invisible hand that turns a knob up and down, again and again. You have four of them. Let's make a clip breathe: fade out, fade in, fade out...
+An **LFO** (low-frequency oscillator) varies a parameter periodically. `LFOModulationPlugin` provides four, each with its own waveform, rate, depth and target.
 
-**First:** on the `PLUGINS` page, switch on `LFOModulationPlugin`, just like the robot DJ. Then go to the `LFOMODU` page.
+**Enable it:** turn on `LFOModulationPlugin` on the `PLUGINS` page, then open the `LFOMODU` page.
 
 ![The LFOMODU page with numbered keys](images/lfo.svg)
 
-Start a clip first, so there is something to see.
+This example modulates the opacity of the playing clip:
 
 1. **HOLD** `FN`.
-2. **TAP** `[` once. **LOOK:** LFO 0 now says `clip opacity`. That means how see-through the clip is.
-3. Let go of `FN` and **TAP** `■`. The screen says `ACTIVE` and your clip starts to breathe!
+2. **PRESS** `[` once. **CHECK** that the target of LFO 0 is `clip opacity`.
+3. Release `FN` and **PRESS** `■`. The status changes to `ACTIVE`.
 
-**TAP** `■` again to stop. Everything goes back to how it was.
+**PRESS** `■` again to stop. Every modulated parameter returns to its own value.
 
-### Now play with it
+### LFO controls
 
-| keys | what happens |
+| keys | function |
 | --- | --- |
-| `[` or `]` | smaller or bigger swing |
-| `FN` + `<` or `>` | slower or faster |
-| `FN` + `■` | a different wave: smooth, jumpy, random... |
-| `FN` + `[` or `]` | choose what the hand moves |
-| `<` or `>` | choose another LFO, so two things move at once |
+| `<` or `>` | select an LFO |
+| `[` or `]` | decrease or increase the depth |
+| `FN` + `<` or `>` | decrease or increase the rate. Negative rates run in reverse |
+| `FN` + `■` | next waveform: sine, inverse sine, double, saw, random steps, random smooth |
+| `FN` + `[` or `]` | select the target |
 
-> ⭐ **WOBBLE A SHADER**
-> Switch on an effect from [Part 8](#part-8--magic-glasses), then let an LFO move `layer 0 x0`. That is knob `x0` of the effect on layer 0. Now it turns itself!
+> ⭐ **MODULATE A SHADER PARAMETER**
+> Turn on a shader from [Part 8](#part-8--shaders) and set the target to `layer 0 x0`. Modulation is centred on the parameter's own value, so set that near `50` for the full range.
 
-> ❗ **THE CLIP DOES NOT FADE?**
-> Your r_e_c_u_r may have an older video player inside. Ask a grown-up to check [LFOs](slots_random_mix_and_720p.md#lfos). Meanwhile, run the shader `fade.frag` and let the LFO move its `x0`.
+> ❗ **OPACITY DOES NOT CHANGE**
+> Clip opacity needs a recent version of c_o_n_j_u_r: see [LFOs](slots_random_mix_and_720p.md#lfos). With older versions, load `fade.frag` and modulate its `x0`.
 
-🏁 **MISSION: Breathe**
-- [ ] Make a clip breathe slowly, then fast
-- [ ] Let one LFO turn `x0` and another one turn `x1`
+🏁 **EXERCISE: Modulation**
+- [ ] Modulate clip opacity at two different rates
+- [ ] Modulate `x0` and `x1` of a shader with separate LFOs
 
 ---
 
-## PART 12 · More plugins
+## PART 12 · Other plugins
 
-Switch these on from the `PLUGINS` page, just like the robot DJ in [Part 10](#part-10--the-robot-dj).
+Turn these on from the `PLUGINS` page. [Part 10](#part-10--random-mix) explains how to enable plugins.
 
-### Snapshots: ShaderQuickPresetPlugin
+### Shader presets: ShaderQuickPresetPlugin
 
-Made a cool look with effects? Take a snapshot and get it back with one key. You have 8 of them, on the `QUIKSHDR` page.
+Stores and recalls the complete shader state in 8 presets, on the `QUIKSHDR` page.
 
 ![The QUIKSHDR page with numbered keys](images/presets.svg)
 
-1. **TAP** `<` or `>` to choose a place for your snapshot.
-2. **HOLD** `FN` and **TAP** `■` to save the look you have now.
-3. **TAP** `0` to `7` to jump to a snapshot.
+1. **PRESS** `<` or `>` to select a preset.
+2. **HOLD** `FN` and **PRESS** `■` to store the current shader state.
+3. **PRESS** `0` to `7` to recall a preset.
 
-`■` brings back the chosen one. `]` clears it, and there is no undo. In the row of 8 on the screen, `=` means full and `_` means empty.
+`■` recalls the selected preset. `]` clears it and cannot be undone. In the status row, `=` is a stored preset and `_` is an empty one.
 
-### Dance to the music: SoundReactPlugin
+### Audio-reactive modulation: SoundReactPlugin
 
-r_e_c_u_r listens to music and moves your effects. You need a USB sound box with a microphone or cable, and a MIDI controller. The page is `SOUNDMOD`, and `■` starts and stops it. Loud music gives a big push, quiet music a small one.
+Converts the level of an audio input into a modulation signal. It needs a USB audio interface and a MIDI controller. On the `SOUNDMOD` page, `■` turns it on or off.
 
-> ⭐ **WHAT DOES IT PUSH?**
-> A push needs to know which knob to turn. In `SETTINGS`, `shader`, set `USE_SHADER_MOD` to `enabled`. On the `SHDR_MOD` page, `<` `>` choose the effect layer and `[` `]` choose the pusher: `A`, `B`, `C` or `D`. Music is `C`. Then hold `FN` and move MIDI slider 5: that is how hard `x0` gets pushed. Sliders 6, 7 and 8 do `x1`, `x2` and `x3`.
+> ⭐ **ASSIGN THE MODULATION**
+> In `SETTINGS`, `shader`, set `USE_SHADER_MOD` to `enabled`. On the `SHDR_MOD` page, select the shader layer with `<` `>` and the modulation slot, `A` to `D`, with `[` `]`. Audio level uses slot `C` by default. Hold `FN` and move MIDI slider 5 to set the modulation depth of `x0`. Sliders 6, 7 and 8 set `x1`, `x2` and `x3`.
 
-### The others
+### Plugin list
 
-| plugin | what it does |
+| plugin | function |
 | --- | --- |
-| `ShaderLoopRecordPlugin` | records how you turn the knobs and plays it back, in 8 loops. Page `LOOPREC`. Its keys are ready on an Akai APC Key 25 or a Launchpad. For anything else a grown-up must choose some |
-| `MidiFeedbackAPCKey25Plugin`, `MidiFeedbackLaunchpadPlugin` | light up the pads of those two controllers |
-| `WJSendPlugin` | controls big Panasonic video mixers over a cable. Page `WJMXSEND` |
-| `SerialSendPlugin` | sends messages to a homemade gadget, the veboard |
-| `ManipulatePlugin`, `MultiActionsPlugin` | for grown-ups: one knob or key does several things, or does them with maths. Page `MANIPULA` |
-| `TestPlugin` | for people who write plugins |
+| `ShaderLoopRecordPlugin` | records and loops parameter automation in 8 clips. Page `LOOPREC`. Mapped by default on the Akai APC Key 25 and the Launchpad only |
+| `MidiFeedbackAPCKey25Plugin`, `MidiFeedbackLaunchpadPlugin` | LED feedback for those two controllers |
+| `WJSendPlugin` | controls Panasonic video mixers over a serial connection. Page `WJMXSEND` |
+| `SerialSendPlugin` | sends serial commands to the veboard, an Arduino-based device |
+| `ManipulatePlugin` | formulas, variables and chained actions in control mappings. Page `MANIPULA` |
+| `MultiActionsPlugin` | runs several actions from one control |
+| `TestPlugin` | example code for plugin developers |
 
-🏁 **MISSION: Snap!**
-- [ ] Save 4 looks and jump between them in time with a song
+🏁 **EXERCISE: Presets**
+- [ ] Store 4 shader states and recall them in time with a track
 
 ---
 
-## PART 13 · The flip-book
+## PART 13 · Detour frame sampler
 
-A **detour** is a flip-book. r_e_c_u_r catches pictures while your video plays, and then you can flip through them fast, slowly or backwards.
+**Detour** records video frames into memory and plays them back at variable speed, in either direction.
 
-> ❗ **THIS ONE IS WILD**
-> It is an experiment, and sometimes it crashes. If the picture freezes: `SETTINGS`, `system`, `RESTART_OPENFRAMEWORKS`. You need a MIDI controller to flip.
+> ❗ **EXPERIMENTAL**
+> Detour can crash the video engine. To recover, use `SETTINGS`, `system`, `RESTART_OPENFRAMEWORKS`. Control of speed, position and loop points needs a MIDI controller.
 
-**Switch it on (only once):** in `SETTINGS`, `detour`, set `TRY_DEMO` to `enabled`. Now there is a `FRAMES` page. Go there with a clip playing.
+**Enable it:** in `SETTINGS`, `detour`, set `TRY_DEMO` to `enabled`. Open the `FRAMES` page with a clip playing.
 
 ![The FRAMES page with numbered keys](images/frames.svg)
 
-1. **HOLD** `FN` and **TAP** `7` to open the flip-book. Do it again to close it.
-2. **TAP** `→` to start catching pictures. **TAP** it again to stop.
-3. **TAP** `■` to play your flip-book.
+1. **HOLD** `FN` and **PRESS** `7` to turn detour mode on or off.
+2. **PRESS** `→` to start or stop recording frames.
+3. **PRESS** `■` to start or stop playback of the recorded frames.
 
-Now move the sliders of your MIDI controller:
-
-| slider | what it does |
+| MIDI slider | function |
 | --- | --- |
-| 1 | speed and direction while it plays. When it is paused, you flip by hand |
-| 2 | where the flip-book starts |
-| 3 | where it ends |
+| 1 | playback speed and direction. While paused, the frame position |
+| 2 | start point |
+| 3 | end point |
 
-| keys | what happens |
+| keys | function |
 | --- | --- |
-| `0` to `3` | choose one of four flip-books. Together they hold about 500 pictures |
-| `FN` + `0` or `1` | see the live picture or the flip-book |
-| `[` or `]` | choose how the two are mixed |
-| `FN` + `→` | paint new pictures over the old ones instead of adding more |
-| `FN` + `2` | empty this flip-book |
+| `0` to `3` | select one of four detours. They share memory for about 500 frames |
+| `FN` + `0` or `1` | set the detour mix to 0 (live input) or 1 (recorded frames) |
+| `[` or `]` | select the mix shader |
+| `FN` + `→` | loop recording: overwrite existing frames instead of adding frames |
+| `FN` + `2` | clear the current detour |
 
-🏁 **MISSION: Time machine**
-- [ ] Catch someone jumping, and make them float
+🏁 **EXERCISE: Frame sampling**
+- [ ] Record a short movement and scrub through it while paused
 
 ---
 
-## PART 14 · Knobs, sliders and your phone
+## PART 14 · External control
 
-### MIDI controllers
+### MIDI
 
-A **MIDI controller** is a box with real knobs and sliders. Much more fun than tapping `>` twenty times!
+1. Connect a MIDI controller to a USB port.
+2. In `SETTINGS`, `user_input`, set `MIDI_INPUT` to `usb`. **CHECK** for the device name in the message bar.
+3. Turn on a shader and move the sliders.
 
-1. Plug it into a USB socket of r_e_c_u_r.
-2. In `SETTINGS`, `user_input`, set `MIDI_INPUT` to `usb`. **LOOK:** the name of your controller pops up.
-3. Start an effect and move the sliders.
+With the default mapping, for the Korg nanoKONTROL, sliders 1 to 4 control `x0` to `x3` on the current layer and sliders 5 to 8 control the next layer. Set `FIX_PARAM_OFFSET_LAYER` in `shader` to `enabled` to fix them to layers 0 and 1.
 
-On a Korg nanoKONTROL, sliders 1 to 4 turn the four knobs of the effect on the layer you are on, and 5 to 8 those of the layer after it. Set `FIX_PARAM_OFFSET_LAYER` in `shader` to `enabled` and they always stay on layers 0 and 1.
+> ❗ **NO MIDI RESPONSE**
+> Use `CYCLE_MIDI_PORT` to try the other ports. Match `MIDI_CHANNEL` to the controller. `MIDI_STATUS` shows the connection.
 
-> ❗ **NOTHING MOVES?**
-> Try `CYCLE_MIDI_PORT` a few times. Check that `MIDI_CHANNEL` is the same number as on your controller. `MIDI_STATUS` tells you if it is connected.
+### Web remote
 
-### Your phone is a remote!
-
-r_e_c_u_r can make its own little website. Open it on a phone or tablet and play from the sofa.
+The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 
 ![The two pages of the web remote](images/remote.svg)
 
 1. In `SETTINGS`, `user_input`, set `REMOTE_SERVER` to `enabled`. Wait a few seconds.
 2. Set `OSC_INPUT` to `enabled`.
-3. **TAP** `■` on `SHOW_IP`. **LOOK:** it shows an address, like `192.168.1.20:8080`.
-4. On your phone, join the same Wi-Fi as r_e_c_u_r. Open the browser and type `http://` and then that address.
-5. Choose `Keyboard` or `ShaderParams`.
+3. **PRESS** `■` on `SHOW_IP`. **CHECK** the address, for example `192.168.1.20:8080`.
+4. Connect the other device to the same network. Open `http://` followed by that address in a browser.
+5. Select `Keyboard` or `ShaderParams`.
 
-- `Keyboard` has all the keys of r_e_c_u_r
-- `ShaderParams` has four sliders for `x0` to `x3` of the effect on the layer you are on
+- `Keyboard`: all keys of the r_e_c_u_r keypad
+- `ShaderParams`: sliders for `x0` to `x3` on the current shader layer
 
-> ⭐ **FN ON THE PHONE**
-> You can't hold keys on the phone. **TAP** `FN`, then the other key, then `FN` again to let go.
+> ⭐ **FN ON THE WEB REMOTE**
+> `FN` latches. Press `FN`, press the other key, then press `FN` again to release it.
 
-> ⭐ **NO WI-FI AT THE PARTY?**
-> Set `ACCESS_POINT` to `enabled` and r_e_c_u_r makes its own Wi-Fi. Join that with your phone. A grown-up knows its name and password.
+> ⭐ **ACCESS POINT**
+> Set `ACCESS_POINT` to `enabled` to make the Pi host its own Wi-Fi network. Its name and password are set during installation.
 
-> ❗ **THE PAGE DOES NOT WORK?**
-> The remote switches off each time r_e_c_u_r restarts, so set `REMOTE_SERVER` to `enabled` again. Got `404 not found`? Go back to the first page: type only the address, with nothing after `8080`.
+> ❗ **THE PAGE DOES NOT LOAD OR RESPOND**
+> `REMOTE_SERVER` is disabled at every restart, so enable it again. If the browser shows `404 not found`, open the address without a path after `8080`.
 
-> 🧑 **FOR GROWN-UPS**
-> The remote is a separate program, [r_e_m_o_t_e](https://github.com/guergana/r_e_m_o_t_e), and must be installed on the Pi. The [setup notes](../dotfiles/README.md) cover it, and the Wi-Fi name and password of the access point. It has no password of its own: anyone on the same Wi-Fi can press every key, shutdown included. Use it only on a network you trust.
+> 🔧 **INSTALLATION AND SECURITY**
+> The server is a separate Node.js program, [r_e_m_o_t_e](https://github.com/guergana/r_e_m_o_t_e). The [setup notes](../dotfiles/README.md) cover its installation and the access point. It has no authentication: any device on the network can use every key, including shutdown. Use it only on a trusted network.
 
-### Other ways to play
+### Other inputs
 
-| what | how |
+| input | setup |
 | --- | --- |
-| OSC apps, for example TouchOSC | set `OSC_INPUT` to `enabled` and send to the address from `SHOW_IP`. The names are in [DEFAULT_CONTROLS.txt](../DEFAULT_CONTROLS.txt) |
-| a mouse | set `MOUSE_INPUT` to `enabled`. Moving it turns `x0` and `x1` |
-| the i_n_c_u_r board, with four knobs | set `ANALOG_INPUT` to `enabled`. For old round MIDI cables, set `MIDI_INPUT` to `serial` |
-| a normal keyboard | the letters `a` to `s` are the keys |
+| OSC, for example TouchOSC | set `OSC_INPUT` to `enabled` and send to the address from `SHOW_IP`. The OSC addresses are in [DEFAULT_CONTROLS.txt](../DEFAULT_CONTROLS.txt) |
+| mouse | set `MOUSE_INPUT` to `enabled`. The X and Y axes control `x0` and `x1` |
+| analog, on the i_n_c_u_r board | set `ANALOG_INPUT` to `enabled` |
+| serial MIDI (DIN) | set `MIDI_INPUT` to `serial` |
+| computer keyboard | the letters `a` to `s` correspond to the keypad keys |
 
-🏁 **MISSION: Sofa DJ**
-- [ ] Open the remote on a phone and change clips from the other side of the room
+🏁 **EXERCISE: Remote control**
+- [ ] Trigger clips and adjust shader parameters from a phone
 
 ---
 
-## PART 15 · The control room
-
-The last things on the `SETTINGS` page. You won't need them often.
+## PART 15 · Video and system settings
 
 ### `video`
 
-| setting | what it does |
+| setting | function |
 | --- | --- |
-| `VIDEOPLAYER_BACKEND` | the video player inside. Leave it on `ofxomxplayer`, the fast one |
-| `HDMI_MODE` | no picture, or it drops out? Try another one |
-| `COMPOSITE_TYPE`, `COMPOSITE_RATIO`, `COMPOSITE_PROGRESSIVE` | for old TVs with a yellow plug. `PAL` or `NTSC` depends on your country |
+| `VIDEOPLAYER_BACKEND` | the video decoder: `ofxomxplayer` (default, most efficient) or `ofvideoplayer` (supports reverse) |
+| `HDMI_MODE` | the HDMI output mode. Try another mode if there is no picture or the signal drops out |
+| `COMPOSITE_TYPE`, `COMPOSITE_RATIO`, `COMPOSITE_PROGRESSIVE` | the composite output: `PAL` or `NTSC`, aspect ratio, and progressive scan |
 
 ### `shader`
 
-| setting | what it does |
+| setting | function |
 | --- | --- |
-| `USE_SHADER` | shows the pages for effects and plugins |
-| `SHADER_PARAM` | how far one tap turns a knob |
-| `X3_AS_SPEED` | knob `x3` sets the speed of the effect instead |
+| `USE_SHADER` | enables the shader and plugin pages |
+| `SHADER_PARAM` | the parameter change per key press, 0.01 to 0.4 |
+| `X3_AS_SPEED` | uses parameter `x3` to control the shader speed |
 
 ### `detour`
 
-| setting | what it does |
+| setting | function |
 | --- | --- |
-| `SHADER_POSITION` | your effect comes before the flip-book (`input`) or after it (`output`) |
-| `DELAY_MODE` | an experiment that uses the flip-book to show the picture later |
+| `SHADER_POSITION` | processes shaders before detour (`input`) or after it (`output`) |
+| `DELAY_MODE` | uses the detour buffer as a video delay. Experimental |
 
 ### `system`
 
-| setting | what it does |
+| setting | function |
 | --- | --- |
-| `EJECT_USB_DRIVES` | do this before you pull out the USB stick |
-| `CLEAR_MESSAGE_BAR` | removes a message that won't go away |
-| `RESTART_PROGRAM` | starts r_e_c_u_r again |
-| `RESTART_OPENFRAMEWORKS` | starts only the video part again |
-| `REBOOT_PI` | starts the whole computer again. Asks if you are sure |
-| `SHUTDOWN_PI` | switches off, straight away |
-| `QUIT` | stops r_e_c_u_r. For grown-ups |
-| `UPDATE_CODE` | for grown-ups: gets the newest version from the internet. Resets your settings |
-| `DEV_MODE_RESET` | for grown-ups: puts the controls on the TV, for working on the code |
+| `EJECT_USB_DRIVES` | unmounts USB drives. Use it before removing a drive |
+| `CLEAR_MESSAGE_BAR` | clears the message bar |
+| `RESTART_PROGRAM` | restarts r_e_c_u_r |
+| `RESTART_OPENFRAMEWORKS` | restarts only the video engine, c_o_n_j_u_r |
+| `REBOOT_PI` | reboots the Raspberry Pi after confirmation |
+| `SHUTDOWN_PI` | shuts down immediately, without confirmation |
+| `QUIT` | exits r_e_c_u_r |
+| `UPDATE_CODE` | pulls the latest code with git and resets the saved settings |
+| `DEV_MODE_RESET` | moves the interface to the HDMI output for development |
 
-> ⭐ **SEE THE VIDEO ON THE LITTLE SCREEN**
-> **HOLD** `FN` and **TAP** `5`. The little screen shows the video instead of the pages. Do it again to go back.
+> ⭐ **SCREEN MIRROR**
+> `FN` + `5` mirrors the video output on the built-in display. Press it again to return to the interface.
 
-> ❗ **ALWAYS SAY GOODNIGHT**
-> Don't just pull the plug. **HOLD** `FN` and **TAP** `9`, then **TAP** `■` for yes. Wait until the little screen stops, then unplug.
+> ❗ **SHUT DOWN BEFORE REMOVING POWER**
+> Removing power while the Pi runs can corrupt the SD card. **HOLD** `FN` and **PRESS** `9`, then **PRESS** `■` to confirm. Disconnect the power when shutdown is complete.
 
-🏁 **FINAL MISSION: The big show**
-- [ ] Fill a bank with your favourite clips, in the best order
-- [ ] Save 4 looks with your best effects
-- [ ] Switch on the robot DJ and an LFO
-- [ ] Give the phone to a friend
-- [ ] Put on a song and show your family. Take a bow.
+🏁 **EXERCISE: Full performance setup**
+- [ ] Arrange a bank of 720p clips
+- [ ] Store 4 shader presets
+- [ ] Run random mix with one LFO on a layer 1 parameter
+- [ ] Control the set from a MIDI controller or the web remote
 
 ---
 
-## HELP!
+## Troubleshooting
 
-| what's wrong | fix it |
+| symptom | solution |
 | --- | --- |
-| I'm lost | **TAP** `DSPLY` until the pink word says `SAMPLER` |
-| A key does something strange | Yellow bar at the bottom? `FN` is on. Let go of it, or tap it again |
-| My clip is too fast or too slow | `SAMPLER` page, then `FN` + `<` or `>` until it says `1` |
-| The robot DJ won't stop | `RND_MIX` page, go to `random mix`, **TAP** `■` |
-| My effect vanished while the robot plays | The robot borrows effect layer 0. You get it back when it stops. Layers 1 and 2 are still yours |
-| My effect does nothing | Is there a `▶` in the top line of `SHADERS`? If not, `FN` + `6`. Then turn a knob |
-| No `SHDR_BNK` page | Check `USE_SHADER_BANK` in `SETTINGS`, `shader` |
-| The little screen shows video, not the pages | `FN` + `5` |
-| The phone remote is dead | Set `REMOTE_SERVER` to `enabled` again |
-| No `PLUGINS` page | Check `USE_PLUGINS` in `SETTINGS`, `system`. `USE_SHADER` in `shader` must be on too |
-| The picture froze, but the keys work | `SETTINGS`, `system`, `RESTART_OPENFRAMEWORKS` |
-| Everything is stuck | `SETTINGS`, `system`, `RESTART_PROGRAM`. Still stuck? `REBOOT_PI`. It asks if you are sure: **TAP** `■` for yes, `<` or `>` for no |
+| Unexpected key function | The bottom line is yellow when `FN` is active. Release it, or press it again if it is latched |
+| Wrong playback speed | On `SAMPLER`, `FN` + `<` or `>` until the rate is `1` |
+| Random mix keeps running | On `RND_MIX`, select `random mix` and **PRESS** `■` |
+| Layer 0 shader is inactive during random mix | Random mix uses layer 0 and restores your shader when it stops. Use layer 1 or 2 |
+| Shader has no effect | **CHECK** for `▶` in the header line of `SHADERS`. If it is missing, `FN` + `6`. Then raise a parameter |
+| No `SHDR_BNK` page | Enable `USE_SHADER_BANK` in `SETTINGS`, `shader` |
+| No `PLUGINS` page | Enable `USE_PLUGINS` in `system` and `USE_SHADER` in `shader` |
+| The display shows video instead of the interface | `FN` + `5` turns off screen mirror |
+| Web remote does not respond | Enable `REMOTE_SERVER` again, and check `OSC_INPUT` |
+| Video output is frozen but the interface responds | `SETTINGS`, `system`, `RESTART_OPENFRAMEWORKS` |
+| r_e_c_u_r is unstable | `SETTINGS`, `system`, `RESTART_PROGRAM`. If that fails, `REBOOT_PI`: `■` confirms, `<` or `>` cancels |
 
 ---
 
-## Cheat sheet
+## Key reference
 
 | page | `<` `>` | `■` | `[` | `]` |
 | --- | --- | --- | --- | --- |
-| `SAMPLER` | jump back, forward | pause, play | start here | end here |
-| `BROWSER` | move | open, load | | |
-| `SLOTS` | choose a slot, or carry a clip | pick up, drop | swap | empty |
-| `RND_MIX` | choose a line | change it | | |
-| `SHADERS` | move | open, load, then knobs | | |
-| `SHDR_BNK` | turn the knob | effect on, off | knob before | next knob |
-| `QUIKSHDR` | choose a snapshot | bring it back | | clear it |
-| `FRAMES` | | play | mix before | next mix |
-| `LFOMODU` | choose an LFO | start, stop | swing less | swing more |
+| `SAMPLER` | seek | play, pause | set start | set end |
+| `BROWSER` | select | open, load | | |
+| `SLOTS` | select or move | pick up, place | replace | clear |
+| `RND_MIX` | select setting | change value | | |
+| `SHADERS` | select | open, load, edit parameters | | |
+| `SHDR_BNK` | parameter value | shader on, off | previous parameter | next parameter |
+| `SHDR_MOD` | select layer | | previous slot | next slot |
+| `QUIKSHDR` | select preset | recall | | clear |
+| `FRAMES` | | play, pause | previous mix shader | next mix shader |
+| `LFOMODU` | select LFO | start, stop | decrease depth | increase depth |
 
-| with `FN` | does |
+| with `FN` | function |
 | --- | --- |
-| `<` `>` on `SAMPLER` | slower, faster |
-| `<` `>` on `LFOMODU` | wobble slower, faster |
-| `[` `]` on `LFOMODU` | choose what moves |
-| `■` on `LFOMODU` | next wave |
-| `[` `]` on `SAMPLER` | take the start or end mark away |
+| `<` `>` on `SAMPLER` | decrease, increase playback rate |
+| `[` `]` on `SAMPLER` | clear start, end point |
 | `■` on `SAMPLER` | show or hide the clip |
-| `■` on `QUIKSHDR` | save a snapshot |
-| `→` | use the other player. On `FRAMES`: paint over old pictures |
-| `⦿` | record the camera |
-| `DSPLY` | one page back |
-| `0` `1` | bank before, next bank. On the shader pages: layer before, next layer |
-| `5` | video on the little screen |
-| `6` | effect on, off |
-| `7` | flip-book on, off |
-| `8` | echoes on, off |
-| `9` | switch r_e_c_u_r off |
-| `■` on `SHADERS` | put the effect in the shader bank |
-| `■` on `SHDR_BNK` | freeze the effect |
-| `2` | empty the whole bank. No undo! |
-| `3` `4` | smaller or bigger jumps for `<` and `>` |
+| `<` `>` on `LFOMODU` | decrease, increase LFO rate |
+| `[` `]` on `LFOMODU` | select LFO target |
+| `■` on `LFOMODU` | next waveform |
+| `■` on `SHADERS` | assign shader to the shader bank |
+| `■` on `SHDR_BNK` | freeze or resume the shader |
+| `■` on `QUIKSHDR` | store preset |
+| `→` | select the other player. On `FRAMES`: loop recording |
+| `⦿` | start, stop recording |
+| `DSPLY` | previous page |
+| `0` `1` | previous, next bank. On the shader pages: previous, next layer |
+| `2` | clear the bank. Cannot be undone |
+| `3` `4` | decrease, increase seek time |
+| `5` | screen mirror on, off |
+| `6` | shaders on, off |
+| `7` | detour mode on, off |
+| `8` | feedback on, off |
+| `9` | shut down, with confirmation |
 
-**For grown-ups:** more details on slots, speed, random mix, LFOs and 720p clips are in [Slots page, random mix, and 720p clips](slots_random_mix_and_720p.md). Every action you can put on a key or knob is in [ACTIONS.md](../ACTIONS.md).
+**Further reading:** [Slots page, random mix, and 720p clips](slots_random_mix_and_720p.md) covers slots, speed, random mix, LFOs and conversion in detail. [ACTIONS.md](../ACTIONS.md) lists every action that can be mapped to a control.
