@@ -18,7 +18,7 @@ Every function of the r_e_c_u_r video sampler, with step-by-step procedures. Num
 - 🔧 **SETUP**: hardware, installation or safety requirements
 - 🏁 **EXERCISE**: practice for the functions in that part
 
-**Contents:** [1 · Overview](#part-1--overview) → [2 · Playback](#part-2--playback) → [3 · Slots](#part-3--slot-editing) → [4 · Speed](#part-4--playback-speed) → [5 · Resolution](#part-5--clip-resolution) → [6 · Sampler](#part-6--sampler-settings) → [7 · Capture](#part-7--capture) → [8 · Shaders](#part-8--shaders) → [9 · Feedback](#part-9--feedback-and-strobe) → [10 · Random mix](#part-10--random-mix) → [11 · LFOs](#part-11--lfo-modulation) → [12 · Plugins](#part-12--other-plugins) → [13 · Detour](#part-13--detour-frame-sampler) → [14 · Control](#part-14--external-control) → [15 · Settings](#part-15--video-and-system-settings) → [Troubleshooting](#troubleshooting) → [Key reference](#key-reference)
+**Contents:** [1 · Overview](#part-1--overview) → [2 · Playback](#part-2--playback) → [3 · Slots](#part-3--slot-editing) → [4 · Speed](#part-4--playback-speed) → [5 · Resolution](#part-5--clip-resolution) → [6 · Sampler](#part-6--sampler-settings) → [7 · Capture](#part-7--capture) → [8 · Shaders](#part-8--shaders) → [9 · Feedback](#part-9--feedback-and-strobe) → [10 · Random mix](#part-10--random-mix) → [11 · LFOs](#part-11--lfo-modulation) → [12 · Plugins](#part-12--other-plugins) → [13 · Detour](#part-13--detour-frame-sampler) → [14 · Control](#part-14--external-control) → [15 · Settings](#part-15--video-and-system-settings) → [16 · Read-only card](#part-16--read-only-sd-card) → [Troubleshooting](#troubleshooting) → [Key reference](#key-reference)
 
 Parts 1 to 5 cover basic operation. The other parts can be read in any order.
 
@@ -238,7 +238,7 @@ r_e_c_u_r can preview and record a live video input.
 1. **PRESS** `⦿` to start or stop the live preview.
 2. **HOLD** `FN` and **PRESS** `⦿` to start or stop recording.
 
-Wait until the `saving` status clears. The recording is then loaded into the next empty slot. The file is stored in the `recordings` folder, available in the `BROWSER`.
+Wait until the `saving` status clears. The recording is then loaded into the next empty slot. The file is stored in the `recordings` folder, available in the `BROWSER`. With a [read-only SD card](#part-16--read-only-sd-card), recording needs a USB drive and the `recordings` folder is on that drive.
 
 > ⭐ **SHADERS ON LIVE INPUT**
 > Shaders also process the capture preview. See [Part 8](#part-8--shaders).
@@ -596,20 +596,63 @@ The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 | `REBOOT_PI` | reboots the Raspberry Pi after confirmation |
 | `SHUTDOWN_PI` | shuts down immediately, without confirmation |
 | `QUIT` | exits r_e_c_u_r |
-| `UPDATE_CODE` | pulls the latest code with git and resets the saved settings |
+| `UPDATE_CODE` | pulls the latest code with git and resets the saved settings. Needs a writable SD card: see [Part 16](#part-16--read-only-sd-card) |
 | `DEV_MODE_RESET` | moves the interface to the HDMI output for development |
 
 > ⭐ **SCREEN MIRROR**
 > `FN` + `5` mirrors the video output on the built-in display. Press it again to return to the interface.
 
 > ❗ **SHUT DOWN BEFORE REMOVING POWER**
-> Removing power while the Pi runs can corrupt the SD card. **HOLD** `FN` and **PRESS** `9`, then **PRESS** `■` to confirm. Disconnect the power when shutdown is complete.
+> Removing power while the Pi runs can corrupt the SD card or the USB drive. A [read-only SD card](#part-16--read-only-sd-card) protects the card, but not the drive. **HOLD** `FN` and **PRESS** `9`, then **PRESS** `■` to confirm. Disconnect the power when shutdown is complete.
 
 🏁 **EXERCISE: Full performance setup**
 - [ ] Arrange a bank of 720p clips
 - [ ] Store 4 shader presets
 - [ ] Run random mix with one LFO on a layer 1 parameter
 - [ ] Control the set from a MIDI controller or the web remote
+
+---
+
+## PART 16 · Read-only SD card
+
+In read-only mode the SD card is locked, so a power loss is much less likely to corrupt it. Changes go to a layer in RAM, which is cleared at each restart. r_e_c_u_r unlocks the card for a moment to save banks, settings and presets.
+
+| data | after a restart |
+| --- | --- |
+| Banks, settings, shader banks, plugin presets | kept. They are saved about a second after each change |
+| Display and composite output settings | kept |
+| Recordings, and 720p copies of clips on a USB drive | kept, on the USB drive |
+| Code updates, new Wi-Fi networks, files copied to the SD card | **lost**, unless the card is unlocked first |
+| Log files | lost |
+
+> 🔧 **COMMAND LINE**
+> The commands in this part run in a terminal on the Pi: over SSH, or with a keyboard. **PRESS** `Ctrl` + `Alt` + `F2` for a text console and `Ctrl` + `Alt` + `F7` to return to r_e_c_u_r.
+
+### Install and lock
+
+1. Run `~/r_e_c_u_r/dotfiles/read_only_card/install.sh` to install the commands. This is needed only once.
+2. Run `sudo recur-card lock`, then `sudo reboot`.
+3. Run `sudo recur-card status`. **CHECK** that the first line is `card: read only`.
+
+> ⭐ **TRY IT ONCE FIRST**
+> The [read-only card notes](read_only_card.md#install) describe a one-time trial. If the Pi does not start correctly, disconnect and reconnect the power: it then starts with a writable card.
+
+### Unlock for changes
+
+1. Run `sudo recur-card unlock`, then `sudo reboot`.
+2. Make the changes: update the code, add a Wi-Fi network, or copy files to the card.
+3. Run `sudo recur-card lock`, then `sudo reboot`.
+
+> ❗ **LIMITATIONS**
+> Without a USB drive, recording shows `insert a usb drive to record`. Clips stored on the SD card can't be converted to 720p. `UPDATE_CODE` shows `card is read only: unlock to update`.
+
+> ❗ **THE USB DRIVE IS STILL WRITABLE**
+> Shut down with `FN` + `9` before disconnecting the power or the drive.
+
+🏁 **EXERCISE: Verify read-only mode**
+- [ ] Lock the card and check its status
+- [ ] Load a clip into a slot, restart, and check that it is still there
+- [ ] Record a clip and find it on the USB drive
 
 ---
 
@@ -625,6 +668,9 @@ The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 | No `SHDR_BNK` page | Enable `USE_SHADER_BANK` in `SETTINGS`, `shader` |
 | No `PLUGINS` page | Enable `USE_PLUGINS` in `system` and `USE_SHADER` in `shader` |
 | The display shows video instead of the interface | `FN` + `5` turns off screen mirror |
+| `insert a usb drive to record` | The SD card is read-only. Connect a USB drive: see [Part 16](#part-16--read-only-sd-card) |
+| Copied files or updates are gone after a restart | The SD card is read-only. Unlock it first: see [Part 16](#part-16--read-only-sd-card) |
+| The Pi does not start after locking the card | [Unlock it on a computer](read_only_card.md#if-the-pi-does-not-start) |
 | Conversion does not progress | Pause playback and stop the capture preview |
 | Web remote does not respond | Enable `REMOTE_SERVER` again, and check `OSC_INPUT` |
 | Video output is frozen but the interface responds | `SETTINGS`, `system`, `RESTART_OPENFRAMEWORKS` |
