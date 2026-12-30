@@ -25,6 +25,20 @@ SLOTS = """0-slot name              length start end   res
   8
   9"""
 SAMPLER = SLOTS.replace('> 0', '  0')
+LOOP = SAMPLER.replace('00:12              720', '00:12 00:03 00:07  720')
+PRESETS = """ShaderQuickPresetPluginSelected: [/#==____]
+Showing stored preset slot 1"""
+FRAMES = """        SETTING                 VALUE
+          DETOUR_ACTIVE True
+         current_detour 0
+             is_playing True
+           is_recording False
+            record_loop False
+            detour_size 180
+           detour_speed 0.5
+            memory_full False
+             mix_shader luma_key.frag
+|--[---------------*-----------------]--------|"""
 RANDOM = """now: blend
 random mix              on
 mix this often          50%
@@ -35,6 +49,28 @@ use wipe                yes
 use luma key            yes
 use chroma key          yes
 use add                 yes"""
+SHADERS = """0»▄▶:1  kaleidoscope.fra x0:30x1:00x2:00x3:00
+    displace.frag                        -
+    fade.frag                            1in
+    gray_divisions.frag                  1in
+    hsv_control.frag                     1in
+    hsv_control_fine.frag                1in
+    invert_effect.frag                   1in
+    kaleidoscope.frag                    1in
+    mirror.frag                          1in
+    rotate.frag                          1in
+    rotate_fine.frag                     1in"""
+SHADER_BANK = """  0 »▄ name        type  x0:30x1:00x2:00x3:00
+  0    kaleidoscope      -
+  1    mirror            -
+  2    wobble            -
+  3    hsv_control       -
+  4                      -
+  5                      -
+  6                      -
+  7                      -
+  8                      -
+  9                      -"""
 LFO = """LFOs are ACTIVE
 <> lfo   [] swing   ■ start/stop
 *0 clip opacity         sine
@@ -51,8 +87,17 @@ FN+ <> speed   [] what it moves   ■ wave"""
 PICTURES = {
     'keys': ('SAMPLER', SAMPLER, 0, 'CONTROL: PLAYER', '#3d7bf5', {}),
     'slots': ('SLOTS', SLOTS, 2, '■ : move   [ : replace   ] : clear', '#f27437', {'<': 1, '>': 1, '■': 2, '[': 3, ']': 4}),
+    'loop': ('SAMPLER', LOOP, 0, 'CONTROL: PLAYER', '#ea4c74', {'<': 1, '>': 1, '[': 2, ']': 3, 'fn': 4}),
+    'camera': ('SAMPLER', SAMPLER, 0, 'CONTROL: PLAYER', '#d9480f', {'⦿': 1, 'fn': 2}),
+    'feedback': ('SHADERS', SHADERS, 6, 'CONTROL: NAV_SHADERS     FDBCK', '#b8860b', {'fn': 1, '8': 2}),
+    'presets': ('QUIKSHDR', PRESETS, None, "CONTROL: ['NAV_QKSH', 'PLAY_SHADER']", '#5b5bd6',
+                {'<': 1, '>': 1, 'fn': 2, '■': 2, '0': 3, '1': 3, '2': 3, '3': 3, '4': 3, '5': 3, '6': 3, '7': 3}),
+    'frames': ('FRAMES', FRAMES, None, 'CONTROL: NAV_DETOUR', '#c2255c', {'fn': 1, '7': 1, '→': 2, '■': 3}),
     'speed': ('SAMPLER', SAMPLER, 0, 'changing rate to 1.25', '#3fa7dc', {'fn': 1, '<': 2, '>': 3}),
     'random_mix': ('RND_MIX', RANDOM, 2, 'CONTROL: NAV_RMIX', '#9b59f0', {'<': 1, '>': 1, '■': 2}),
+    'shaders': ('SHADERS', SHADERS, 6, 'CONTROL: NAV_SHADERS', '#0c938b', {'<': 1, '>': 1, '■': 2, 'fn': 3, '6': 3}),
+    'shader_bank': ('SHDR_BNK', SHADER_BANK, 0, 'CONTROL: PLAY_SHADER', '#0c938b',
+                    {'0': 1, '1': 1, '2': 1, '3': 1, '■': 2, '[': 3, ']': 3, '<': 4, '>': 4}),
     'lfo': ('LFOMODU', LFO, None, 'CONTROL: NAV_LFO', '#3fae6a', {'fn': 1, '[': 2, '■': 3}),
 }
 
@@ -96,7 +141,30 @@ def draw(title, screen, selected, bottom, colour, dots):
     return '\n'.join(out + ['</svg>', ''])
 
 
+def draw_remote():
+    """The two pages of the web remote, on two phones."""
+    out = ["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 470'>"]
+    for x, title in ((215, 'Keyboard'), (555, 'ShaderParams')):
+        out.append("<rect x='{}' y='6' width='250' height='424' rx='30' fill='#08080f' stroke='#444b4d' stroke-width='7'/>".format(x))
+        out.append("<text x='{}' y='458' text-anchor='middle' font-size='19' font-weight='bold' fill='#23242b' {}>{}</text>".format(x + 125, SANS, title))
+    for name, small, column, row in KEYS:
+        width = 86 if name == '→' else 38
+        x, y = 229 + column * 45, 110 + row * 58
+        out.append("<rect x='{}' y='{}' width='{}' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>".format(x, y, width - 2))
+        out.append("<text x='{}' y='{}' text-anchor='middle' font-size='{}' font-weight='bold' fill='{}' {}>{}</text>".format(
+            x + width / 2 - 1, y + 30, 10 if name == 'dsply' else 17, COLOURS.get(name, '#e8e8ee'), SANS, escape(name)))
+    out.append("<text x='680' y='70' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' {}>ShaderParams</text>".format(SANS))
+    for i, value in enumerate((0.6, 0.25, 0.8, 0.45)):
+        x, y = 599 + i * 54, 380 - value * 270
+        out.append("<rect x='{}' y='110' width='8' height='270' rx='4' fill='#ccc'/>".format(x - 4))
+        out.append("<rect x='{}' y='{}' width='8' height='{}' rx='4' fill='#ffe600'/>".format(x - 4, y, 380 - y))
+        out.append("<circle cx='{}' cy='{}' r='20' fill='#808080'/><rect x='{}' y='{}' width='14' height='5' fill='#ccc'/>".format(x, y, x - 7, y - 2))
+    return '\n'.join(out + ['</svg>', ''])
+
+
 if __name__ == '__main__':
     for file_name, picture in PICTURES.items():
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), file_name + '.svg'), 'w', encoding='utf-8') as f:
             f.write(draw(*picture))
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'remote.svg'), 'w', encoding='utf-8') as f:
+        f.write(draw_remote())

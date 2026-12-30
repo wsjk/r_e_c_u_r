@@ -1,0 +1,57 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 470'>
+<rect x='215' y='6' width='250' height='424' rx='30' fill='#08080f' stroke='#444b4d' stroke-width='7'/>
+<text x='340' y='458' text-anchor='middle' font-size='19' font-weight='bold' fill='#23242b' font-family='Verdana,DejaVu Sans,sans-serif'>Keyboard</text>
+<rect x='555' y='6' width='250' height='424' rx='30' fill='#08080f' stroke='#444b4d' stroke-width='7'/>
+<text x='680' y='458' text-anchor='middle' font-size='19' font-weight='bold' fill='#23242b' font-family='Verdana,DejaVu Sans,sans-serif'>ShaderParams</text>
+<rect x='229' y='110' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='274' y='110' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='319' y='110' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='364' y='110' width='84' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='406.0' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='229' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<rect x='274' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<rect x='319' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<rect x='364' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='382.0' y='198' text-anchor='middle' font-size='10' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='409' y='168' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='427.0' y='198' text-anchor='middle' font-size='17' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='229' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<rect x='274' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<rect x='319' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<rect x='364' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='382.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='409' y='226' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='427.0' y='256' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='229' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='247.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<rect x='274' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='292.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<rect x='319' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='337.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<rect x='364' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='382.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<rect x='409' y='284' width='36' height='48' rx='7' fill='#16161f' stroke='#444b4d' stroke-width='2'/>
+<text x='427.0' y='314' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='680' y='70' text-anchor='middle' font-size='17' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>ShaderParams</text>
+<rect x='595' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='595' y='218.0' width='8' height='162.0' rx='4' fill='#ffe600'/>
+<circle cx='599' cy='218.0' r='20' fill='#808080'/><rect x='592' y='216.0' width='14' height='5' fill='#ccc'/>
+<rect x='649' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='649' y='312.5' width='8' height='67.5' rx='4' fill='#ffe600'/>
+<circle cx='653' cy='312.5' r='20' fill='#808080'/><rect x='646' y='310.5' width='14' height='5' fill='#ccc'/>
+<rect x='703' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='703' y='164.0' width='8' height='216.0' rx='4' fill='#ffe600'/>
+<circle cx='707' cy='164.0' r='20' fill='#808080'/><rect x='700' y='162.0' width='14' height='5' fill='#ccc'/>
+<rect x='757' y='110' width='8' height='270' rx='4' fill='#ccc'/>
+<rect x='757' y='258.5' width='8' height='121.5' rx='4' fill='#ffe600'/>
+<circle cx='761' cy='258.5' r='20' fill='#808080'/><rect x='754' y='256.5' width='14' height='5' fill='#ccc'/>
+</svg>

@@ -12,7 +12,8 @@ from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'https://github.com/wsjk/r_e_c_u_r/blob/master/docs/'
-COLOURS = ['#3d7bf5', '#f27437', '#2f97cf', '#ea4c74', '#9b59f0', '#2f9c5a']  # one for each part
+COLOURS = ['#3d7bf5', '#ea4c74', '#f27437', '#2f97cf', '#7a5c3e', '#4a6fa5', '#d9480f', '#0c938b',
+           '#b8860b', '#9b59f0', '#2f9c5a', '#5b5bd6', '#c2255c', '#2b8a3e', '#495057']  # one for each part
 BOXES = {'⭐': 'tip', '❗': 'oops', '🧑': 'help'}
 CSS = """
 @page { size: A4; margin: 13mm 14mm 16mm; @bottom-center { content: counter(page); font: bold 10pt Verdana, sans-serif; color: #888 } }
@@ -53,7 +54,7 @@ td { padding: 8px 10px; border-bottom: 1px solid #d9dce5; vertical-align: top }
   section { max-width: none; margin: 0; padding: 0; border-radius: 0; overflow: visible; break-before: page }
   .part { margin: 0 0 14px; padding: 6px 16px; border-radius: 9px }
   .cover p { margin: 24px 0 } .cover { page: cover; height: 296mm; padding: 38mm 16mm; break-before: auto }
-  svg, .box, .mission, table, ol li { break-inside: avoid } h2, h3 { break-after: avoid }
+  svg, .box, .mission, table, ol { break-inside: avoid } h2, h3 { break-after: avoid }
 }
 """
 
@@ -67,7 +68,7 @@ def inline(text):
 
     def link(match):
         target = match.group(2)
-        return '<a href="{}">{}</a>'.format(target if target.startswith(('#', 'http')) else REPO + target, match.group(1))
+        return '<a href="{}">{}</a>'.format(target if target.startswith(('#', 'http')) else REPO.replace('docs/', '') + target[3:] if target.startswith('../') else REPO + target, match.group(1))
 
     text = escape(re.sub(r'`([^`]+)`', keep, text), quote=False)
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, text)
@@ -126,7 +127,7 @@ def make_html(markdown):
         title, blocks(first), picture('The r_e_c_u_r screen and its keys', 'images/keys.svg'), blocks(rest))]
     for section in sections:
         heading, body = section.split('\n', 1)
-        part = re.match(r'PART (\d) · (.*)', heading)
+        part = re.match(r'PART (\d+) · (.*)', heading)
         colour = COLOURS[int(part.group(1)) - 1] if part else '#d6335d' if heading == 'HELP!' else '#3d7bf5'
         html.append('<section id="{}" style="--c:{}"><div class="part">{}</div><h2>{}</h2>\n{}</section>'.format(
             slug(heading), colour, 'PART ' + part.group(1) if part else 'VIDEO LAB', part.group(2) if part else heading, blocks(body)))
