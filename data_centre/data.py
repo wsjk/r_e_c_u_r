@@ -5,13 +5,13 @@ import subprocess
 import threading
 import xml.etree.ElementTree as ET
 from random import randint
-from shutil import copyfile
 
 from omxplayer.player import OMXPlayer
 
 from data_centre import plugin_collection
 from data_centre.clip_converter import ClipConverter
 from data_centre.clip_resolutions import ClipResolutions
+from data_centre.safe_write import write_json_safely, write_safely
 
 
 class AsyncWrite(threading.Thread):
@@ -22,12 +22,10 @@ class AsyncWrite(threading.Thread):
         self.mode = mode
 
     def run(self):
-        with open(self.filename, "w+") as data_file:
-            if self.mode == 'json':
-                json.dump(self.data, data_file, indent=4, sort_keys=True)
-            else:
-                data_file.write(self.data)
-            data_file.close()
+        if self.mode == 'json':
+            write_json_safely(self.filename, self.data)
+        else:
+            write_safely(self.filename, self.data.encode())
 
 
 class Data(object):
@@ -91,7 +89,8 @@ class Data(object):
         ### persisted data (use default if doesnt exits):
         if not os.path.isfile(self.PATH_TO_CONJUR_DATA):
             self.try_remove_file(self.PATH_TO_DATA_OBJECTS + self.SETTINGS_JSON)  # keep the, in sync
-            copyfile(self.PATH_TO_DEFAULT_CONJUR_DATA, self.PATH_TO_CONJUR_DATA)
+            with open(self.PATH_TO_DEFAULT_CONJUR_DATA, 'rb') as default_file:
+                write_safely(self.PATH_TO_CONJUR_DATA, default_file.read())
 
         self.bank_data = [self.create_empty_bank()]
         if os.path.isfile(self.PATH_TO_DATA_OBJECTS + self.BANK_DATA_JSON):
@@ -197,8 +196,7 @@ class Data(object):
         return data
 
     def _update_json(self, file_name, data):
-        with open('{}{}'.format(self.PATH_TO_DATA_OBJECTS, file_name), 'w') as data_file:
-            json.dump(data, data_file, indent=4, sort_keys=True)
+        write_json_safely('{}{}'.format(self.PATH_TO_DATA_OBJECTS, file_name), data)
 
     def _read_plugin_json(self, file_name):
         for path in self.PATHS_TO_PLUGIN_DATA:
@@ -222,19 +220,19 @@ class Data(object):
         tree = ET.parse(self.PATH_TO_CONJUR_DATA)
         tag = tree.find("isDevMode")
         tag.text = str(int(value == 'dev'))
-        tree.write(self.PATH_TO_CONJUR_DATA)
+        write_safely(self.PATH_TO_CONJUR_DATA, ET.tostring(tree.getroot()))
 
     def update_conjur_player_type(self, value):
         tree = ET.parse(self.PATH_TO_CONJUR_DATA)
         tag = tree.find("playerType")
         tag.text = str(value)
-        tree.write(self.PATH_TO_CONJUR_DATA)
+        write_safely(self.PATH_TO_CONJUR_DATA, ET.tostring(tree.getroot()))
 
     def update_conjur_delay_mode(self, value):
         tree = ET.parse(self.PATH_TO_CONJUR_DATA)
         tag = tree.find("delayMode")
         tag.text = str(int(value))
-        tree.write(self.PATH_TO_CONJUR_DATA)
+        write_safely(self.PATH_TO_CONJUR_DATA, ET.tostring(tree.getroot()))
 
     def get_setting_and_folder_from_name(self, setting_name):
         for folder_key, folder_item in self.settings.items():
