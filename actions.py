@@ -88,6 +88,8 @@ class Actions(object):
         conversion, self.asked_conversion = self.asked_conversion, None
         conversion.use_in_slots = True
         self._use_copy_in_slots(conversion)
+        if conversion.copy:
+            self.message_handler.set_message('INFO', 'slot uses the 720p copy')
         self.return_to_default_control_mode()
 
     def convert_all_clips(self):
@@ -124,6 +126,9 @@ class Actions(object):
         self._use_copy_in_slots(conversion)
         self.display.browser_menu.refresh_browser_list()
         if not conversion.is_part_of_all:
+            is_still_asking = conversion is self.asked_conversion and self.data.control_mode == 'CONFIRM'
+            if is_still_asking and conversion.copy:
+                return  # this message would cover the question
             self.message_handler.set_message('INFO', conversion.message)
         elif self.converted_all and conversion.message == 'converted':
             self.converted_all[0] += 1

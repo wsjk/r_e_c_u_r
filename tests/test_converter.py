@@ -119,7 +119,9 @@ class ConverterTest(test_slots.SlotTest):
         self.assertEqual(self.names()[0], 'one.mp4')
         self.convert('one.mp4')
         self.finish()  # it is ready before the answer
+        self.assertIn('720p copy in slot', self.last_message())
         self.press(test_slots.ENTER)
+        self.assertEqual(self.last_message(), 'slot uses the 720p copy')
         self.assertEqual(self.names()[0], 'one_720p.mp4')
 
     def test_the_same_clip_stays_selected_when_the_720p_folder_appears(self):
