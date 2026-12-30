@@ -9,7 +9,7 @@
 - [Video player backends](#video-player-backends)
 - [Tests](#tests)
 
-New to this? The [video lab](video_lab.md) explains the same features step by step, with pictures.
+New to this? The [video lab](video_lab.md) is the complete user guide, step by step with pictures.
 
 The keys below are the ones on the keypad. The same actions are mapped for MIDI and OSC wherever those already control the browser; see [DEFAULT_CONTROLS.txt](../DEFAULT_CONTROLS.txt).
 
