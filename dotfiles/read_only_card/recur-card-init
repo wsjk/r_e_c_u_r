@@ -5,32 +5,36 @@
 # To turn it off without the pi: remove init=/sbin/recur-card-init from cmdline.txt on the small partition of the card.
 
 INIT=${RECUR_CARD_TEST:-/sbin/init}
-normal_start() { echo "recur-card: $1, starting with a writable card"; exec "$INIT"; }
+exec 3>&2 2>/dev/kmsg  # errors are in dmesg
+normal_start() { echo "recur-card: $1, starting with a writable card" >&2; exec "$INIT" 2>&3 3>&-; }
 
+[ -e /proc/mounts ] || mount -n -t proc proc /proc || normal_start "no /proc"  # mount needs it too
+
+# mount -n: it can not write its own notes to a locked card, and calls that a failure
+# "none" keeps mount from looking for / in fstab, where it has an id that is not known yet
 # for a first try: with this file on the card only one start is read only, and the next one is normal again
 if [ -e /etc/recur-card-try-once ]; then
-    mount -o remount,rw / && rm /etc/recur-card-try-once && touch /etc/recur-card-tried && sync
-    mount -o remount,ro / || normal_start "could not lock the card"
+    mount -n -o remount,rw none / && rm /etc/recur-card-try-once && touch /etc/recur-card-tried && sync
+    mount -n -o remount,ro none / && [ -e /etc/recur-card-tried ] || normal_start "could not set up the one try"
 elif [ -e /etc/recur-card-tried ]; then
     normal_start "the one try is over"
 fi
 
-mountpoint -q /proc || mount -t proc proc /proc || normal_start "no /proc"
 grep -q overlay /proc/filesystems || /sbin/modprobe overlay || normal_start "no overlay module"
-mount -t tmpfs -o size=160m,mode=0755 recur-ram /mnt || normal_start "no ram layer"
+mount -n -t tmpfs -o size=160m,mode=0755 recur-ram /mnt || normal_start "no ram layer"
 mkdir /mnt/card /mnt/changes /mnt/work /mnt/root
-{ mount --bind / /mnt/card && mount --make-private /mnt/card &&
-    mount -t overlay -o lowerdir=/mnt/card,upperdir=/mnt/changes,workdir=/mnt/work recur-root /mnt/root; } ||
-    { umount -l /mnt; normal_start "no overlay"; }
+{ mount -n --bind / /mnt/card && mount -n --make-private /mnt/card &&
+    mount -n -t overlay -o lowerdir=/mnt/card,upperdir=/mnt/changes,workdir=/mnt/work recur-root /mnt/root; } ||
+    { umount -n -l /mnt; normal_start "no overlay"; }
 
 # the normal fstab would make the card writable again
 mkdir -p /mnt/root/mnt/card
 sed -i -e '\#^[^\#]\S*\s\+/\s#d' -e 's#^\(\S\+\s\+/boot\s\+vfat\s\+\)\S\+#\1defaults,ro#' /mnt/root/etc/fstab
 
-mount --move /mnt/card /mnt/root/mnt/card || { umount -l /mnt; normal_start "could not move the card"; }
+mount -n --move /mnt/card /mnt/root/mnt/card || { umount -n -l /mnt; normal_start "could not move the card"; }
 mkdir -p /mnt/root/run/old
-mount --move /proc /mnt/root/proc  # umount needs it below
-[ -n "$RECUR_CARD_TEST" ] && mount --rbind /dev /mnt/root/dev || mount --move /dev /mnt/root/dev 2>/dev/null
+mount -n --move /proc /mnt/root/proc  # umount needs it below
+[ -n "$RECUR_CARD_TEST" ] && mount -n --rbind /dev /mnt/root/dev || mount -n --move /dev /mnt/root/dev 2>/dev/null
 cd /mnt/root && pivot_root . run/old && exec chroot . /bin/sh -c '
-    umount -l /run/old
-    exec "$0"' "$INIT"
+    umount -n -l /run/old
+    exec "$0" 2>&3 3>&-' "$INIT"
