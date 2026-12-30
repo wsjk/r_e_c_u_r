@@ -2,6 +2,19 @@
 
 | Note/CC | Mode | Action (default) | Action (with FN) | 
 | --- | --- | --- | ---  |
+| control_change 0      | DEFAULT       | set_the_shader_param_0_layer_offset_0_continuous | set_strobe_amount_continuous | |
+| control_change 0      | NAV_DETOUR    | set_detour_speed_position_continuous | |
+| control_change 0      | NAV_LFO       | set_lfo_modulation_0_level | |
+| control_change 0      | NAV_LPRC      | set_automation_speed | |
+| control_change 0      | NAV_MANI      | set_variable_A | |
+| control_change 0      | NAV_SND       | sound_set_config_energy_gain | |
+| control_change 0      | NAV_WJMX      | wj_set_position_N:x | |
+| control_change 1      | DEFAULT       | set_the_shader_param_1_layer_offset_0_continuous | set_shader_speed_layer_0_amount | |
+| control_change 1      | NAV_DETOUR    | set_detour_start_continuous | |
+| control_change 1      | NAV_LFO       | set_lfo_modulation_1_level | |
+| control_change 1      | NAV_MANI      | f:sin(x*pi):|set_variable_SIN | |
+| control_change 1      | NAV_SND       | sound_set_config_energy_threshold | |
+| control_change 1      | NAV_WJMX      | wj_set_position_N:y | |
 | control_change 10     | DEFAULT       | set_the_shader_param_2_layer_offset_2_continuous | |
 | control_change 11     | DEFAULT       | set_the_shader_param_3_layer_offset_2_continuous | |
 | control_change 12     | DEFAULT       | set_strobe_amount_continuous | |
@@ -42,7 +55,14 @@
 | control_change 17     | DEFAULT       | set_the_shader_param_1_layer_offset_2_continuous | |
 | control_change 18     | DEFAULT       | set_the_shader_param_2_layer_offset_2_continuous | |
 | control_change 19     | DEFAULT       | set_the_shader_param_3_layer_offset_2_continuous | |
+| control_change 2      | DEFAULT       | set_the_shader_param_2_layer_offset_0_continuous | set_shader_speed_layer_1_amount | |
+| control_change 2      | NAV_DETOUR    | set_detour_end_continuous | |
+| control_change 2      | NAV_LFO       | set_lfo_modulation_2_level | |
+| control_change 2      | NAV_WJMX      | wj_set_colour_T:x | |
 | control_change 20     | DEFAULT       | set_strobe_amount_continuous | |
+| control_change 3      | DEFAULT       | set_the_shader_param_3_layer_offset_0_continuous | set_shader_speed_layer_2_amount | |
+| control_change 3      | NAV_LFO       | set_lfo_modulation_3_level | |
+| control_change 3      | NAV_WJMX      | wj_set_colour_T:y | |
 | control_change 32     | DEFAULT       | load_slot_0_into_next_player | previous_bank | |
 | control_change 32     | NAV_DETOUR    | switch_to_detour_0 | set_the_detour_mix_0 | |
 | control_change 32     | NAV_SHADERS   | play_shader_0 | previous_shader_layer | |
@@ -66,6 +86,10 @@
 | control_change 38     | PLAY_SHADER   | play_shader_6 | toggle_shaders | |
 | control_change 39     | DEFAULT       | load_slot_7_into_next_player | toggle_detour_mode | |
 | control_change 39     | PLAY_SHADER   | play_shader_7 | toggle_detour_mode | |
+| control_change 4      | DEFAULT       | set_the_shader_param_0_layer_offset_1_continuous | set_param_0_layer_offset_0_modulation_level_continuous | |
+| control_change 4      | NAV_LFO       | set_lfo_speed | |
+| control_change 4      | NAV_SND       | sound_set_modulation_energy_slot_0_level | |
+| control_change 4      | NAV_WJMX      | wj_set_mix | wj_set_current_modulation_slot_0_level | |
 | control_change 41     | DEFAULT       | switch_to_next_player | toggle_player_mode | |
 | control_change 41     | NAV_DETOUR    | toggle_detour_record | toggle_detour_record_loop | |
 | control_change 42     | CONFIRM       | perform_confirm_action | |
@@ -114,6 +138,9 @@
 | control_change 48     | PLAY_SHADER   | play_shader_8 | toggle_feedback | |
 | control_change 49     | DEFAULT       | load_slot_9_into_next_player | confirm_shutdown | |
 | control_change 49     | PLAY_SHADER   | play_shader_9 | confirm_shutdown | |
+| control_change 5      | DEFAULT       | set_the_shader_param_1_layer_offset_1_continuous | set_param_1_layer_offset_0_modulation_level_continuous | |
+| control_change 5      | NAV_SND       | sound_set_modulation_energy_slot_1_level | |
+| control_change 5      | NAV_WJMX      | wj_set_back_colour:h | wj_set_current_modulation_slot_1_level | |
 | control_change 51     | DEFAULT       | toggle_x3_as_speed | |
 | control_change 52     | DEFAULT       | toggle_feedback | |
 | control_change 53     | DEFAULT       | toggle_shader_layer_0 | |
@@ -143,6 +170,9 @@
 | control_change 59     | NAV_WJMX      | wj_select_next_command | |
 | control_change 59     | PLAY_SHADER   | increase_this_param | increase_shader_param | |
 | control_change 59     | SHADER_PARAM  | increase_this_param | increase_shader_param | |
+| control_change 6      | DEFAULT       | set_the_shader_param_2_layer_offset_1_continuous | set_param_2_layer_offset_0_modulation_level_continuous | |
+| control_change 6      | NAV_SND       | sound_set_modulation_energy_slot_2_level | |
+| control_change 6      | NAV_WJMX      | wj_set_back_colour:s | wj_set_current_modulation_slot_2_level | |
 | control_change 60     | DEFAULT       | toggle_function | |
 | control_change 61     | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
 | control_change 61     | NAV_DETOUR    | decrease_mix_shader | |
@@ -162,6 +192,9 @@
 | control_change 67     | DEFAULT       | play_shader_3 | |
 | control_change 68     | DEFAULT       | play_shader_4 | |
 | control_change 69     | DEFAULT       | play_shader_5 | |
+| control_change 7      | DEFAULT       | set_the_shader_param_3_layer_offset_1_continuous | set_param_3_layer_offset_0_modulation_level_continuous | |
+| control_change 7      | NAV_SND       | sound_set_modulation_energy_slot_3_level | |
+| control_change 7      | NAV_WJMX      | wj_set_back_colour:v | wj_set_current_modulation_slot_3_level | |
 | control_change 70     | DEFAULT       | play_shader_6 | |
 | control_change 71     | DEFAULT       | play_shader_7 | |
 | control_change 8      | DEFAULT       | set_the_shader_param_0_layer_offset_2_continuous | |
@@ -351,10 +384,6 @@
 | /shaderparam0 | NAV_MANI      | set_variable_A | |
 | /shaderparam0 | NAV_SND       | sound_set_config_energy_gain | |
 | /shaderparam0 | NAV_WJMX      | wj_set_position_N:x | |
-| /shaderparam04        | DEFAULT       | set_the_shader_param_0_layer_offset_1_continuous | set_param_0_layer_offset_0_modulation_level_continuous | |
-| /shaderparam04        | NAV_LFO       | set_lfo_speed | |
-| /shaderparam04        | NAV_SND       | sound_set_modulation_energy_slot_0_level | |
-| /shaderparam04        | NAV_WJMX      | wj_set_mix | wj_set_current_modulation_slot_0_level | |
 | /shaderparam1 | DEFAULT       | set_the_shader_param_1_layer_offset_0_continuous | set_shader_speed_layer_0_amount | |
 | /shaderparam1 | NAV_DETOUR    | set_detour_start_continuous | |
 | /shaderparam1 | NAV_LFO       | set_lfo_modulation_1_level | |
@@ -371,6 +400,10 @@
 | /shaderparam3 | DEFAULT       | set_the_shader_param_3_layer_offset_0_continuous | set_shader_speed_layer_2_amount | |
 | /shaderparam3 | NAV_LFO       | set_lfo_modulation_3_level | |
 | /shaderparam3 | NAV_WJMX      | wj_set_colour_T:y | |
+| /shaderparam4 | DEFAULT       | set_the_shader_param_0_layer_offset_1_continuous | set_param_0_layer_offset_0_modulation_level_continuous | |
+| /shaderparam4 | NAV_LFO       | set_lfo_speed | |
+| /shaderparam4 | NAV_SND       | sound_set_modulation_energy_slot_0_level | |
+| /shaderparam4 | NAV_WJMX      | wj_set_mix | wj_set_current_modulation_slot_0_level | |
 | /shaderparam5 | DEFAULT       | set_the_shader_param_1_layer_offset_1_continuous | set_param_1_layer_offset_0_modulation_level_continuous | |
 | /shaderparam5 | NAV_SND       | sound_set_modulation_energy_slot_1_level | |
 | /shaderparam5 | NAV_WJMX      | wj_set_back_colour:h | wj_set_current_modulation_slot_1_level | |

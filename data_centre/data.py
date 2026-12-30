@@ -110,6 +110,7 @@ class Data(object):
             self.settings['user_input'].setdefault('REMOTE_SERVER',
                                                    self.default_settings['user_input']['REMOTE_SERVER'])['value'] = 'disabled'  # remote server off at boot
             self._drop_removed_backends()
+            self._confirm_before_reboot()
 
         self.key_mappings = self._read_json(self.KEYPAD_MAPPING_JSON)
         self.osc_mappings = self._read_json(self.OSC_MAPPING_JSON)
@@ -358,6 +359,12 @@ class Data(object):
         saved['options'] = default['options']
         if saved['value'] not in saved['options']:
             saved['value'] = default['value']
+
+    def _confirm_before_reboot(self):
+        ######## saved settings keep their own actions, so an old one would still reboot without asking ########
+        saved = self.settings['system'].get('REBOOT_PI')
+        if saved:
+            saved['action'] = self.default_settings['system']['REBOOT_PI']['action']
 
     @classmethod
     def split_bankslot_number(cls, bankslot_number):

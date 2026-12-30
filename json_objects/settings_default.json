@@ -196,7 +196,7 @@
             "value": null
         },
         "REBOOT_PI": {
-            "action": "reboot_pi",
+            "action": "confirm_reboot",
             "options": [],
             "value": null
         },

@@ -27,7 +27,7 @@
 	    "NAV_WJMX": ["wj_set_colour_T:y"],
 	    "NAV_LFO": ["set_lfo_modulation_3_level"]
     },
-    "/shaderparam04": {
+    "/shaderparam4": {
             "DEFAULT": ["set_the_shader_param_0_layer_offset_1_continuous","set_param_0_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_mix","wj_set_current_modulation_slot_0_level"],
 	    "NAV_LFO": ["set_lfo_speed"],

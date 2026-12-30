@@ -211,7 +211,7 @@ Start a clip first, so there is something to see.
 | The robot DJ won't stop | `RND_MIX` page, go to `random mix`, **TAP** `■` |
 | My effect vanished while the robot plays | The robot borrows effect layer 0. You get it back when it stops |
 | No `PLUGINS` page | Check `USE_PLUGINS` in `SETTINGS`, `system`. `USE_SHADER` in `shader` must be on too |
-| Everything is stuck | `SETTINGS`, `system`, `RESTART_PROGRAM`. Still stuck? `REBOOT_PI`. It does not ask if you are sure! |
+| Everything is stuck | `SETTINGS`, `system`, `RESTART_PROGRAM`. Still stuck? `REBOOT_PI`. It asks if you are sure: **TAP** `■` for yes, `<` or `>` for no |
 
 ## Cheat sheet
 
