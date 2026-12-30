@@ -13,7 +13,7 @@ from html import escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'https://github.com/wsjk/r_e_c_u_r/blob/master/docs/'
 COLOURS = ['#3d7bf5', '#ea4c74', '#f27437', '#2f97cf', '#7a5c3e', '#4a6fa5', '#d9480f', '#0c938b',
-           '#b8860b', '#9b59f0', '#2f9c5a', '#5b5bd6', '#c2255c', '#2b8a3e', '#495057']  # one for each part
+           '#b8860b', '#9b59f0', '#2f9c5a', '#5b5bd6', '#c2255c', '#2b8a3e', '#495057', '#087f8c']  # one for each part
 BOXES = {'⭐': 'tip', '❗': 'oops', '🔧': 'help'}
 CSS = """
 @page { size: A4; margin: 13mm 14mm 16mm; @bottom-center { content: counter(page); font: bold 10pt Verdana, sans-serif; color: #888 } }
