@@ -12,7 +12,10 @@ played by a separate program, [c_o_n_j_u_r](https://github.com/wsjk/c_o_n_j_u_r)
 4. **Saved user files are not in git**: `json_objects/settings.json`, `display_data.json`, `shader_bank_data.json`,
    `enabled_plugins.json` and `plugins/*/*.json`. Old copies must keep loading, so give new settings a default and handle options that were removed
    (`Data._drop_removed_backends`).
-5. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi.
+5. **The sd card can be read only** ([docs/read_only_card.md](docs/read_only_card.md)): changes then live in RAM and are gone after a restart. Save files with
+   `write_safely` or `write_json_safely` from `data_centre/safe_write.py`, which also protect against power loss. After changing or removing a
+   file any other way, call `card.keep(path)`. Never write large files such as video to the card then: check `card.is_locked()`.
+6. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi.
 
 ## How it fits together
 
@@ -35,6 +38,8 @@ r_e_c_u_r starts c_o_n_j_u_r itself (`Actions.check_if_should_start_openframewor
 | Every action a control can trigger | `actions.py` |
 | Settings, banks, slots, pages, paths on the Pi | `data_centre/data.py` |
 | Page layout / browser, settings and plugin menus | `display_centre/display.py` / `display_centre/menu.py` |
+| Saving files, read only sd card | `data_centre/safe_write.py`, `data_centre/card.py`, `dotfiles/read_only_card/` |
+| 720p conversion | `data_centre/clip_converter.py` |
 | Which clip plays next | `video_centre/video_driver.py` |
 | One player, over OSC | `video_centre/alt_video_player.py` (`video_player.py` is the old omxplayer one, no longer offered) |
 | Shader layers | `video_centre/shaders.py`; the shaders are in `Shaders/<number of inputs>-input/` |
@@ -59,7 +64,7 @@ for a page, `SequencePlugin` for timing. `plugins/RandomMixPlugin.py` is a full 
 
 ## On the Pi
 
-Use the `recur-hw-test` skill if it is installed: it deploys, builds, benchmarks and rolls back over SSH. User docs for slots, random mix and 720p clips are in
+Use the `recur-hw-test` skill if it is installed: it deploys, builds, benchmarks and rolls back over SSH. With a read only card, unlock it first, or the deploy is gone after a restart. User docs for slots, random mix and 720p clips are in
 [docs/slots_random_mix_and_720p.md](docs/slots_random_mix_and_720p.md); update them when behaviour changes, and the complete illustrated user guide, [docs/video_lab.md](docs/video_lab.md)
 (its pictures come from `docs/images/make_pictures.py`). `docs/make_video_lab.py` makes the html and pdf from it: run it after each edit. `ACTIONS.md` and `DEFAULT_CONTROLS.txt` are generated, so don't edit
 them by hand: `Data.__init__` prints the tables of the second at startup through `utils/docs.py`.
