@@ -110,8 +110,11 @@ class AltVideoPlayer:
             self.set_alpha_value(255)
 
     def set_alpha_value(self, amount):
-        self.client.send_message("/player/{}/alpha".format(self.name[0]), amount)
+        self.send_alpha_message(amount)
         self.alpha = amount
+
+    def send_alpha_message(self, amount):
+        self.client.send_message("/player/{}/alpha".format(self.name[0]), amount)
 
     def seek(self, amount):
         position = self.position

@@ -2,6 +2,7 @@
 
 - [Edit single slots](#edit-single-slots)
 - [Random mix](#random-mix)
+- [LFOs](#lfos)
 - [See which clips are 720p](#see-which-clips-are-720p)
 - [Convert clips to 720p](#convert-clips-to-720p)
 - [Video player backends](#video-player-backends)
@@ -45,6 +46,33 @@ While it runs:
 - turning it off keeps the clip on screen playing and brings your layer 0 shader back
 
 Two clips play all the time, even while one is shown, so use 720p clips.
+
+## LFOs
+
+`LFOModulationPlugin` moves shader parameters, shader speed, the detour mix and clip opacity up and down by itself. Set `USE_PLUGINS` to `enabled` in the `system` settings, then turn it on from the `PLUGINS` page. A shader must be running to see anything.
+
+Its settings are on the `LFOMODU` page. There are four LFOs, each with its own wave and speed.
+
+| key | action | with `FN` |
+| --- | --- | --- |
+| `■` | start or stop the LFOs | next wave: sine, inverse sine, double, saw, random steps, random smooth |
+| `<` `>` | choose an LFO | slower, faster. Below zero runs backwards |
+| `[` `]` | how far the LFO swings | choose what it moves: nothing, `x0`-`x3` of layer 0, 1 or 2, the speed of a layer, the detour mix, or clip opacity |
+
+If no LFO has a target when you start them, the chosen LFO takes the shader parameter that is selected at that moment.
+
+Clip opacity fades the clip that is playing, down from fully shown. Behind it is the other clip if that is showing, or else black. It needs a c_o_n_j_u_r with [this change](https://github.com/wsjk/c_o_n_j_u_r/pull/4); older ones ignore it.
+
+These shaders fade with any c_o_n_j_u_r. Point an LFO at `x0`:
+
+| shader | effect of `x0` |
+| --- | --- |
+| `1-input/fade.frag` | fades the picture to black: 0 is fully shown, 1 is black |
+| `2-input/blend_add.frag` | crossfades two clips that are both showing |
+
+The detour mix only shows in detour mode. The MIDI and OSC control for `set_lfo_speed` sets all four speeds; map `set_lfo_0_speed` to `set_lfo_3_speed` to set them apart.
+
+The parameter swings around its own value, so set it near the middle for the full range. At 0 it reaches only halfway up and rests at 0 for half of each wave. It returns to its own value when the LFOs stop.
 
 ## See which clips are 720p
 
