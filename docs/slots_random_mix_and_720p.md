@@ -1,12 +1,15 @@
 # Slots page, random mix, and 720p clips
 
 - [Edit single slots](#edit-single-slots)
+- [Clip speed](#clip-speed)
 - [Random mix](#random-mix)
 - [LFOs](#lfos)
 - [See which clips are 720p](#see-which-clips-are-720p)
 - [Convert clips to 720p](#convert-clips-to-720p)
 - [Video player backends](#video-player-backends)
 - [Tests](#tests)
+
+New to this? The [video lab](video_lab.md) explains the same features step by step, with pictures.
 
 The keys below are the ones on the keypad. The same actions are mapped for MIDI and OSC wherever those already control the browser; see [DEFAULT_CONTROLS.txt](../DEFAULT_CONTROLS.txt).
 
@@ -25,6 +28,14 @@ The `SLOTS` page is one page back from the sampler: press `FN` then `DISP` (hold
 `>` marks the slot of the selected player. Start and end points and speed move with a clip; a replacement starts without any.
 
 Changes are saved at once, but a clip that is already queued to play next still plays once.
+
+## Clip speed
+
+`FN` + `<` and `FN` + `>` make the playing clip slower or faster in steps of 0.25, up to 3x. The speed is saved with its slot. On pages that use these keys for something else, go to the sampler first.
+
+On MIDI, `FN` + CC 35 and `FN` + CC 36 do the same; on OSC, `FN` + `m` and `FN` + `n`. On the keypad `FN` + `3` and `FN` + `4` change the seek time instead.
+
+Going below zero plays in reverse, but only with the `ofvideoplayer` [backend](#video-player-backends). `ofxomxplayer` ignores negative speeds, and at 0 it creeps along at about 0.06x.
 
 ## Random mix
 
