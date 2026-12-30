@@ -122,6 +122,14 @@ class ConverterTest(test_slots.SlotTest):
         self.press(test_slots.ENTER)
         self.assertEqual(self.names()[0], 'one_720p.mp4')
 
+    def test_the_same_clip_stays_selected_when_the_720p_folder_appears(self):
+        os.rmdir(self.usb + '/720p')
+        self.make('new.mp4', '1920 1080 h264 5.0')
+        self.convert('new.mp4')
+        self.finish()
+        self.assertIn(self.usb + '/720p', [line['path'] for line in self.browser.menu_list])
+        self.assertEqual(self.browser.get_selected_clip(), ('new.mp4', self.usb + '/new.mp4'))
+
     def test_it_waits_while_a_clip_plays(self):
         self.make('new.mp4', '1080 1920 h264 5.0')
         self.driver.current_player.status = 'PLAYING'

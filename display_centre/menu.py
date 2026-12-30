@@ -91,6 +91,16 @@ class BrowserMenu(Menu):
                 if is_slotted:
                     browser_line['slot'] = bankslot_number
 
+    def refresh_browser_list(self):
+        ######## lists the files again, and keeps the same line selected if new files moved it ########
+        selected = self.menu_list[self.selected_list_index]['path'] if self.menu_list else None
+        self.generate_browser_list()
+        paths = [line['path'] for line in self.menu_list]
+        if selected in paths:
+            moved = paths.index(selected) - self.selected_list_index
+            self.selected_list_index += moved
+            self.top_menu_index = max(0, self.top_menu_index + moved)
+
     def _add_folder_to_browser_list(self, current_path, current_level):
         ######## adds the folders and mp4 files at the current level to the results list. recursively recalls at deeper level if folder is open ########
         root, dirs, files = next(os.walk(current_path))
