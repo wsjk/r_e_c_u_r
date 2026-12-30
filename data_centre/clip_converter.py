@@ -6,6 +6,8 @@ import subprocess
 import threading
 import time
 
+from data_centre import card
+
 VIDEO_TYPES = ('.mp4', '.mov', '.m4v', '.mkv', '.avi')
 OUTPUT_FOLDER = '720p'  # the same folder and names as utils/recur720
 BITS_PER_SECOND = 10000000
@@ -144,6 +146,8 @@ class ClipConverter(object):
         if video['codec_name'] != 'h264' or video.get('pix_fmt') not in ('yuv420p', 'yuvj420p') or long_side > 1920 or short_side > 1088:
             raise CannotConvert('needs a computer: not 1080p h264')
 
+        if card.is_locked() and not target.startswith(self.folders[0] + '/'):
+            raise CannotConvert('card is read only: use a usb drive')
         os.makedirs(os.path.dirname(target), exist_ok=True)
         disk = os.statvfs(os.path.dirname(target))
         if disk.f_bavail * disk.f_frsize < length * BITS_PER_SECOND / 8 * 1.1 + SPARE_BYTES:

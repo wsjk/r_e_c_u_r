@@ -1,0 +1,36 @@
+#!/bin/sh
+# Runs before everything else when /boot/cmdline.txt has init=/sbin/recur-card-init.
+# The sd card stays read only at /mnt/card. A layer in RAM on top of it takes all changes, until the pi restarts.
+# If anything fails here, the pi starts the normal way with a writable card.
+# To turn it off without the pi: remove init=/sbin/recur-card-init from cmdline.txt on the small partition of the card.
+
+INIT=${RECUR_CARD_TEST:-/sbin/init}
+normal_start() { echo "recur-card: $1, starting with a writable card"; exec "$INIT"; }
+
+# for a first try: with this file on the card only one start is read only, and the next one is normal again
+if [ -e /etc/recur-card-try-once ]; then
+    mount -o remount,rw / && rm /etc/recur-card-try-once && touch /etc/recur-card-tried && sync
+    mount -o remount,ro / || normal_start "could not lock the card"
+elif [ -e /etc/recur-card-tried ]; then
+    normal_start "the one try is over"
+fi
+
+mountpoint -q /proc || mount -t proc proc /proc || normal_start "no /proc"
+grep -q overlay /proc/filesystems || /sbin/modprobe overlay || normal_start "no overlay module"
+mount -t tmpfs -o size=160m,mode=0755 recur-ram /mnt || normal_start "no ram layer"
+mkdir /mnt/card /mnt/changes /mnt/work /mnt/root
+{ mount --bind / /mnt/card && mount --make-private /mnt/card &&
+    mount -t overlay -o lowerdir=/mnt/card,upperdir=/mnt/changes,workdir=/mnt/work recur-root /mnt/root; } ||
+    { umount -l /mnt; normal_start "no overlay"; }
+
+# the normal fstab would make the card writable again
+mkdir -p /mnt/root/mnt/card
+sed -i -e '\#^[^\#]\S*\s\+/\s#d' -e 's#^\(\S\+\s\+/boot\s\+vfat\s\+\)\S\+#\1defaults,ro#' /mnt/root/etc/fstab
+
+mount --move /mnt/card /mnt/root/mnt/card || { umount -l /mnt; normal_start "could not move the card"; }
+mkdir -p /mnt/root/run/old
+mount --move /proc /mnt/root/proc  # umount needs it below
+[ -n "$RECUR_CARD_TEST" ] && mount --rbind /dev /mnt/root/dev || mount --move /dev /mnt/root/dev 2>/dev/null
+cd /mnt/root && pivot_root . run/old && exec chroot . /bin/sh -c '
+    umount -l /run/old
+    exec "$0"' "$INIT"

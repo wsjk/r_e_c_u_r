@@ -100,6 +100,8 @@ class OfCapture(object):
                 if self.use_capture == False or not is_created:
                     return False
 
+        if not self.choose_recording_folder():
+            return
         if not self.check_available_disk_space():
             return
 
@@ -111,6 +113,19 @@ class OfCapture(object):
         # self.device.start_recording(self.video_dir + '/raw.h264')
         self.osc_client.send_message("/capture/record/start", True)
         self.monitor_disk_space()
+
+    def choose_recording_folder(self):
+        folder = self.data.get_recording_folder()
+        if not folder:
+            return False
+        self.video_dir = folder
+        fixed_folder = self.data.PATH_TO_RECORDINGS
+        if folder != fixed_folder:  # c_o_n_j_u_r always writes to the same path, so lead it to this folder
+            for name in ('raw.h264', 'raw.mp4'):
+                if os.path.lexists(fixed_folder + name):
+                    os.remove(fixed_folder + name)
+                os.symlink(folder + name, fixed_folder + name)
+        return True
 
     def monitor_disk_space(self):
         if self.is_recording:
