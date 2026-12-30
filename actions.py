@@ -122,7 +122,7 @@ class Actions(object):
 
     def _finish_conversion(self, conversion):
         self._use_copy_in_slots(conversion)
-        self.display.browser_menu.generate_browser_list()
+        self.display.browser_menu.refresh_browser_list()
         if not conversion.is_part_of_all:
             self.message_handler.set_message('INFO', conversion.message)
         elif self.converted_all and conversion.message == 'converted':
@@ -133,7 +133,7 @@ class Actions(object):
     def _use_copy_in_slots(self, conversion):
         if conversion.use_in_slots and conversion.copy:
             self.data.replace_clip_in_slots(conversion.source, conversion.copy, conversion.length)
-            self.display.browser_menu.generate_browser_list()
+            self.display.browser_menu.refresh_browser_list()
 
     def _is_video_in_use(self):
         players = [self.video_driver.last_player, self.video_driver.current_player, self.video_driver.next_player]
