@@ -66,7 +66,7 @@ class ClipConverter(object):
         conversion.is_cancelled = True
         process = self.process
         if conversion is self.current and process:
-            process.kill()
+            self._send_signal(process, signal.SIGKILL)
             process.wait()
 
     def cancel_all(self):
@@ -77,7 +77,14 @@ class ClipConverter(object):
         self.is_paused = is_paused
         process = self.process
         if process and process.poll() is None:
-            process.send_signal(signal.SIGSTOP if is_paused else signal.SIGCONT)
+            self._send_signal(process, signal.SIGSTOP if is_paused else signal.SIGCONT)
+
+    @staticmethod
+    def _send_signal(process, number):
+        try:
+            process.send_signal(number)
+        except ProcessLookupError:
+            pass  # it has just ended, and the thread that waits for it has not noted that yet
 
     def get_status(self):
         current = self.current
@@ -186,7 +193,7 @@ class ClipConverter(object):
             return
         self.process = subprocess.Popen(command + [partial], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
         if conversion.is_cancelled:  # it was cancelled just before there was a process to stop
-            self.process.kill()
+            self._send_signal(self.process, signal.SIGKILL)
         try:
             for line in self.process.stdout:
                 name, equals, value = line.strip().partition('=')
