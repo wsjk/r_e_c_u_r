@@ -331,6 +331,9 @@ class Actions(object):
                 self.data.control_mode = display_modes[i][1]
 
     def cycle_display_mode(self):
+        if self.data.control_mode == 'NAV_SLOTS':
+            self.toggle_slot_editing()  # only leaves editing, and stays on the sampler
+            return
         self._stop_editing_slots()
         display_modes = self.data.get_display_modes_list(with_nav_mode=True)
 
