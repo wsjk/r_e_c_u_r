@@ -11,6 +11,48 @@ class Display(object):
     ROW_OFFSET = 6.0
     TITLES = ['{0} r_e_c_u_r {0}'.format('=' * 18), '{0} c_o_n_j_u_r {1}'.format('=' * 18, '=' * 16), '{0} d_e_t_o_u_r {1}'.format('=' * 18, '=' * 16)]
 
+    FONT = ('Liberation Mono', 13)
+    THEMES = {
+        'normal': {
+            'TEXT': 'white',
+            'BOLD': (),  # tags
+            'BRIGHTNESS': 1,  # of the colours that follow the player and detour levels
+            'TAGS': (  # name, background, foreground. where tags overlap, the last one here is on top
+                ('SELECT', 'white', 'black'),
+                ('TITLE', 'black', 'red'),
+                ('DISPLAY_MODE', 'black', 'magenta'),
+                ('ERROR_MESSAGE', 'red', 'white'),
+                ('INFO_MESSAGE', 'blue', 'white'),
+                ('NOW_PLAYER_INFO', 'black', 'yellow'),
+                ('NEXT_PLAYER_INFO', 'black', 'cyan'),
+                ('COLUMN_NAME', 'black', 'VioletRed1'),
+                ('SHADER_PARAM', 'VioletRed1', 'black'),
+                ('FUNCTION', 'yellow', 'black'),
+                ('BROKEN_PATH', 'black', 'gray'),
+                ('ZEBRA_STRIPE', 'black', 'khaki'),
+            ),
+        },
+        'dark': {  # softer colours for a dark room, but strong highlights: soft ones were hard to read on the lcd
+            'TEXT': '#b8b8b8',
+            'BOLD': ('SELECT', 'FUNCTION', 'SHADER_PARAM'),
+            'BRIGHTNESS': 0.8,
+            'TAGS': (
+                ('SELECT', 'yellow', 'black'),
+                ('TITLE', 'black', '#d9822b'),
+                ('DISPLAY_MODE', 'black', '#d08ac8'),
+                ('ERROR_MESSAGE', '#7a1f1f', '#e8e8e8'),
+                ('INFO_MESSAGE', '#1f3a7a', '#e8e8e8'),
+                ('NOW_PLAYER_INFO', 'black', '#c9b458'),
+                ('NEXT_PLAYER_INFO', 'black', '#5fb0b0'),
+                ('COLUMN_NAME', 'black', '#c97a98'),
+                ('SHADER_PARAM', '#c97a98', 'black'),
+                ('FUNCTION', 'cyan', 'black'),
+                ('BROKEN_PATH', 'black', '#707070'),
+                ('ZEBRA_STRIPE', 'black', '#a39a6a'),
+            ),
+        },
+    }
+
     def __init__(self, tk, video_driver, shaders, message_handler, data):
         self.tk = tk
         self.video_driver = video_driver
@@ -30,21 +72,20 @@ class Display(object):
 
     @staticmethod
     def _create_display_text(tk):
-        return Text(tk, bg="black", fg="white", font=('Liberation Mono', 13), undo=False)
+        return Text(tk, font=Display.FONT, undo=False)
 
     def _add_tags(self):
-        self.display_text.tag_configure("SELECT", background="white", foreground="black")
-        self.display_text.tag_configure("TITLE", background="black", foreground="red")
-        self.display_text.tag_configure("DISPLAY_MODE", background="black", foreground="magenta")
-        self.display_text.tag_configure("ERROR_MESSAGE", background="red", foreground="white")
-        self.display_text.tag_configure("INFO_MESSAGE", background="blue", foreground="white")
-        self.display_text.tag_configure("NOW_PLAYER_INFO", background="black", foreground="yellow")
-        self.display_text.tag_configure("NEXT_PLAYER_INFO", background="black", foreground="cyan")
-        self.display_text.tag_configure("COLUMN_NAME", background="black", foreground="VioletRed1")
-        self.display_text.tag_configure("SHADER_PARAM", background="VioletRed1", foreground="black")
-        self.display_text.tag_configure("FUNCTION", background="yellow", foreground="black")
-        self.display_text.tag_configure("BROKEN_PATH", background="black", foreground="gray")
-        self.display_text.tag_configure("ZEBRA_STRIPE", background="black", foreground="khaki")
+        colours = self._get_theme()
+        self.display_text.configure(background="black", foreground=colours['TEXT'])
+        for tag, background, foreground in colours['TAGS']:
+            font = self.FONT + ('bold',) if tag in colours['BOLD'] else self.FONT
+            self.display_text.tag_configure(tag, background=background, foreground=foreground, font=font)
+
+    def _get_theme(self):
+        return self.THEMES[self.data.settings['display']['THEME']['value']]
+
+    def update_theme(self):
+        self._add_tags()
 
     def _load_display(self):
         self._load_title()
@@ -609,7 +650,8 @@ class Display(object):
         return ''.join(banner_list)
 
     def _set_colour_from_mix(self, mix):
-        hex_colour = self.hex_from_rgb(255, 255 - int(255 * mix), int(255 * mix))
+        level = self._get_theme()['BRIGHTNESS'] * 255
+        hex_colour = self.hex_from_rgb(int(level), int(level * (1 - mix)), int(level * mix))
         self.display_text.tag_configure("DETOUR_BAR", background="black", foreground=hex_colour)
 
     def _set_colour_from_alpha(self, now_alpha, preview_alpha, next_alpha):
@@ -622,6 +664,9 @@ class Display(object):
         scaled_now = int((now_alpha / 255) * (255 - upper_bound) + upper_bound)
         scaled_preview = int((preview_alpha / 255) * (255 - upper_bound) + upper_bound)
         scaled_next = int((next_alpha / 255) * (255 - upper_bound) + upper_bound)
+
+        brightness = self._get_theme()['BRIGHTNESS']
+        scaled_now, scaled_next = int(scaled_now * brightness), int(scaled_next * brightness)
 
         ### convert to hex
         now_colour = self.hex_from_rgb(scaled_now, scaled_now, 0)

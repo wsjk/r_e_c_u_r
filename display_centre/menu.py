@@ -160,13 +160,14 @@ class BrowserMenu(Menu):
 
 
 class SettingsMenu(Menu):
-    FOLDER_ORDER = ['video', 'sampler', 'user_input', 'capture', 'shader', 'detour', 'system']
+    FOLDER_ORDER = ['video', 'sampler', 'user_input', 'capture', 'shader', 'detour', 'display', 'system']
     SAMPLER_ORDER = ['LOOP_TYPE', 'LOAD_NEXT', 'RAND_START_MODE', 'RESET_PLAYERS', 'FIXED_LENGTH_MODE', 'FIXED_LENGTH', 'FIXED_LENGTH_MULTIPLY']
     VIDEO_ORDER = ['VIDEOPLAYER_BACKEND']
     USER_INPUT_ORDER = ['MIDI_INPUT', 'MIDI_STATUS', 'CYCLE_MIDI_PORT', 'OSC_INPUT', 'ACCESS_POINT', 'REMOTE_SERVER', 'SHOW_IP']
     CAPTURE_ORDER = ['DEVICE', 'TYPE']
     SHADER_ORDER = ['USER_SHADER']
     DETOUR_ORDER = ['TRY_DEMO']
+    DISPLAY_ORDER = ['THEME']
     SYSTEM_ORDER = []
 
     SETTINGS_TO_HIDE = ['OUTPUT']

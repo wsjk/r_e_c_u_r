@@ -70,6 +70,16 @@
             "value": "auto"
         }
     },
+    "display": {
+        "THEME": {
+            "action": "update_theme",
+            "options": [
+                "normal",
+                "dark"
+            ],
+            "value": "normal"
+        }
+    },
     "user_input": {
         "MIDI_CHANNEL": {
             "action": null,

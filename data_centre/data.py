@@ -114,6 +114,7 @@ class Data(object):
             self._drop_removed_backends()
             self._confirm_before_reboot()
             self.settings['system'].setdefault('CONVERT_ALL', self.default_settings['system']['CONVERT_ALL'])
+            self.settings.setdefault('display', self.default_settings['display'])
 
         self.key_mappings = self._read_json(self.KEYPAD_MAPPING_JSON)
         self.osc_mappings = self._read_json(self.OSC_MAPPING_JSON)

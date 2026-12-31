@@ -16,7 +16,7 @@ for name in ('git', 'omxplayer', 'omxplayer.player', 'pythonosc', 'pythonosc.osc
 from actions import Actions
 from data_centre.data import Data
 from display_centre.display import Display
-from display_centre.menu import BrowserMenu
+from display_centre.menu import BrowserMenu, SettingsMenu
 from user_input.numpad_input import NumpadInput
 from video_centre.video_driver import VideoDriver
 
@@ -273,6 +273,26 @@ class SlotTest(unittest.TestCase):
         for count in range(12):
             self.data.get_display_modes_list = lambda: ['PAGE'] * count + ['SAMPLER']
             self.assertEqual(self.draw_page()[1], '[SAMPLER_]')
+
+    def test_theme_setting_changes_the_colours_at_once(self):
+        display = Display.__new__(Display)
+        display.data, display.display_text, self.actions.display = self.data, mock.MagicMock(), display
+        display.settings_menu = SettingsMenu(self.data, self.data.message_handler, 10)
+        self.data.save_settings = mock.MagicMock()
+        for item in ('display', 'THEME'):
+            names = [line['name'].strip(' /|') for line in display.settings_menu.menu_list]
+            display.settings_menu.selected_list_index = names.index(item)
+            self.actions.enter_on_settings_selection()
+        self.assertEqual(self.data.settings['display']['THEME']['value'], 'dark')
+        self.data.save_settings.assert_called_once_with()
+        display.display_text.configure.assert_called_once_with(background='black', foreground='#b8b8b8')
+        display.display_text.tag_configure.assert_any_call('SELECT', background='yellow', foreground='black',
+                                                                 font=('Liberation Mono', 13, 'bold'))
+
+    def test_themes_have_the_same_tags_in_the_same_order(self):
+        normal, dark = [[tag[0] for tag in Display.THEMES[name]['TAGS']] for name in ('normal', 'dark')]
+        self.assertEqual(normal, dark)
+        self.assertEqual(set(Display.THEMES), set(self.data.settings['display']['THEME']['options']))
 
     def test_trigger_keys_still_play_slots_while_editing(self):
         self.actions.load_slot_2_into_next_player = mock.MagicMock()
