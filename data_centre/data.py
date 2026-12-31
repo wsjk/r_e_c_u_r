@@ -80,7 +80,7 @@ class Data(object):
         self.clip_resolutions = ClipResolutions()
         self.clip_converter = ClipConverter(self.PATHS_TO_BROWSER)
 
-        ### state of the SLOTS page
+        ### state of slot editing on the sampler page, which is on while control_mode is NAV_SLOTS
         self.selected_slot = 0
         self.is_slot_held = False
         self.slot_to_replace = None  # (bank, slot) waiting for a clip from the browser
@@ -565,9 +565,6 @@ class Data(object):
             from data_centre.plugin_collection import DisplayPlugin
             for plugin in self.plugins.get_plugins(DisplayPlugin):
                 display_modes.append(plugin.get_display_modes())
-
-        ## last, so it is one step back from the sampler and the other pages keep their numbers
-        display_modes.append(["SLOTS", 'NAV_SLOTS'])
 
         if not with_nav_mode:
             return [mode[0] for mode in display_modes]

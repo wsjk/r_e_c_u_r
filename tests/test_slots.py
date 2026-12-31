@@ -22,6 +22,28 @@ from video_centre.video_driver import VideoDriver
 
 UP, DOWN, ENTER, REPLACE, CLEAR, DISPLAY, FUNCTION = 'a', 'b', 'c', 'e', 'f', 'h', 'i'
 
+EDITING, SAMPLER = ('SAMPLER', 'NAV_SLOTS'), ('SAMPLER', 'PLAYER')
+
+
+class FakeRoot(object):
+    """Runs what tk would run later, when the test lets time pass"""
+    def __init__(self):
+        self.now, self.timers = 0, {}
+
+    def after(self, delay, callback):
+        timer = object()
+        self.timers[timer] = (self.now + delay, callback)
+        return timer
+
+    def after_cancel(self, timer):
+        self.timers.pop(timer, None)
+
+    def wait(self, time):
+        self.now += time
+        for timer, (due, callback) in sorted(self.timers.items(), key=lambda item: item[1][0]):
+            if due <= self.now and self.timers.pop(timer, None):
+                callback()
+
 
 class SlotTest(unittest.TestCase):
     def setUp(self):
@@ -64,17 +86,31 @@ class SlotTest(unittest.TestCase):
         actions.display = mock.MagicMock()
         self.browser = actions.display.browser_menu = BrowserMenu(data, data.message_handler, 10)
         self.driver = driver
-        self.keys = NumpadInput.__new__(NumpadInput)
-        self.keys.data, self.keys.actions, self.keys.display = data, actions, actions.display
-        self.keys.key_mappings = data.key_mappings
+        self.root = FakeRoot()
+        self.keys = NumpadInput(self.root, data.message_handler, actions.display, actions, data)
 
     def press(self, *keys):
         for key in keys:
             self.keys.run_action_for_mapped_key(key)
 
-    def open_slots_page(self):
-        self.press(FUNCTION, DISPLAY)
-        self.assertEqual(self.data.display_mode, 'SLOTS')
+    def key_down(self, key):
+        self.keys.on_key_press(types.SimpleNamespace(char=key))
+
+    def key_up(self, key):
+        self.keys.on_key_release(types.SimpleNamespace(char=key))
+
+    def tap(self, key, time=50):
+        self.key_down(key)
+        self.root.wait(time)
+        self.key_up(key)
+        self.root.wait(200)
+
+    def mode(self):
+        return self.data.display_mode, self.data.control_mode
+
+    def start_editing(self):
+        self.tap(DISPLAY, 600)
+        self.assertEqual(self.mode(), EDITING)
 
     def names(self):
         return [slot['name'] for slot in self.data.bank_data[0]][:5]
@@ -86,7 +122,7 @@ class SlotTest(unittest.TestCase):
 
     def test_moving_a_clip_keeps_its_trim_and_is_saved(self):
         self.data.update_slot_start_to_this_time(0, 2.5)
-        self.open_slots_page()
+        self.start_editing()
         self.press(ENTER, DOWN, DOWN, ENTER)
         self.assertEqual(self.names(), ['two.mp4', 'three.mp4', 'one.mp4', '', ''])
         self.assertEqual(self.data.bank_data[0][2]['start'], 2.5)
@@ -96,21 +132,21 @@ class SlotTest(unittest.TestCase):
         self.assertEqual(self.data.selected_slot, 1)
 
     def test_players_follow_their_clips(self):
-        self.open_slots_page()
+        self.start_editing()
         self.press(ENTER, DOWN)
         self.assertEqual(self.driver.current_player.bankslot_number, '0-1')
         self.assertEqual(self.driver.next_player.bankslot_number, '0-0')
         self.assertEqual(self.data.next_bankslot, '0-1')
 
     def test_held_clip_stops_at_the_ends_but_the_cursor_wraps(self):
-        self.open_slots_page()
+        self.start_editing()
         self.press(ENTER, UP)
         self.assertEqual(self.names()[0], 'one.mp4')
         self.press(ENTER, UP)
         self.assertEqual(self.data.selected_slot, 9)
 
     def test_replacing_one_slot(self):
-        self.open_slots_page()
+        self.start_editing()
         self.press(DOWN, REPLACE)
         self.assertEqual(self.data.display_mode, 'BROWSER')
         self.pick('/usb')
@@ -119,12 +155,12 @@ class SlotTest(unittest.TestCase):
         self.pick('/usb/720p/one.mp4')
         self.assertEqual(self.names(), ['one.mp4', 'one.mp4', 'three.mp4', '', ''])
         self.assertEqual(self.data.bank_data[0][1]['location'], self.drive + '/usb/720p/one.mp4')
-        self.assertEqual(self.data.display_mode, 'SLOTS')
+        self.assertEqual(self.mode(), EDITING)
         self.assertEqual(self.driver.next_player.bankslot_number, '*-*')
         self.assertIsNone(self.data.slot_to_replace)
 
     def test_leaving_the_browser_cancels_a_replacement(self):
-        self.open_slots_page()
+        self.start_editing()
         self.press(REPLACE, DISPLAY)
         self.actions.set_display_mode('BROWSER')
         self.pick('/usb')
@@ -132,7 +168,7 @@ class SlotTest(unittest.TestCase):
         self.assertEqual(self.names(), ['one.mp4', 'two.mp4', 'three.mp4', 'two.mp4', ''])
 
     def test_clearing_one_slot(self):
-        self.open_slots_page()
+        self.start_editing()
         self.press(CLEAR)
         self.assertEqual(self.names(), ['', 'two.mp4', 'three.mp4', '', ''])
         self.assertEqual(self.data.next_bankslot, '0-1')
@@ -154,10 +190,57 @@ class SlotTest(unittest.TestCase):
         self.assertEqual(slots[self.drive + '/usb/one.mp4'], '0-0')
         self.assertEqual(slots[self.drive + '/usb/720p/one.mp4'], '-')
 
-    def test_other_pages_keep_their_numbers(self):
-        modes = self.data.get_display_modes_list()
-        self.assertEqual(modes[:3], ['SAMPLER', 'BROWSER', 'SETTINGS'])
-        self.assertEqual(modes[-1], 'SLOTS')
+    def test_holding_display_turns_editing_on_and_off(self):
+        self.start_editing()
+        self.press(ENTER)
+        self.assertTrue(self.data.is_slot_held)
+        self.tap(DISPLAY, 600)
+        self.assertEqual(self.mode(), SAMPLER)
+        self.assertFalse(self.data.is_slot_held)
+
+    def test_short_press_changes_page_on_release(self):
+        self.key_down(DISPLAY)
+        self.assertEqual(self.mode(), SAMPLER)
+        self.key_up(DISPLAY)
+        self.assertEqual(self.data.display_mode, 'BROWSER')
+        self.root.wait(1000)
+        self.assertEqual(self.data.display_mode, 'BROWSER')
+        self.tap(DISPLAY, 600)  # other pages have nothing to edit
+        self.assertEqual(self.data.display_mode, 'SETTINGS')
+
+    def test_short_press_leaves_editing(self):
+        self.start_editing()
+        self.tap(DISPLAY)
+        self.assertEqual(self.mode(), ('BROWSER', 'NAV_BROWSER'))
+
+    def test_function_and_display_goes_back_also_when_held(self):
+        for gated in ('off', 'on'):
+            self.data.settings['sampler']['FUNC_GATED']['value'] = gated
+            self.actions.set_display_mode('SAMPLER')
+            self.key_down(FUNCTION)
+            self.tap(DISPLAY, 600)
+            self.key_up(FUNCTION)
+            self.assertEqual(self.data.display_mode, self.data.get_display_modes_list()[-1])
+            self.assertFalse(self.data.function_on)
+
+    def test_display_and_number_opens_that_page(self):
+        self.actions.shaders = mock.MagicMock()
+        for time in (50, 600):
+            self.actions.set_display_mode('SAMPLER')
+            self.key_down(DISPLAY)
+            self.root.wait(time)
+            self.tap('l')
+            self.key_up(DISPLAY)
+            self.root.wait(1000)
+            self.assertEqual(self.mode(), ('SETTINGS', 'NAV_SETTINGS'))
+
+    def test_next_key_before_display_is_released_uses_the_new_page(self):
+        self.actions.move_browser_selection_down = mock.MagicMock()
+        self.key_down(DISPLAY)
+        self.key_down(DOWN)
+        self.key_up(DISPLAY)
+        self.assertEqual(self.data.display_mode, 'BROWSER')
+        self.actions.move_browser_selection_down.assert_called_once_with()
 
     def draw_page(self):
         """Returns the page's lines, and what is highlighted as its name"""
@@ -171,26 +254,25 @@ class SlotTest(unittest.TestCase):
         start, end = [call[0][1:] for call in display.display_text.tag_add.call_args_list if call[0][0] == 'DISPLAY_MODE'][0]
         return lines, lines[0][int(start.split('.')[1]):int(end.split('.')[1])]
 
-    def test_slots_page_is_told_apart_from_the_sampler(self):
+    def test_editing_is_told_apart_from_playing(self):
         sampler, name = self.draw_page()
         self.assertEqual(name, '[SAMPLER_]')
         self.assertEqual(sampler[1], '0-slot name              length start end   res')
-        self.open_slots_page()
+        self.start_editing()
         slots, name = self.draw_page()
-        self.assertEqual(name, '[SLOTS___]')
+        self.assertEqual(name, '[EDITING_]')
         self.assertIn('move / replace / clear', slots[1])
         self.assertEqual(slots[1].index('start'), sampler[1].index('start'))
         self.assertEqual(slots[2:], sampler[2:])
 
     def test_page_name_is_highlighted_however_many_pages_come_before(self):
-        self.open_slots_page()
         for count in range(12):
-            self.data.get_display_modes_list = lambda: ['PAGE'] * count + ['SLOTS']
-            self.assertEqual(self.draw_page()[1], '[SLOTS___]')
+            self.data.get_display_modes_list = lambda: ['PAGE'] * count + ['SAMPLER']
+            self.assertEqual(self.draw_page()[1], '[SAMPLER_]')
 
     def test_trigger_keys_still_play_slots_while_editing(self):
         self.actions.load_slot_2_into_next_player = mock.MagicMock()
-        self.open_slots_page()
+        self.start_editing()
         self.press('l')
         self.actions.load_slot_2_into_next_player.assert_called_once_with()
 

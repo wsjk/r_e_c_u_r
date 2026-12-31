@@ -87,7 +87,7 @@ FN+ <> speed   [] what it moves   ■ wave"""
 # file name: title, screen, highlighted row, bottom line, colour, {key: number on its dot}
 PICTURES = {
     'keys': ('SAMPLER', SAMPLER, 0, 'CONTROL: PLAYER', '#3d7bf5', {}),
-    'slots': ('SLOTS', SLOTS, 2, '■ : move   [ : replace   ] : clear', '#f27437', {'<': 1, '>': 1, '■': 2, '[': 3, ']': 4}),
+    'slots': ('EDITING', SLOTS, 2, '■ : move   [ : replace   ] : clear', '#f27437', {'<': 1, '>': 1, '■': 2, '[': 3, ']': 4}),
     'loop': ('SAMPLER', LOOP, 0, 'CONTROL: PLAYER', '#ea4c74', {'<': 1, '>': 1, '[': 2, ']': 3, 'fn': 4}),
     'camera': ('SAMPLER', SAMPLER, 0, 'CONTROL: PLAYER', '#d9480f', {'⦿': 1, 'fn': 2}),
     'feedback': ('SHADERS', SHADERS, 6, 'CONTROL: NAV_SHADERS     FDBCK', '#b8860b', {'fn': 1, '8': 2}),

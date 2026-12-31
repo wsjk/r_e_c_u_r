@@ -55,7 +55,7 @@ makes sense, and update `DEFAULT_CONTROLS.txt`. `dotfiles/generate-list-actions.
 null). An existing `settings.json` won't have it, so read it with a default.
 
 **Add a page.** Add `[title, control mode]` to `Data.get_display_modes_list` and draw it in `display.py`. Pages are numbered by position,
-so add new ones near the end. `SLOTS` stays last because it is one step back from the sampler.
+so add new ones at the end. Slot editing is not a page: it is the `NAV_SLOTS` control mode on `SAMPLER`.
 
 **Add a plugin.** Subclass the classes you need from `plugin_collection.py` in `plugins/`: `ActionsPlugin` for actions, `DisplayPlugin`
 for a page, `SequencePlugin` for timing. `plugins/RandomMixPlugin.py` is a full example. Plugins show only when `USE_PLUGINS` is enabled.

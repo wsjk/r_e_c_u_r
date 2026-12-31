@@ -200,6 +200,9 @@
 	"note_on 79": {
 		"DEFAULT": ["cycle_display_mode", "cycle_display_mode_back"]
 	},
+	"note_on 91": {
+		"DEFAULT": ["toggle_slot_editing"]
+	},
 	"note_on 80": {
 		"DEFAULT": ["toggle_function"]
 	},
@@ -321,6 +324,9 @@
         "DEFAULT": ["toggle_capture_preview", "toggle_capture_recording"]},
 	"note_on 43": {
 		"DEFAULT": ["cycle_display_mode", "cycle_display_mode_back"]
+	},
+	"note_on 55": {
+		"DEFAULT": ["toggle_slot_editing"]
 	},
 	"note_on 44": {
 		"DEFAULT": ["toggle_function"]
@@ -471,6 +477,9 @@
         "DEFAULT": ["toggle_capture_preview", "toggle_capture_recording"]},
 	"control_change 46": {
 		"DEFAULT": ["cycle_display_mode", "cycle_display_mode_back"]
+	},
+	"control_change 47": {
+		"DEFAULT": ["toggle_slot_editing"]
 	},
 	"control_change 60": {
 		"DEFAULT": ["toggle_function"]

@@ -87,10 +87,10 @@ class Display(object):
             self._load_browser()
         elif self.data.display_mode == 'SETTINGS':
             self._load_settings()
+        elif self.data.control_mode == 'NAV_SLOTS':
+            self._load_slot_editing()
         elif self.data.display_mode == 'SAMPLER':
             self._load_sampler()
-        elif self.data.display_mode == 'SLOTS':
-            self._load_slots()
         elif self.data.display_mode == 'SHADERS':
             self._load_shaders()
         elif self.data.display_mode == 'SHDR_BNK':
@@ -121,8 +121,8 @@ class Display(object):
         if current_bank is self.data.bank_number:
             self._highlight_this_row(current_slot)
 
-    def _load_slots(self):
-        # the heading tells this page apart from the sampler
+    def _load_slot_editing(self):
+        # the heading shows that the keys now edit
         self._load_bank('{:<24}'.format('move / replace / clear'))
         # mark the slot of the selected player and highlight the slot being edited
         current_bank, current_slot = self._get_selected_player_slot()
@@ -638,6 +638,8 @@ class Display(object):
         selected_list = []
         for index, v in enumerate(display_modes):
             if v == current_mode:
+                if self.data.control_mode == 'NAV_SLOTS':
+                    v = 'EDITING'
                 while len(v) < 8:
                     v = v + '_'
                 selected_list.append('[{}]'.format(v))
