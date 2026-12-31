@@ -25,6 +25,7 @@ SLOTS = """0-slot name              length start end   res
   8
   9"""
 SAMPLER = SLOTS.replace('> 0', '  0')
+SLOTS = SLOTS.replace('name              length', 'move / replace / clear  ')
 LOOP = SAMPLER.replace('00:12              720', '00:12 00:03 00:07  720')
 PRESETS = """ShaderQuickPresetPluginSelected: [/#==____]
 Showing stored preset slot 1"""

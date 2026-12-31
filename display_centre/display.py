@@ -106,7 +106,9 @@ class Display(object):
             for plugin in self.data.plugins.get_plugins(DisplayPlugin):
                 if plugin.is_handled(self.data.display_mode):
                     self._load_plugin_page(self.data.display_mode, plugin)
-        self.display_text.tag_add("DISPLAY_MODE", 4.19, 4.29)
+        # the page name moves with the number of pages before it
+        self.display_text.tag_add("DISPLAY_MODE", '4.{}'.format(self.body_title.index('[')),
+                                  '4.{}'.format(self.body_title.index(']') + 1))
         self.display_text.tag_add("COLUMN_NAME", 5.0, 6.0)
 
     def _load_plugin_page(self, display_mode, plugin):
@@ -120,7 +122,8 @@ class Display(object):
             self._highlight_this_row(current_slot)
 
     def _load_slots(self):
-        self._load_bank()
+        # the heading tells this page apart from the sampler
+        self._load_bank('{:<24}'.format('move / replace / clear'))
         # mark the slot of the selected player and highlight the slot being edited
         current_bank, current_slot = self._get_selected_player_slot()
         if current_bank is self.data.bank_number:
@@ -128,13 +131,13 @@ class Display(object):
             self.display_text.delete('{}.1'.format(int(self.ROW_OFFSET) + current_slot))
         self._highlight_this_row(self.data.selected_slot, tag='FUNCTION' if self.data.is_slot_held else 'SELECT')
 
-    def _load_bank(self):
+    def _load_bank(self, name_and_length='{:<17} {:>5}'.format('name', 'length')):
         bank_data = self.data.bank_data[self.data.bank_number]
 
         self.display_text.insert(END, '{} \n'.format(self.body_title))
 
-        self.display_text.insert(END, '{:>6} {:<17} {:>5} {:<5} {:<5} {:>3}\n'.format(
-                '{}-slot'.format(self.data.bank_number), 'name', 'length', 'start', 'end', 'res'))
+        self.display_text.insert(END, '{:>6} {} {:<5} {:<5} {:>3}\n'.format(
+                '{}-slot'.format(self.data.bank_number), name_and_length, 'start', 'end', 'res'))
         for index, slot in enumerate(bank_data):
             name_without_extension = slot['name'].rsplit('.', 1)[0]
             self.display_text.insert(END, '{:^6} {:<17} {:^5} {:>5} {:<5} {:>4}\n'.format(

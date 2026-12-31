@@ -15,6 +15,7 @@ for name in ('git', 'omxplayer', 'omxplayer.player', 'pythonosc', 'pythonosc.osc
 
 from actions import Actions
 from data_centre.data import Data
+from display_centre.display import Display
 from display_centre.menu import BrowserMenu
 from user_input.numpad_input import NumpadInput
 from video_centre.video_driver import VideoDriver
@@ -157,6 +158,35 @@ class SlotTest(unittest.TestCase):
         modes = self.data.get_display_modes_list()
         self.assertEqual(modes[:3], ['SAMPLER', 'BROWSER', 'SETTINGS'])
         self.assertEqual(modes[-1], 'SLOTS')
+
+    def draw_page(self):
+        """Returns the page's lines, and what is highlighted as its name"""
+        self.data.clip_resolutions.get_label.return_value = '720'
+        self.data.player_mode = 'now'
+        display = Display.__new__(Display)
+        display.data, display.video_driver, display.display_text = self.data, self.driver, mock.MagicMock()
+        display._load_display_body()
+        inserted = [call[0] for call in display.display_text.insert.call_args_list]
+        lines = ''.join(text for index, text in inserted if index == 'end').split('\n')
+        start, end = [call[0][1:] for call in display.display_text.tag_add.call_args_list if call[0][0] == 'DISPLAY_MODE'][0]
+        return lines, lines[0][int(start.split('.')[1]):int(end.split('.')[1])]
+
+    def test_slots_page_is_told_apart_from_the_sampler(self):
+        sampler, name = self.draw_page()
+        self.assertEqual(name, '[SAMPLER_]')
+        self.assertEqual(sampler[1], '0-slot name              length start end   res')
+        self.open_slots_page()
+        slots, name = self.draw_page()
+        self.assertEqual(name, '[SLOTS___]')
+        self.assertIn('move / replace / clear', slots[1])
+        self.assertEqual(slots[1].index('start'), sampler[1].index('start'))
+        self.assertEqual(slots[2:], sampler[2:])
+
+    def test_page_name_is_highlighted_however_many_pages_come_before(self):
+        self.open_slots_page()
+        for count in range(12):
+            self.data.get_display_modes_list = lambda: ['PAGE'] * count + ['SLOTS']
+            self.assertEqual(self.draw_page()[1], '[SLOTS___]')
 
     def test_trigger_keys_still_play_slots_while_editing(self):
         self.actions.load_slot_2_into_next_player = mock.MagicMock()
