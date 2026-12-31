@@ -14,6 +14,7 @@ class Display(object):
     THEMES = {
         'normal': {
             'TEXT': 'white',
+            'UNDERLINE_SELECTED': False,
             'BRIGHTNESS': 1,  # of the colours that follow the player and detour levels
             'TAGS': (  # name, background, foreground. where tags overlap, the last one here is on top
                 ('SELECT', 'white', 'black'),
@@ -32,9 +33,10 @@ class Display(object):
         },
         'dark': {  # no large bright areas, for a dark room
             'TEXT': '#b8b8b8',
+            'UNDERLINE_SELECTED': True,
             'BRIGHTNESS': 0.8,
             'TAGS': (
-                ('SELECT', '#404040', '#f0f0f0'),
+                ('SELECT', 'black', 'white'),
                 ('TITLE', 'black', '#d9822b'),
                 ('DISPLAY_MODE', 'black', '#d08ac8'),
                 ('ERROR_MESSAGE', '#7a1f1f', '#e8e8e8'),
@@ -76,6 +78,7 @@ class Display(object):
         self.display_text.configure(background="black", foreground=colours['TEXT'])
         for tag, background, foreground in colours['TAGS']:
             self.display_text.tag_configure(tag, background=background, foreground=foreground)
+        self.display_text.tag_configure('SELECT', underline=colours['UNDERLINE_SELECTED'])
 
     def _get_theme(self):
         return self.THEMES[self.data.settings['display']['THEME']['value']]

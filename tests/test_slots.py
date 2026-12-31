@@ -282,7 +282,8 @@ class SlotTest(unittest.TestCase):
         self.assertEqual(self.data.settings['display']['THEME']['value'], 'dark')
         self.data.save_settings.assert_called_once_with()
         display.display_text.configure.assert_called_once_with(background='black', foreground='#b8b8b8')
-        display.display_text.tag_configure.assert_any_call('SELECT', background='#404040', foreground='#f0f0f0')
+        display.display_text.tag_configure.assert_any_call('SELECT', background='black', foreground='white')
+        display.display_text.tag_configure.assert_any_call('SELECT', underline=True)
 
     def test_themes_have_the_same_tags_in_the_same_order(self):
         normal, dark = [[tag[0] for tag in Display.THEMES[name]['TAGS']] for name in ('normal', 'dark')]
