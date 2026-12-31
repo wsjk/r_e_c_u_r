@@ -30,11 +30,11 @@ class Display(object):
                 ('ZEBRA_STRIPE', 'black', 'khaki'),
             ),
         },
-        'dark': {  # no large bright areas, for a dark room
+        'dark': {  # softer colours for a dark room. small lcds show dark greys quite light, so highlights have black text
             'TEXT': '#b8b8b8',
             'BRIGHTNESS': 0.8,
             'TAGS': (
-                ('SELECT', '#404040', '#f0f0f0'),
+                ('SELECT', '#a8a8a8', 'black'),
                 ('TITLE', 'black', '#d9822b'),
                 ('DISPLAY_MODE', 'black', '#d08ac8'),
                 ('ERROR_MESSAGE', '#7a1f1f', '#e8e8e8'),
@@ -42,7 +42,7 @@ class Display(object):
                 ('NOW_PLAYER_INFO', 'black', '#c9b458'),
                 ('NEXT_PLAYER_INFO', 'black', '#5fb0b0'),
                 ('COLUMN_NAME', 'black', '#c97a98'),
-                ('SHADER_PARAM', '#8f3f5c', '#f0f0f0'),
+                ('SHADER_PARAM', '#c97a98', 'black'),
                 ('FUNCTION', '#a07818', 'black'),
                 ('BROKEN_PATH', 'black', '#707070'),
                 ('ZEBRA_STRIPE', 'black', '#a39a6a'),
