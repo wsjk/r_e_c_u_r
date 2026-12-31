@@ -584,6 +584,12 @@ The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 | `SHADER_POSITION` | processes shaders before detour (`input`) or after it (`output`) |
 | `DELAY_MODE` | uses the detour buffer as a video delay. Experimental |
 
+### `display`
+
+| setting | function |
+| --- | --- |
+| `THEME` | the interface colours: `normal`, or `dark` with softer colours for a dark room. The backlight stays the same |
+
 ### `system`
 
 | setting | function |

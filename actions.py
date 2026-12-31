@@ -186,6 +186,9 @@ class Actions(object):
     def _is_selected_slot_empty(self):
         return self.data.bank_data[self.data.bank_number][self.data.selected_slot]['location'] == ''
 
+    def update_theme(self, setting_value):
+        self.display.update_theme()
+
     def toggle_slot_editing(self):
         if self.data.control_mode == 'NAV_SLOTS':
             self.set_display_mode('SAMPLER')
