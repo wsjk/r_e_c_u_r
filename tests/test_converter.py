@@ -192,6 +192,20 @@ class ConverterTest(test_slots.SlotTest):
         self.finish()
         self.assertEqual(self.last_message(), 'converted 0 clips, 2 failed')
 
+    def test_pausing_or_cancelling_just_as_a_conversion_ends(self):
+        # on python 3.5 a process can be gone while poll() still says it runs
+        process = mock.MagicMock()
+        process.poll.return_value = None
+        process.send_signal.side_effect = process.kill.side_effect = ProcessLookupError
+        conversion = types.SimpleNamespace(is_cancelled=False)
+        self.converter.process, self.converter.current = process, conversion
+        self.converter.set_paused(True)
+        self.converter.set_paused(False)
+        self.converter.cancel(conversion)
+        self.assertTrue(conversion.is_cancelled)
+        process.wait.assert_called_once_with()
+        self.converter.process = self.converter.current = None
+
     def test_where_copies_go(self):
         converter = ClipConverter(['/media/pi', '/home/pi/Videos'])
         self.assertEqual(converter.get_copy_path('/media/pi/usb/a/b.mov'), '/media/pi/usb/720p/a/b_720p.mp4')
