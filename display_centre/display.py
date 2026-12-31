@@ -11,9 +11,11 @@ class Display(object):
     ROW_OFFSET = 6.0
     TITLES = ['{0} r_e_c_u_r {0}'.format('=' * 18), '{0} c_o_n_j_u_r {1}'.format('=' * 18, '=' * 16), '{0} d_e_t_o_u_r {1}'.format('=' * 18, '=' * 16)]
 
+    FONT = ('Liberation Mono', 13)
     THEMES = {
         'normal': {
             'TEXT': 'white',
+            'BOLD': (),  # tags
             'BRIGHTNESS': 1,  # of the colours that follow the player and detour levels
             'TAGS': (  # name, background, foreground. where tags overlap, the last one here is on top
                 ('SELECT', 'white', 'black'),
@@ -30,11 +32,12 @@ class Display(object):
                 ('ZEBRA_STRIPE', 'black', 'khaki'),
             ),
         },
-        'dark': {  # softer colours for a dark room. small lcds show dark greys quite light, so highlights have black text
+        'dark': {  # softer colours for a dark room, but strong highlights: soft ones were hard to read on the lcd
             'TEXT': '#b8b8b8',
+            'BOLD': ('SELECT', 'FUNCTION', 'SHADER_PARAM'),
             'BRIGHTNESS': 0.8,
             'TAGS': (
-                ('SELECT', '#a8a8a8', 'black'),
+                ('SELECT', 'yellow', 'black'),
                 ('TITLE', 'black', '#d9822b'),
                 ('DISPLAY_MODE', 'black', '#d08ac8'),
                 ('ERROR_MESSAGE', '#7a1f1f', '#e8e8e8'),
@@ -43,7 +46,7 @@ class Display(object):
                 ('NEXT_PLAYER_INFO', 'black', '#5fb0b0'),
                 ('COLUMN_NAME', 'black', '#c97a98'),
                 ('SHADER_PARAM', '#c97a98', 'black'),
-                ('FUNCTION', '#a07818', 'black'),
+                ('FUNCTION', 'cyan', 'black'),
                 ('BROKEN_PATH', 'black', '#707070'),
                 ('ZEBRA_STRIPE', 'black', '#a39a6a'),
             ),
@@ -69,13 +72,14 @@ class Display(object):
 
     @staticmethod
     def _create_display_text(tk):
-        return Text(tk, font=('Liberation Mono', 13), undo=False)
+        return Text(tk, font=Display.FONT, undo=False)
 
     def _add_tags(self):
         colours = self._get_theme()
         self.display_text.configure(background="black", foreground=colours['TEXT'])
         for tag, background, foreground in colours['TAGS']:
-            self.display_text.tag_configure(tag, background=background, foreground=foreground)
+            font = self.FONT + ('bold',) if tag in colours['BOLD'] else self.FONT
+            self.display_text.tag_configure(tag, background=background, foreground=foreground, font=font)
 
     def _get_theme(self):
         return self.THEMES[self.data.settings['display']['THEME']['value']]
