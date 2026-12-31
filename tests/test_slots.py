@@ -208,8 +208,12 @@ class SlotTest(unittest.TestCase):
         self.tap(DISPLAY, 600)  # other pages have nothing to edit
         self.assertEqual(self.data.display_mode, 'SETTINGS')
 
-    def test_short_press_leaves_editing(self):
+    def test_short_press_leaves_editing_and_stays_on_the_sampler(self):
         self.start_editing()
+        self.press(ENTER)
+        self.tap(DISPLAY)
+        self.assertEqual(self.mode(), SAMPLER)
+        self.assertFalse(self.data.is_slot_held)
         self.tap(DISPLAY)
         self.assertEqual(self.mode(), ('BROWSER', 'NAV_BROWSER'))
 

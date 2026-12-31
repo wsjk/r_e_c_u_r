@@ -104,7 +104,7 @@ Edit mode on the `SAMPLER` page moves, replaces and clears individual slots.
 
 ![The SAMPLER page in edit mode with numbered keys](images/slots.svg)
 
-**Start editing:** on the `SAMPLER` page, **HOLD** `DSPLY` for half a second. The page name changes to `EDITING`. **HOLD** `DSPLY` again to stop.
+**Start editing:** on the `SAMPLER` page, **HOLD** `DSPLY` for half a second. The page name changes to `EDITING`. **PRESS** `DSPLY` to stop.
 
 1. **PRESS** `<` or `>` to select a slot. The highlighted row is the selected slot.
 2. **PRESS** `■` to pick up the clip, `<` or `>` to move it, and `■` again to place it.

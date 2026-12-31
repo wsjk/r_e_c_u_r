@@ -15,7 +15,7 @@ The keys below are the ones on the keypad. The same actions are mapped for MIDI 
 
 ## Edit single slots
 
-On the `SAMPLER` page, hold `DISP` for half a second to start editing: the page name changes to `EDITING`. Hold it again to stop. A short press of `DISP` also stops, and opens the next page.
+On the `SAMPLER` page, hold `DISP` for half a second to start editing: the page name changes to `EDITING`. Press `DISP` to stop and stay on the sampler.
 
 With MIDI use cc 47, note 55 or note 91, and with OSC `/edit_slots`. These also work from other pages.
 
