@@ -15,13 +15,15 @@ The keys below are the ones on the keypad. The same actions are mapped for MIDI 
 
 ## Edit single slots
 
-The `SLOTS` page is one page back from the sampler: press `FN` then `DISP` (hold `FN` if `FUNC_GATED` is on).
+On the `SAMPLER` page, hold `DISP` for half a second to start editing: the page name changes to `EDITING`. Press `DISP` to stop and stay on the sampler.
+
+With MIDI use cc 47, note 55 or note 91, and with OSC `/edit_slots`. These also work from other pages.
 
 | key | action |
 | --- | --- |
 | `<` `>` | choose a slot |
 | `■` | pick up the clip in this slot. `<` `>` now move it, `■` drops it |
-| `[` | replace the clip: choose one in the browser and you return to `SLOTS`. `DISP` cancels |
+| `[` | replace the clip: choose one in the browser and you return to editing. `DISP` cancels |
 | `]` | clear this slot. There is no undo |
 | `0`-`9` | trigger slots, as on the sampler page |
 

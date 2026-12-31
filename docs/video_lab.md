@@ -100,11 +100,11 @@ Playback is controlled from the `SAMPLER` page.
 
 ## PART 3 · Slot editing
 
-The `SLOTS` page moves, replaces and clears individual slots.
+Edit mode on the `SAMPLER` page moves, replaces and clears individual slots.
 
-![The SLOTS page with numbered keys](images/slots.svg)
+![The SAMPLER page in edit mode with numbered keys](images/slots.svg)
 
-**Open the page:** from the `SAMPLER` page, **HOLD** `FN` and **PRESS** `DSPLY`.
+**Start editing:** on the `SAMPLER` page, **HOLD** `DSPLY` for half a second. The page name changes to `EDITING`. **PRESS** `DSPLY` to stop.
 
 1. **PRESS** `<` or `>` to select a slot. The highlighted row is the selected slot.
 2. **PRESS** `■` to pick up the clip, `<` or `>` to move it, and `■` again to place it.
@@ -684,7 +684,7 @@ In read-only mode the SD card is locked, so a power loss is much less likely to 
 | --- | --- | --- | --- | --- |
 | `SAMPLER` | seek | play, pause | set start | set end |
 | `BROWSER` | select | open, load | | |
-| `SLOTS` | select or move | pick up, place | replace | clear |
+| `SAMPLER`, editing | select or move | pick up, place | replace | clear |
 | `RND_MIX` | select setting | change value | | |
 | `SHADERS` | select | open, load, edit parameters | | |
 | `SHDR_BNK` | parameter value | shader on, off | previous parameter | next parameter |

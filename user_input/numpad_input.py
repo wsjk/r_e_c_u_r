@@ -3,6 +3,7 @@ import string
 
 class NumpadInput(object):
     KEY_000_DELAY = 100
+    DISPLAY_HOLD_TIME = 500
 
     def __init__(self, root, message_handler, display, actions, data):
         self.root = root
@@ -14,6 +15,8 @@ class NumpadInput(object):
         self.bind_actions()
         self.in_0_event = False
         self.additional_0_in_event = 0
+        self.is_display_press_pending = False
+        self.display_hold_timer = None
 
     def bind_actions(self):
         self.display.display_text.bind("<KeyPress>", self.on_key_press)
@@ -31,6 +34,16 @@ class NumpadInput(object):
             self.data.is_display_held = True
             if self.in_0_event:
                 return
+            if not self.data.function_on:
+                # changes page on release, as holding the key edits the slots
+                self.is_display_press_pending = True
+                self.display_hold_timer = self.root.after(self.DISPLAY_HOLD_TIME, self.on_display_hold)
+                return
+        elif self.is_display_press_pending:
+            if event.char and event.char in "jklmnopqrs":
+                self.cancel_display_press()  # DISP + number opens that page instead
+            else:
+                self.finish_display_press()
 
         if event.char is '.' or event.char is 'z':
             self.actions.quit_the_program()
@@ -53,9 +66,24 @@ class NumpadInput(object):
 
         ##print ("--- releasing %s" % event.char)
         # lag for 60ms to check that this is not a 'stream of 000' bullshit job from the keypad
+        if event.char == 'h' and self.is_display_press_pending:
+            self.finish_display_press()
         if event.char is 'h' and not self.in_0_event:
             self.root.after(self.KEY_000_DELAY + 5, self.on_key_disp_release_delay)
             # self.data.is_display_held = False
+
+    def cancel_display_press(self):
+        self.is_display_press_pending = False
+        self.root.after_cancel(self.display_hold_timer)
+
+    def finish_display_press(self):
+        self.cancel_display_press()
+        self.run_action_for_mapped_key('h')
+
+    def on_display_hold(self):
+        if self.is_display_press_pending and self.data.display_mode == 'SAMPLER':
+            self.is_display_press_pending = False
+            self.actions.call_method_name('toggle_slot_editing')
 
     def on_mouse_move(self, event):
         if self.data.settings['user_input'].setdefault(

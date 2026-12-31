@@ -134,6 +134,7 @@
 | control_change 44     | SHADER_PARAM  | increase_this_param | increase_shader_param | |
 | control_change 45     | DEFAULT       | toggle_capture_preview | toggle_capture_recording | |
 | control_change 46     | DEFAULT       | cycle_display_mode | cycle_display_mode_back | |
+| control_change 47     | DEFAULT       | toggle_slot_editing | |
 | control_change 48     | DEFAULT       | load_slot_8_into_next_player | toggle_feedback | |
 | control_change 48     | PLAY_SHADER   | play_shader_8 | toggle_feedback | |
 | control_change 49     | DEFAULT       | load_slot_9_into_next_player | confirm_shutdown | |
@@ -283,6 +284,7 @@
 | note_on 53    | PLAY_SHADER   | play_shader_8 | toggle_feedback | |
 | note_on 54    | DEFAULT       | load_slot_9_into_next_player | confirm_shutdown | |
 | note_on 54    | PLAY_SHADER   | play_shader_9 | confirm_shutdown | |
+| note_on 55    | DEFAULT       | toggle_slot_editing | |
 | note_on 72    | CONFIRM       | return_to_default_control_mode | |
 | note_on 72    | DEFAULT       | seek_back_on_player | decrease_seek_time | |
 | note_on 72    | LENGTH_SET    | return_to_default_control_mode | |
@@ -367,6 +369,7 @@
 | note_on 89    | PLAY_SHADER   | play_shader_8 | toggle_feedback | |
 | note_on 90    | DEFAULT       | load_slot_9_into_next_player | confirm_shutdown | |
 | note_on 90    | PLAY_SHADER   | play_shader_9 | confirm_shutdown | |
+| note_on 91    | DEFAULT       | toggle_slot_editing | |
 
 ----
 
@@ -374,6 +377,7 @@
 
 | OSC address | Mode | Action (default) | Action (with FN) | 
 | --- | --- | --- | ---  |
+| /edit_slots| DEFAULT       | toggle_slot_editing | |
 | /high | DEFAULT       | modulate_param_3_to_amount_continuous | |
 | /himid        | DEFAULT       | modulate_param_2_to_amount_continuous | |
 | /kick | DEFAULT       | modulate_param_1_to_amount_continuous | |

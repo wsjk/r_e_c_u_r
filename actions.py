@@ -62,7 +62,7 @@ class Actions(object):
         slot_to_replace = self.data.slot_to_replace
         if self.display.browser_menu.enter_on_browser_selection():
             self.video_driver.renumber_players({'{}-{}'.format(*slot_to_replace): '*-*'})
-            self.set_display_mode('SLOTS')
+            self._start_editing_slots()
 
     def convert_selected_clip(self):
         ######## makes a 720p copy of the clip selected in the browser, or stops making it ########
@@ -185,6 +185,16 @@ class Actions(object):
 
     def _is_selected_slot_empty(self):
         return self.data.bank_data[self.data.bank_number][self.data.selected_slot]['location'] == ''
+
+    def toggle_slot_editing(self):
+        if self.data.control_mode == 'NAV_SLOTS':
+            self.set_display_mode('SAMPLER')
+        else:
+            self._start_editing_slots()
+
+    def _start_editing_slots(self):
+        self.set_display_mode('SAMPLER')
+        self.data.control_mode = 'NAV_SLOTS'
 
     def _stop_editing_slots(self):
         self.data.is_slot_held = False
@@ -321,6 +331,9 @@ class Actions(object):
                 self.data.control_mode = display_modes[i][1]
 
     def cycle_display_mode(self):
+        if self.data.control_mode == 'NAV_SLOTS':
+            self.toggle_slot_editing()  # only leaves editing, and stays on the sampler
+            return
         self._stop_editing_slots()
         display_modes = self.data.get_display_modes_list(with_nav_mode=True)
 

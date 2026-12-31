@@ -1,6 +1,6 @@
 # Auto-generated Actions list
 
-Wed Dec 30 11:09:24 MST 2026
+Thu Dec 31 13:39:06 MST 2026
 
 for branch=master
 
@@ -12,6 +12,7 @@ for branch=master
   *   _load_this_slot_into_next_player(slot)
   *   _move_slot_selection(amount)
   *   _start_checking_conversions
+  *   _start_editing_slots
   *   _stop_editing_slots
   *   _use_copy_in_slots(conversion)
   *   change_composite_setting(setting_value)
@@ -186,6 +187,7 @@ for branch=master
   *   toggle_shader_speed
   *   toggle_shaders
   *   toggle_show_on_player
+  *   toggle_slot_editing
   *   toggle_x3_as_speed
   *   toggle_x_autorepeat
   *   try_pull_code_and_reset

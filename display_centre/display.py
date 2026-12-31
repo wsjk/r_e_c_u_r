@@ -87,10 +87,10 @@ class Display(object):
             self._load_browser()
         elif self.data.display_mode == 'SETTINGS':
             self._load_settings()
+        elif self.data.control_mode == 'NAV_SLOTS':
+            self._load_slot_editing()
         elif self.data.display_mode == 'SAMPLER':
             self._load_sampler()
-        elif self.data.display_mode == 'SLOTS':
-            self._load_slots()
         elif self.data.display_mode == 'SHADERS':
             self._load_shaders()
         elif self.data.display_mode == 'SHDR_BNK':
@@ -106,7 +106,9 @@ class Display(object):
             for plugin in self.data.plugins.get_plugins(DisplayPlugin):
                 if plugin.is_handled(self.data.display_mode):
                     self._load_plugin_page(self.data.display_mode, plugin)
-        self.display_text.tag_add("DISPLAY_MODE", 4.19, 4.29)
+        # the page name moves with the number of pages before it
+        self.display_text.tag_add("DISPLAY_MODE", '4.{}'.format(self.body_title.index('[')),
+                                  '4.{}'.format(self.body_title.index(']') + 1))
         self.display_text.tag_add("COLUMN_NAME", 5.0, 6.0)
 
     def _load_plugin_page(self, display_mode, plugin):
@@ -119,8 +121,9 @@ class Display(object):
         if current_bank is self.data.bank_number:
             self._highlight_this_row(current_slot)
 
-    def _load_slots(self):
-        self._load_bank()
+    def _load_slot_editing(self):
+        # the heading shows that the keys now edit
+        self._load_bank('{:<24}'.format('move / replace / clear'))
         # mark the slot of the selected player and highlight the slot being edited
         current_bank, current_slot = self._get_selected_player_slot()
         if current_bank is self.data.bank_number:
@@ -128,13 +131,13 @@ class Display(object):
             self.display_text.delete('{}.1'.format(int(self.ROW_OFFSET) + current_slot))
         self._highlight_this_row(self.data.selected_slot, tag='FUNCTION' if self.data.is_slot_held else 'SELECT')
 
-    def _load_bank(self):
+    def _load_bank(self, name_and_length='{:<17} {:>5}'.format('name', 'length')):
         bank_data = self.data.bank_data[self.data.bank_number]
 
         self.display_text.insert(END, '{} \n'.format(self.body_title))
 
-        self.display_text.insert(END, '{:>6} {:<17} {:>5} {:<5} {:<5} {:>3}\n'.format(
-                '{}-slot'.format(self.data.bank_number), 'name', 'length', 'start', 'end', 'res'))
+        self.display_text.insert(END, '{:>6} {} {:<5} {:<5} {:>3}\n'.format(
+                '{}-slot'.format(self.data.bank_number), name_and_length, 'start', 'end', 'res'))
         for index, slot in enumerate(bank_data):
             name_without_extension = slot['name'].rsplit('.', 1)[0]
             self.display_text.insert(END, '{:^6} {:<17} {:^5} {:>5} {:<5} {:>4}\n'.format(
@@ -635,6 +638,8 @@ class Display(object):
         selected_list = []
         for index, v in enumerate(display_modes):
             if v == current_mode:
+                if self.data.control_mode == 'NAV_SLOTS':
+                    v = 'EDITING'
                 while len(v) < 8:
                     v = v + '_'
                 selected_list.append('[{}]'.format(v))

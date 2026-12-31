@@ -133,6 +133,9 @@
 	"h": {
 		"DEFAULT": ["cycle_display_mode", "cycle_display_mode_back"]
 	},
+	"/edit_slots": {
+		"DEFAULT": ["toggle_slot_editing"]
+	},
 	"i": {
 		"DEFAULT": ["toggle_function"]
 	},
