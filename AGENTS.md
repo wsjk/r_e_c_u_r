@@ -66,6 +66,7 @@ and close by name.
 
 **A shader is slow.** Add its file name to `json_objects/shader_scales.json` with the scale c_o_n_j_u_r should draw it at: 0.75 is 960x540 and 0.5 is
 640x360. Others draw at the full 1280x720. It needs a c_o_n_j_u_r with `scaledShader.h`; older ones ignore it.
+A shader that shows small copies of the picture should read them from `uniform sampler2D tex_small` instead: drawing it smaller hardly helps.
 
 **A shader shows smeared edges or one flat colour.** The player stretches the edge pixels instead of repeating the picture. Read the texture at
 `fract(position)` to repeat it, or `abs(mod(position + 1.0, 2.0) - 1.0)` to mirror it without a seam. Measure the speed again after: it costs more.
