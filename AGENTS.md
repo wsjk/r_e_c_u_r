@@ -17,6 +17,7 @@ played by a separate program, [c_o_n_j_u_r](https://github.com/wsjk/c_o_n_j_u_r)
    file any other way, call `card.keep(path)`. Never write large files such as video to the card then: check `card.is_locked()`.
 6. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi.
    `tests/test_sound_react.py` needs `numpy`, and is skipped without it: use a venv that has it when you change sound.
+   GitHub runs all of them on Python 3.5 for each pull request (`.github/workflows/tests.yml`).
 
 ## How it fits together
 
