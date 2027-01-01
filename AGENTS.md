@@ -45,6 +45,7 @@ r_e_c_u_r starts c_o_n_j_u_r itself (`Actions.check_if_should_start_openframewor
 | Which clip plays next | `video_centre/video_driver.py` |
 | One player, over OSC | `video_centre/alt_video_player.py` (`video_player.py` is the old omxplayer one, no longer offered) |
 | Shader layers | `video_centre/shaders.py`; the shaders are in `Shaders/<number of inputs>-input/` |
+| Folders and descriptions on the shader page | `json_objects/shader_categories.json`, read by `ShadersMenu` in `display_centre/menu.py` |
 | Plugin base classes | `data_centre/plugin_collection.py` |
 | Sound from a USB microphone / what it moves | `user_input/audio_input.py` / `plugins/SoundReactPlugin.py` |
 
@@ -56,6 +57,10 @@ makes sense, and update `DEFAULT_CONTROLS.txt`. `dotfiles/generate-list-actions.
 
 **Add a setting.** Add it to `json_objects/settings_default.json` with `options`, `value` and `action` (an `Actions` method name or
 null). An existing `settings.json` won't have it, so read it with a default.
+
+**Add a shader.** Put the file in `Shaders/<number of inputs>-input/`, then add it with a description of at most 19 characters to a category in
+`json_objects/shader_categories.json`. The files stay where they are, because saved shader banks use their paths. A shader that is in no category
+is listed under `Not sorted`. Use `folder/file.frag` when two folders have a file with the same name.
 
 **Move a shader param from a plugin.** What is sent is the knob value, then the mean of the modulation slots in use, then `Shaders.param_push`
 on top. The four slots belong to the LFOs and to MIDI/OSC modulation, so a new source should use `push_param_layer`, as `SoundReactPlugin` does,

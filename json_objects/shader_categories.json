@@ -1,0 +1,216 @@
+[
+  {
+    "name": "Color",
+    "shaders": {
+      "bloomMask.frag": "boost bright parts",
+      "bwFade.frag": "fade to b+w",
+      "colorBend.frag": "glowing color spot",
+      "colorRotate.frag": "cycling hues",
+      "fade.frag": "fade to black",
+      "gray_divisions.frag": "few shades of gray",
+      "hsv_control.frag": "hue, sat, bright",
+      "hsv_control_fine.frag": "hue, sat: fine",
+      "invert.frag": "invert r, g, b",
+      "invert_effect.frag": "invert colors",
+      "passRight.frag": "hard color cutoff",
+      "posterize08.frag": "8 color steps",
+      "posterize16.frag": "16 color steps",
+      "radialColor.frag": "colors from center",
+      "simpleColor.frag": "only pure colors",
+      "simple_colorizer.frag": "recolor by level",
+      "solarize.frag": "solarize",
+      "solarize2.frag": "solarize, spotlit",
+      "thermal.frag": "heat camera",
+      "vidFilter.frag": "filters, columns",
+      "vidFilter2.frag": "filters, rows",
+      "yall.frag": "psychedelic bands"
+    }
+  },
+  {
+    "name": "Light + blur",
+    "shaders": {
+      "0-input/spotlight.frag": "round spotlight",
+      "1-input/spotlight.frag": "moving spotlight",
+      "bloom.frag": "glowing highlights",
+      "blur.frag": "soft blur",
+      "frosted.frag": "frosted glass",
+      "spotRipples.frag": "spotlight + ripples",
+      "star.frag": "star burst"
+    }
+  },
+  {
+    "name": "Mirror + kaleidoscope",
+    "shaders": {
+      "anastasia.frag": "color kaleidoscope",
+      "flatTriangle01.frag": "triangle tiles",
+      "kaleidAngleFixe.frag": "bent, set slices",
+      "kaleidFade.frag": "fading layers",
+      "kaleidFixed.frag": "set slices",
+      "kaleidFree.frag": "any slice count",
+      "kaleidWist.frag": "spin + squash",
+      "kaleidoscope.frag": "kaleidoscope",
+      "kaleidv2.frag": "stretchy",
+      "mirror.frag": "movable mirror",
+      "mirror04way.frag": "4 way",
+      "mirror16way.frag": "16 way",
+      "mirrorHorz.frag": "top / bottom",
+      "mirrorHorz2.frag": "side by side x4",
+      "mirrorNE.frag": "one corner",
+      "mirrorNE4way.frag": "one corner, 4 way",
+      "mirrorNS.frag": "north / south",
+      "mirrorVert.frag": "left / right",
+      "mirrorVert2.frag": "left / right, count",
+      "mirrorWE.frag": "west / east",
+      "modTriangles.frag": "triangle mosaic",
+      "realKalied.frag": "many tiny tiles"
+    }
+  },
+  {
+    "name": "Tunnel + spiral",
+    "shaders": {
+      "droste.frag": "endless spiral",
+      "droste2.frag": "spiral + zoom",
+      "polpix.frag": "rays + rings",
+      "reltun.frag": "ridged tunnel",
+      "spiralTunnel.frag": "gray spiral",
+      "squareTunnel.frag": "square",
+      "squareTunnelR.frag": "square, flipped",
+      "squareTunnelRB.frag": "square, reversed",
+      "squareTunnelSel.frag": "square, set depth",
+      "squareTunnelX2.frag": "square x2",
+      "squareTunnelX2R.frag": "square x2, flipped",
+      "squareTunnelX4.frag": "square x4",
+      "squareTunnelX4R.frag": "square x4, flipped",
+      "tunnel.frag": "round",
+      "twist.frag": "whirlpool",
+      "zinvert.frag": "inside out"
+    }
+  },
+  {
+    "name": "Warp + ripple",
+    "shaders": {
+      "deform.frag": "tilted floor",
+      "displace.frag": "shift by brightness",
+      "fishEyeFiddle.frag": "fish eye",
+      "fishEyeFiddle2.frag": "fish eye, ridges",
+      "fishEyeRipples.frag": "fish eye, ripples",
+      "fishPinch.frag": "pinch",
+      "hotlineM.frag": "neon sway",
+      "liquid.frag": "liquid",
+      "melting.frag": "melting",
+      "polarWarp.frag": "bend round a point",
+      "ref.frag": "shift by color",
+      "ripple.frag": "water rings",
+      "s-wobble.frag": "swirling wobble",
+      "stoneBurner.frag": "rotating ring",
+      "stoneBurner2.frag": "rotating gear",
+      "wave.frag": "sideways wave",
+      "wobble.frag": "wavy edges"
+    }
+  },
+  {
+    "name": "Move + zoom + copies",
+    "shaders": {
+      "cravoQuadCam.frag": "tiny copies in dark",
+      "cravoQuadCam2.frag": "copies in dark",
+      "flowyFeedback.frag": "drifting copies",
+      "rotate.frag": "rotate",
+      "rotate_fine.frag": "rotate: fine",
+      "zoom.frag": "zoom + move"
+    }
+  },
+  {
+    "name": "Pixels + dots",
+    "shaders": {
+      "ANSIlike.frag": "big text blocks",
+      "bSides.frag": "pixels + red rays",
+      "bSides2.frag": "pixels + red circle",
+      "danceDots.frag": "glowing dots",
+      "danceDots2.frag": "stretchy dots",
+      "dawnbringer.frag": "16 color dither",
+      "dotSquares.frag": "dot grid, spins",
+      "gbPixel.frag": "green game boy",
+      "pixelCam.frag": "pixels, cutoff",
+      "pixelGrid.frag": "pixels + grid",
+      "pixellate.frag": "pixels",
+      "pixroll.frag": "rolling pixels",
+      "qbert.frag": "cubes",
+      "qbert2.frag": "stretchy cubes"
+    }
+  },
+  {
+    "name": "Lines + edges",
+    "shaders": {
+      "alias.frag": "stretched stripes",
+      "barClip.frag": "window blinds",
+      "edge.frag": "soft edges",
+      "emboss.frag": "embossed metal",
+      "lineDith.frag": "b+w line drawing",
+      "lineDith2.frag": "b+w line maze",
+      "lineHV.frag": "b+w stripes",
+      "scanLines.frag": "tv lines, flat",
+      "sobel.frag": "neon outline",
+      "sobel2.frag": "thick neon outline",
+      "vertInt.frag": "tv lines, upright"
+    }
+  },
+  {
+    "name": "Glitch + VHS",
+    "shaders": {
+      "chromAber.frag": "color fringes",
+      "glitchbox.frag": "broken blocks",
+      "hsynceBreak.frag": "torn lines",
+      "rgbGlitch.frag": "jumping colors",
+      "rgbShift.frag": "sliding colors",
+      "rgbSplit.frag": "split color dome",
+      "vhsFilter.frag": "vhs tape"
+    }
+  },
+  {
+    "name": "Mix + key two videos",
+    "shaders": {
+      "2-input/mix_lumaKey.frag": "key a brightness",
+      "add_mix.frag": "add, hard colors",
+      "blend_add.frag": "crossfade",
+      "chroma_key.frag": "green screen",
+      "displace2in.frag": "one shifts other",
+      "luma_key.frag": "key white",
+      "luma_key_black.frag": "key black",
+      "luma_key_white.frag": "key white",
+      "mix_chromaKey.frag": "key a color",
+      "mix_hardMix.frag": "hard pure colors",
+      "mix_linearBurn.frag": "darken",
+      "mix_nearDeltaMix.frag": "mix on edges",
+      "mix_satKey.frag": "key a saturation",
+      "wipe.frag": "wipe"
+    }
+  },
+  {
+    "name": "Patterns, no video",
+    "shaders": {
+      "acidZigZags.frag": "neon zigzags",
+      "arcsPlasmas.frag": "curved checkers",
+      "aztecCal.frag": "spinning calendar",
+      "bigSmiles.frag": "pink arches",
+      "blobSimple.frag": "one big blob",
+      "blobsRYB.frag": "lava lamp (slow)",
+      "blueDiodes.frag": "blue light bars",
+      "blueFlows.frag": "blue folds",
+      "blurryBlobs.frag": "soft color blobs",
+      "bulgeThickNet.frag": "woven net",
+      "bwWaveForm.frag": "b+w waves",
+      "colour_sine.frag": "flat color, steps",
+      "flowing_colours.frag": "flowing glow",
+      "hypnotic_rings.frag": "color rings",
+      "rgb_palette.frag": "flat color, r g b",
+      "squarewaves.frag": "red + blue waves",
+      "zoom_clouds.frag": "zooming dots"
+    }
+  },
+  {
+    "name": "No effect",
+    "shaders": {
+      "noEffect01.frag": "plain video"
+    }
+  }
+]

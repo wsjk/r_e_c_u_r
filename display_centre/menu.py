@@ -243,39 +243,81 @@ class PluginsMenu(Menu):
 
 
 class ShadersMenu(Menu):
+    SHADER_TYPES = ('.frag', '.shader', '.glsl', '.glslf', '.fsh')
+    CATEGORIES_JSON = 'shader_categories.json'
+    UNSORTED = 'Not sorted'
+    ALL_FOLDERS = 'All by folder'
 
     def __init__(self, data, message_handler, menu_height):
         Menu.__init__(self, data, message_handler, menu_height)
-        # self.top_menu_index = 1
-        # self.selected_list_index = 1
+        self.categories = self.data._read_json(self.CATEGORIES_JSON)
 
     def generate_raw_shaders_list(self):
-        ######## starts the recursive process of listing all folders and shader files to display ########
+        ######## lists the shaders by what they do, then the ones in no category, then the real folders ########
         self.menu_list = []
-        for path in self.data.PATHS_TO_SHADERS:
-            self._add_folder_to_shaders_list(path, 0)
+        found = self._find_shaders()
+        sorted_names = set()
+        for category in self.categories:
+            shaders = []
+            for entry, note in category['shaders'].items():
+                sorted_names.add(os.path.basename(entry))
+                path = self._find_path(found, entry)
+                if path:
+                    shaders.append((path, note))
+            self._add_category(category['name'], shaders)
+
+        unsorted = [(path, '') for path in found if os.path.basename(path) not in sorted_names]
+        self._add_category(self.UNSORTED, unsorted)
+
+        if self._add_folder_line(self.ALL_FOLDERS, 0):
+            for path in self.data.PATHS_TO_SHADERS:
+                self._add_folder_to_shaders_list(path, 1)
         return self.menu_list
+
+    def _find_shaders(self):
+        ######## returns the path of every shader, in the order they are searched ########
+        found = []
+        for top_path in self.data.PATHS_TO_SHADERS:
+            for root, dirs, files in os.walk(top_path):
+                dirs[:] = sorted(d for d in dirs if d[0] != '.')
+                found.extend('{}/{}'.format(root, f) for f in sorted(files) if self._is_shader(f))
+        return found
+
+    @staticmethod
+    def _find_path(found, entry):
+        ######## an entry is a file name, or folder/file name where two folders have the same file name ########
+        for path in found:
+            if path.endswith('/' + entry):
+                return path
+        return None
+
+    def _is_shader(self, file_name):
+        return file_name[0] != '.' and os.path.splitext(file_name)[1].lower() in self.SHADER_TYPES
+
+    def _add_category(self, name, shaders):
+        if shaders and self._add_folder_line(name, 0):
+            for path, note in sorted(shaders, key=lambda shader: os.path.basename(shader[0]).lower()):
+                self._add_shader_line(path, 1, note)
+
+    def _add_folder_line(self, name, level):
+        is_open, char = self._check_folder_state(name)
+        self.menu_list.append(dict(name='{}{}{}'.format(' ' * 4 * level, name, char), is_shader=False))
+        return is_open
+
+    def _add_shader_line(self, path, level, note=''):
+        name = '{}{}'.format(' ' * 4 * level, os.path.basename(path))
+        self.menu_list.append(dict(name=name, is_shader=True, path=path, note=note))
 
     def _add_folder_to_shaders_list(self, current_path, current_level):
         ######## adds the folders and shader files at the current level to the results list. recursively recalls at deeper level if folder is open ########
-
+        if not os.path.isdir(current_path):
+            return
         root, dirs, files = next(os.walk(current_path))
 
-        indent = ' ' * 4 * (current_level)
         for folder in sorted(dirs):
-            if folder[0]=='.':
-                continue
-            is_open, char = self._check_folder_state(folder)
-            self.menu_list.append(dict(name='{}{}{}'.format(indent, folder, char), is_shader=False))
-            if (is_open):
-                next_path = '{}/{}'.format(root, folder)
-                next_level = current_level + 1
-                self._add_folder_to_shaders_list(next_path, next_level)
+            if folder[0] != '.' and self._add_folder_line(folder, current_level):
+                self._add_folder_to_shaders_list('{}/{}'.format(root, folder), current_level + 1)
 
-        files.sort()
-        for f in files:
-            if f[0]=='.':
-                continue
-            split_name = os.path.splitext(f)
-            if (split_name[1].lower() in ['.frag', '.shader', '.glsl', '.glslf', '.fsh']):
-                self.menu_list.append(dict(name='{}{}'.format(indent, f), is_shader=True))
+        for f in sorted(files):
+            if self._is_shader(f):
+                self._add_shader_line('{}/{}'.format(root, f), current_level)
