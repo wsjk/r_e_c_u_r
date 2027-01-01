@@ -310,7 +310,7 @@ class Display(object):
     def format_shader_line(line):
         if line.get('note'):
             name = os.path.splitext(line['name'])[0]
-            return '{:<20.20} {:<20.20}{:<5} \n'.format(name, line['note'], line['shad_type'])
+            return '{:<22.22} {:<19.19}{:<4} \n'.format(name, line['note'], line['shad_type'])
         return '{:<40} {:<5} \n'.format(line['name'][0:30], line['shad_type'])
 
     def _load_shader_bank(self):

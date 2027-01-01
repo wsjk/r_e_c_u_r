@@ -245,29 +245,26 @@ class PluginsMenu(Menu):
 class ShadersMenu(Menu):
     SHADER_TYPES = ('.frag', '.shader', '.glsl', '.glslf', '.fsh')
     CATEGORIES_JSON = 'shader_categories.json'
+    INDENT = '  '
     UNSORTED = 'Not sorted'
     ALL_FOLDERS = 'All by folder'
 
     def __init__(self, data, message_handler, menu_height):
         Menu.__init__(self, data, message_handler, menu_height)
         self.categories = self.data._read_json(self.CATEGORIES_JSON)
+        self.open_folders = [category['name'] for category in self.categories if category.get('open')]
 
     def generate_raw_shaders_list(self):
         ######## lists the shaders by what they do, then the ones in no category, then the real folders ########
         self.menu_list = []
         found = self._find_shaders()
-        sorted_names = set()
         for category in self.categories:
-            shaders = []
-            for entry, note in category['shaders'].items():
-                sorted_names.add(os.path.basename(entry))
-                path = self._find_path(found, entry)
-                if path:
-                    shaders.append((path, note))
-            self._add_category(category['name'], shaders)
+            self._add_category(category, found, 0)
 
+        sorted_names = self._names_in(self.categories)
         unsorted = [(path, '') for path in found if os.path.basename(path) not in sorted_names]
-        self._add_category(self.UNSORTED, unsorted)
+        if unsorted and self._add_folder_line(self.UNSORTED, 0):
+            self._add_shader_lines(unsorted, 1)
 
         if self._add_folder_line(self.ALL_FOLDERS, 0):
             for path in self.data.PATHS_TO_SHADERS:
@@ -294,18 +291,35 @@ class ShadersMenu(Menu):
     def _is_shader(self, file_name):
         return file_name[0] != '.' and os.path.splitext(file_name)[1].lower() in self.SHADER_TYPES
 
-    def _add_category(self, name, shaders):
-        if shaders and self._add_folder_line(name, 0):
-            for path, note in sorted(shaders, key=lambda shader: (os.path.basename(shader[0]).lower(), shader[0])):
-                self._add_shader_line(path, 1, note)
+    def _names_in(self, categories):
+        ######## the file names in these categories and the ones inside them ########
+        names = set()
+        for category in categories:
+            names.update(os.path.basename(entry) for entry in category.get('shaders', {}))
+            names |= self._names_in(category.get('folders', []))
+        return names
+
+    def _add_category(self, category, found, level):
+        ######## a category with no shader on this pi, here or further inside, is not listed ########
+        present = set(os.path.basename(path) for path in found)
+        if not present & self._names_in([category]) or not self._add_folder_line(category['name'], level):
+            return
+        for folder in category.get('folders', []):
+            self._add_category(folder, found, level + 1)
+        shaders = [(self._find_path(found, entry), note) for entry, note in category.get('shaders', {}).items()]
+        self._add_shader_lines([(path, note) for path, note in shaders if path], level + 1)
+
+    def _add_shader_lines(self, shaders, level):
+        for path, note in sorted(shaders, key=lambda shader: (os.path.basename(shader[0]).lower(), shader[0])):
+            self._add_shader_line(path, level, note)
 
     def _add_folder_line(self, name, level):
         is_open, char = self._check_folder_state(name)
-        self.menu_list.append(dict(name='{}{}{}'.format(' ' * 4 * level, name, char), is_shader=False))
+        self.menu_list.append(dict(name='{}{}{}'.format(self.INDENT * level, name, char), is_shader=False))
         return is_open
 
     def _add_shader_line(self, path, level, note=''):
-        name = '{}{}'.format(' ' * 4 * level, os.path.basename(path))
+        name = '{}{}'.format(self.INDENT * level, os.path.basename(path))
         self.menu_list.append(dict(name=name, is_shader=True, path=path, note=note))
 
     def _add_folder_to_shaders_list(self, current_path, current_level):

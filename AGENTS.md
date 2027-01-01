@@ -58,9 +58,11 @@ makes sense, and update `DEFAULT_CONTROLS.txt`. `dotfiles/generate-list-actions.
 **Add a setting.** Add it to `json_objects/settings_default.json` with `options`, `value` and `action` (an `Actions` method name or
 null). An existing `settings.json` won't have it, so read it with a default.
 
-**Add a shader.** Put the file in `Shaders/<number of inputs>-input/`, then add it with a description of at most 19 characters to a category in
+**Add a shader.** Put the file in `Shaders/<number of inputs>-input/`, then add it with a description of at most 18 characters to a category in
 `json_objects/shader_categories.json`. The files stay where they are, because saved shader banks use their paths. A shader that is in no category
 is listed under `Not sorted`. Use `folder/file.frag` when two folders have a file with the same name.
+A category can hold `shaders`, `folders` (more categories) or both, and `"open": true` starts it open. Give each category its own name: folders open
+and close by name.
 
 **Move a shader param from a plugin.** What is sent is the knob value, then the mean of the modulation slots in use, then `Shaders.param_push`
 on top. The four slots belong to the LFOs and to MIDI/OSC modulation, so a new source should use `push_param_layer`, as `SoundReactPlugin` does,

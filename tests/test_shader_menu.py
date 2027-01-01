@@ -21,6 +21,13 @@ with open(os.path.join(REPO, 'json_objects', ShadersMenu.CATEGORIES_JSON)) as ca
     CATEGORIES = json.load(categories_file)
 
 
+def every_category(categories):
+    for category in categories:
+        yield category
+        for inner in every_category(category.get('folders', [])):
+            yield inner
+
+
 class TestShaderMenu(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.mkdtemp()
@@ -47,21 +54,32 @@ class TestShaderMenu(unittest.TestCase):
         self.shaders.shaders_menu.selected_list_index = rows[number]
         return self.shaders.enter_on_shaders_selection()
 
-    def test_starts_with_closed_folders_in_the_order_of_the_file(self):
+    def test_starts_with_the_inputs_and_the_effects_open(self):
         rows = self.rows()
-        self.assertEqual(rows[0], 'Color|')
-        self.assertEqual(rows[-1], 'All by folder|')
-        names = [c['name'] + '|' for c in CATEGORIES]
-        self.assertEqual(rows[:-1], [name for name in names if name in rows])
+        self.assertEqual(rows[:3], ['No video (patterns)|', 'One video (effects)/', '  Color|'])
+        self.assertEqual(rows[-2:], ['Two videos (mix + key)|', 'All by folder|'])
+
+    def test_folders_inside_folders(self):
+        self.add_file('squareTunnel.frag')
+        self.add_file('tunnel.frag')
+        self.enter('Tunnel + spiral|')
+        self.enter('Square tunnels|')
+        rows = self.rows()
+        start = rows.index('  Tunnel + spiral/')
+        self.assertEqual(rows[start + 1], '    Square tunnels/')
+        self.assertIn('      squareTunnel.frag', rows)
+        self.assertIn('    Round + spiral|', rows)
+        self.enter('Tunnel + spiral/')
+        self.assertNotIn('    Square tunnels/', self.rows())
 
     def test_every_shader_of_the_repo_has_a_category(self):
         self.assertNotIn('Not sorted|', self.rows())
 
     def test_a_category_with_no_shader_on_this_pi_is_hidden(self):
-        self.assertNotIn('No effect|', self.rows())
+        self.assertNotIn('  No effect|', self.rows())
         self.add_file('fx/noEffect01.frag')
         self.shaders.shaders_menu_list = self.shaders.generate_shaders_list()
-        self.assertIn('No effect|', self.rows())
+        self.assertIn('  No effect|', self.rows())
 
     def test_shaders_in_any_folder_are_sorted_by_what_they_do(self):
         path = self.add_file('deep/fx/thermal.frag')
@@ -74,12 +92,12 @@ class TestShaderMenu(unittest.TestCase):
         self.add_file('notes.txt')
         self.enter('Not sorted|')
         rows = self.rows()
-        self.assertEqual(rows[rows.index('Not sorted/') + 1:], ['    mine.frag', 'All by folder|'])
+        self.assertEqual(rows[rows.index('Not sorted/') + 1:], ['  mine.frag', 'All by folder|'])
 
     def test_the_real_folders_are_still_there(self):
         self.enter('All by folder|')
         self.enter('1-input|')
-        self.assertIn('        mirror.frag', self.rows())
+        self.assertIn('    mirror.frag', self.rows())
 
     def test_shaders_with_the_same_name_load_and_map_their_own_file(self):
         self.enter('Light + blur|')
@@ -100,15 +118,23 @@ class TestShaderMenu(unittest.TestCase):
         self.assertEqual(data.shader_bank_data[0][0]['path'], '/x/a.frag')
 
     def test_categories_fit_the_screen_and_list_a_shader_once(self):
-        entries = [entry for c in CATEGORIES for entry in c['shaders']]
+        categories = list(every_category(CATEGORIES))
+        names = [c['name'] for c in categories]
+        self.assertEqual(len(names), len(set(names)))  # a folder is open or closed by its name
+        entries = [entry for c in categories for entry in c.get('shaders', {})]
         self.assertEqual(len(entries), len(set(entries)))
-        for category in CATEGORIES:
-            self.assertLessEqual(len(category['name']), 29)
-            for entry, note in category['shaders'].items():
-                name = os.path.splitext(os.path.basename(entry))[0]
-                self.assertTrue(len(name) <= 16 and 0 < len(note) <= 19, (name, note))
-                line = Display.format_shader_line(dict(name='    ' + name + '.frag', note=note, shad_type='2in'))
-                self.assertEqual(line, '    {:<16} {:<20}{:<5} \n'.format(name, note, '2in'))
+        menu = self.shaders.shaders_menu
+        for path in entries:
+            if not menu._find_path(menu._find_shaders(), path):
+                self.add_file(path)
+        menu.open_folders = names
+        lines = [line for line in self.shaders.generate_shaders_list() if line['is_shader']]
+        self.assertEqual(len(lines), len(entries))
+        for line in lines:
+            text = Display.format_shader_line(line)
+            self.assertTrue(text.startswith(os.path.splitext(line['name'])[0] + ' '), text)
+            self.assertTrue(line['note'] and ' {} '.format(line['note']) in text, text)
+            self.assertEqual(len(text), 48)
 
     def test_a_line_without_a_note_shows_the_file_name(self):
         line = Display.format_shader_line(dict(name='    mine.frag', note='', shad_type='1in'))
