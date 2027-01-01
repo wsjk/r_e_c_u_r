@@ -163,13 +163,13 @@ class Shaders(object):
 
     def increase_this_param(self, amount_change):
         param = self.focused_param
-        current_amount = self.selected_param_list[self.data.shader_layer][param]
+        current_amount = self.get_knob_value(self.data.shader_layer, param)
         amount = self.get_new_param_amount(current_amount, amount_change)
         self.set_param_to_amount(param, amount)
 
     def decrease_this_param(self, amount_change):
         param = self.focused_param
-        current_amount = self.selected_param_list[self.data.shader_layer][param]
+        current_amount = self.get_knob_value(self.data.shader_layer, param)
         amount = self.get_new_param_amount(current_amount, -amount_change)
         self.set_param_to_amount(param, amount)
 
@@ -223,8 +223,14 @@ class Shaders(object):
 
         self.set_param_layer_to_amount(param, layer, amount)
 
+    def is_speed_knob(self, param):
+        return param == 3 and self.data.settings['shader']['X3_AS_SPEED']['value'] == 'enabled'
+
+    def get_knob_value(self, layer, param):
+        return self.selected_speed_list[layer] if self.is_speed_knob(param) else self.selected_param_list[layer][param]
+
     def set_param_layer_to_amount(self, param, layer, amount):
-        if self.data.settings['shader']['X3_AS_SPEED']['value'] == 'enabled' and param == 3:
+        if self.is_speed_knob(param):
             self.set_speed_layer_to_amount(layer, amount)  # layer_offset=layer-self.data.shader_layer)
         else:
             self.selected_param_list[layer][param] = amount

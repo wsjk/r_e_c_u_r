@@ -136,6 +136,26 @@ class TestShaderMenu(unittest.TestCase):
             self.assertIsNone(re.search(r'\b(input|output)\b', code), path)  # reserved words in GLSL
             self.assertIsNone(re.search(r'^\s*uniform[^;]*$', code, re.M), path)
 
+    def test_keys_step_the_speed_when_the_fourth_param_is_the_speed(self):
+        self.data.settings['shader']['X3_AS_SPEED']['value'] = 'enabled'
+        self.shaders.focused_param = 3
+        self.assertEqual(self.shaders.get_knob_value(0, 3), 0.75)
+        speeds = []
+        for step in (self.shaders.increase_this_param, self.shaders.increase_this_param, self.shaders.decrease_this_param):
+            step(0.1)
+            speeds.append(round(self.shaders.get_knob_value(0, 3), 2))
+        self.assertEqual(speeds, [0.85, 0.95, 0.85])
+        self.assertEqual(round(self.shaders.selected_speed_list[0], 2), 0.85)
+        self.assertEqual(self.shaders.selected_param_list[0], [0.0] * 4)
+
+    def test_keys_step_the_fourth_param_when_it_is_not_the_speed(self):
+        self.data.settings['shader']['X3_AS_SPEED']['value'] = 'disabled'
+        self.shaders.focused_param = 3
+        self.shaders.increase_this_param(0.1)
+        self.shaders.increase_this_param(0.1)
+        self.assertEqual(round(self.shaders.get_knob_value(0, 3), 2), 0.2)
+        self.assertEqual(self.shaders.selected_speed_list[0], 0.75)
+
     def test_mapping_keeps_the_path_it_is_given(self):
         data = Data.__new__(Data)
         data.shader_layer = 0
