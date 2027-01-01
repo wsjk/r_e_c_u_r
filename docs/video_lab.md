@@ -262,7 +262,7 @@ A **shader** is a GLSL program that generates or processes video in real time on
 
 Start a clip and open the `SHADERS` page.
 
-1. **PRESS** `<` or `>` to move the selection. Open the folder `1-input` with `■` and select `kaleidoscope.frag`.
+1. **PRESS** `<` or `>` to move the selection and `■` to open or close a folder. Open `One video (effects)`, `Mirror + kaleidoscope`, `Kaleidoscopes` and select `kaleidoscope`.
 2. **PRESS** `■` to load the shader.
 3. **HOLD** `FN` and **PRESS** `6` to turn shader processing on or off. **CHECK** for `▶` in the header line.
 
@@ -278,13 +278,22 @@ A shader has up to four parameters, `x0` to `x3`. The header line shows their va
 3. **PRESS** `]` for the next parameter or `[` for the previous one.
 4. **PRESS** `■` to leave `SHADER_PARAM` mode.
 
+**HOLD** `FN` and **PRESS** `<` or `>` to change how far one press moves a parameter, from 0.01 to 0.4.
+
+> ⭐ **SHADER SPEED**
+> With `X3_AS_SPEED` enabled in `SETTINGS`, `shader`, `x3` is the speed of the shader: `75` is normal, `99` is double, `50` is frozen, and below that it runs backward.
+
 ### Shader types
+
+Shaders are grouped by the number of videos they use, then by effect. Each has a short description.
 
 | folder | type |
 | --- | --- |
-| `0-input` | generators: create video without a source |
-| `1-input` | processors: transform one source |
-| `2-input` | mixers: combine two sources |
+| `No video (patterns)` | generators: create video without a source |
+| `One video (effects)` | processors: transform one source |
+| `Two videos (mix + key)` | mixers: combine two sources |
+| `Not sorted` | your own shaders that have no group yet. Hidden when empty |
+| `All by folder` | every shader, in the folders they are stored in |
 
 ### Shader banks
 
@@ -310,7 +319,7 @@ A shader bank holds ten shaders for direct access from the number keys.
 > Three layers, `0` to `2`, are processed in series. Each has its own shader bank. **HOLD** `FN` and **PRESS** `1` for the next layer or `0` for the previous one. The first number in the header line is the current layer.
 
 > ⭐ **FREEZE A SHADER**
-> On the `SHDR_BNK` page, `FN` + `■` sets the speed of a time-based shader to 0. Press it again to resume.
+> On the `SHDR_BNK` page, `FN` + `■` freezes a time-based shader. Press it again to return to normal speed.
 
 > ❗ **RANDOM MIX USES LAYER 0**
 > While random mix runs, use layers 1 and 2 for your own shaders.
@@ -334,7 +343,7 @@ A shader bank holds ten shaders for direct access from the number keys.
 2. **PRESS** `8` to turn feedback on or off. **CHECK** for `FDBCK` in the bottom line.
 
 > ⭐ **USE A 2-INPUT SHADER**
-> Feedback needs a mixer shader to combine the source with the previous output. Load `luma_key.frag` from `2-input` and adjust `x0`.
+> Feedback needs a mixer shader to combine the source with the previous output. Load `luma_key` from `Two videos (mix + key)`, `Key` and adjust `x0`.
 
 ### Strobe
 
@@ -595,7 +604,7 @@ The web remote controls r_e_c_u_r from a browser on a phone, tablet or computer.
 | --- | --- |
 | `USE_SHADER` | enables the shader and plugin pages |
 | `SHADER_PARAM` | the parameter change per key press, 0.01 to 0.4 |
-| `X3_AS_SPEED` | uses parameter `x3` to control the shader speed |
+| `X3_AS_SPEED` | uses parameter `x3` to control the shader speed: 75 is normal, 50 is frozen |
 
 ### `detour`
 
@@ -729,6 +738,7 @@ In read-only mode the SD card is locked, so a power loss is much less likely to 
 | `[` `]` on `LFOMODU` | select LFO target |
 | `■` on `LFOMODU` | next waveform |
 | `■` on `SHADERS` | assign shader to the shader bank |
+| `<` `>` on `SHDR_BNK` | decrease, increase the step of a parameter |
 | `■` on `SHDR_BNK` | freeze or resume the shader |
 | `■` on `QUIKSHDR` | store preset |
 | `→` | select the other player. On `FRAMES`: loop recording |

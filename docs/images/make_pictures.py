@@ -51,16 +51,16 @@ use luma key            yes
 use chroma key          yes
 use add                 yes"""
 SHADERS = """0»▄▶:1  kaleidoscope.fra x0:30x1:00x2:00x3:00
-    displace.frag                        -
-    fade.frag                            1in
-    gray_divisions.frag                  1in
-    hsv_control.frag                     1in
-    hsv_control_fine.frag                1in
-    invert_effect.frag                   1in
-    kaleidoscope.frag                    1in
-    mirror.frag                          1in
-    rotate.frag                          1in
-    rotate_fine.frag                     1in"""
+No video (patterns)|
+One video (effects)/
+  Color|
+  Light + blur|
+  Mirror + kaleidoscope/
+    Mirrors|
+    Kaleidoscopes/
+      kaleidoscope       kaleidoscope       1in
+    Triangles + tiles|
+  Tunnel + spiral|"""
 SHADER_BANK = """  0 »▄ name        type  x0:30x1:00x2:00x3:00
   0    kaleidoscope      -
   1    mirror            -
@@ -101,13 +101,13 @@ PICTURES = {
     'slots': ('EDITING', SLOTS, 2, '■ : move   [ : replace   ] : clear', '#f27437', {'<': 1, '>': 1, '■': 2, '[': 3, ']': 4}),
     'loop': ('SAMPLER', LOOP, 0, 'CONTROL: PLAYER', '#ea4c74', {'<': 1, '>': 1, '[': 2, ']': 3, 'fn': 4}),
     'camera': ('SAMPLER', SAMPLER, 0, 'CONTROL: PLAYER', '#d9480f', {'⦿': 1, 'fn': 2}),
-    'feedback': ('SHADERS', SHADERS, 6, 'CONTROL: NAV_SHADERS     FDBCK', '#b8860b', {'fn': 1, '8': 2}),
+    'feedback': ('SHADERS', SHADERS, 7, 'CONTROL: NAV_SHADERS     FDBCK', '#b8860b', {'fn': 1, '8': 2}),
     'presets': ('QUIKSHDR', PRESETS, None, "CONTROL: ['NAV_QKSH', 'PLAY_SHADER']", '#5b5bd6',
                 {'<': 1, '>': 1, 'fn': 2, '■': 2, '0': 3, '1': 3, '2': 3, '3': 3, '4': 3, '5': 3, '6': 3, '7': 3}),
     'frames': ('FRAMES', FRAMES, None, 'CONTROL: NAV_DETOUR', '#c2255c', {'fn': 1, '7': 1, '→': 2, '■': 3}),
     'speed': ('SAMPLER', SAMPLER, 0, 'changing rate to 1.25', '#3fa7dc', {'fn': 1, '<': 2, '>': 3}),
     'random_mix': ('RND_MIX', RANDOM, 2, 'CONTROL: NAV_RMIX', '#9b59f0', {'<': 1, '>': 1, '■': 2}),
-    'shaders': ('SHADERS', SHADERS, 6, 'CONTROL: NAV_SHADERS', '#0c938b', {'<': 1, '>': 1, '■': 2, 'fn': 3, '6': 3}),
+    'shaders': ('SHADERS', SHADERS, 7, 'CONTROL: NAV_SHADERS', '#0c938b', {'<': 1, '>': 1, '■': 2, 'fn': 3, '6': 3}),
     'shader_bank': ('SHDR_BNK', SHADER_BANK, 0, 'CONTROL: PLAY_SHADER', '#0c938b',
                     {'0': 1, '1': 1, '2': 1, '3': 1, '■': 2, '[': 3, ']': 3, '<': 4, '>': 4}),
     'lfo': ('LFOMODU', LFO, None, 'CONTROL: NAV_LFO', '#3fae6a', {'fn': 1, '[': 2, '■': 3}),
