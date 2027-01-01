@@ -6,7 +6,7 @@ precision mediump float;
 #endif
 
 uniform float ftime;
-uniform vec4 fparams
+uniform vec4 fparams;
 uniform float u_x0;
 uniform float u_x1;
 

@@ -28,5 +28,8 @@
   "displace2in.frag": 0.75,
   "bSides2.frag": 0.75,
   "reltun.frag": 0.75,
-  "zoom_clouds.frag": 0.75
+  "zoom_clouds.frag": 0.75,
+  "rgbGlitch.frag": 0.5,
+  "squareTunnelSel.frag": 0.75,
+  "star.frag": 0.75
 }

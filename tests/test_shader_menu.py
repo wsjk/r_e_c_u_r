@@ -1,6 +1,7 @@
 """Checks for the shader page. Needs no Pi. Run with: python3 -m unittest discover tests"""
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -127,6 +128,13 @@ class TestShaderMenu(unittest.TestCase):
         known = set(os.path.basename(e) for c in every_category(CATEGORIES) for e in c.get('shaders', {}))
         self.assertEqual(set(SCALES) - known, set())
         self.assertTrue(all(0.25 <= scale <= 1 for scale in SCALES.values()))
+
+    def test_bundled_shaders_have_no_mistakes_that_stop_them_loading(self):
+        for path in self.shaders.shaders_menu._find_shaders():
+            with open(path, errors='ignore') as shader:
+                code = re.sub(r'//.*', '', shader.read())
+            self.assertIsNone(re.search(r'\b(input|output)\b', code), path)  # reserved words in GLSL
+            self.assertIsNone(re.search(r'^\s*uniform[^;]*$', code, re.M), path)
 
     def test_mapping_keeps_the_path_it_is_given(self):
         data = Data.__new__(Data)
