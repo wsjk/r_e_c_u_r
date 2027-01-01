@@ -6,7 +6,7 @@
 	    "NAV_MANI": ["set_variable_A"],
 	    "NAV_LPRC": ["set_automation_speed"],
 	    "NAV_LFO": ["set_lfo_modulation_0_level"],
-            "NAV_SND": ["sound_set_config_energy_gain"]
+            "NAV_SND": ["sound_set_config_selected_gain"]
     },
     "control_change 1": {
             "DEFAULT": ["set_the_shader_param_1_layer_offset_0_continuous","set_shader_speed_layer_0_amount"],
@@ -14,7 +14,7 @@
 	    "NAV_WJMX": ["wj_set_position_N:y"],
 	    "NAV_MANI": ["f:sin(x*pi):|set_variable_SIN"],
 	    "NAV_LFO": ["set_lfo_modulation_1_level"],
-	    "NAV_SND": ["sound_set_config_energy_threshold"]
+	    "NAV_SND": ["sound_set_config_selected_threshold"]
     },
     "control_change 2": {
             "DEFAULT": ["set_the_shader_param_2_layer_offset_0_continuous","set_shader_speed_layer_1_amount"],
@@ -31,22 +31,22 @@
             "DEFAULT": ["set_the_shader_param_0_layer_offset_1_continuous","set_param_0_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_mix","wj_set_current_modulation_slot_0_level"],
 	    "NAV_LFO": ["set_lfo_speed"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_0_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_0_level"]
     },
     "control_change 5": {
             "DEFAULT": ["set_the_shader_param_1_layer_offset_1_continuous","set_param_1_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:h","wj_set_current_modulation_slot_1_level"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_1_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_1_level"]
     },
     "control_change 6": {
             "DEFAULT": ["set_the_shader_param_2_layer_offset_1_continuous","set_param_2_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:s","wj_set_current_modulation_slot_2_level"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_2_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_2_level"]
     },
     "control_change 7": {
             "DEFAULT": ["set_the_shader_param_3_layer_offset_1_continuous","set_param_3_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:v","wj_set_current_modulation_slot_3_level"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_3_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_3_level"]
     },
     "control_change 120": {
             "DEFAULT": ["set_the_shader_param_0_layer_offset_0_continuous","set_strobe_amount_continuous"],
@@ -55,7 +55,7 @@
 	    "NAV_MANI": ["set_variable_A"],
 	    "NAV_LPRC": ["set_automation_speed"],
 	    "NAV_LFO": ["set_lfo_modulation_0_level"],
-            "NAV_SND": ["sound_set_config_energy_gain"]
+            "NAV_SND": ["sound_set_config_selected_gain"]
     },
     "control_change 121": {
             "DEFAULT": ["set_the_shader_param_1_layer_offset_0_continuous","set_shader_speed_layer_0_amount"],
@@ -63,7 +63,7 @@
 	    "NAV_WJMX": ["wj_set_position_N:y"],
 	    "NAV_MANI": ["f:sin(x*pi):|set_variable_SIN"],
 	    "NAV_LFO": ["set_lfo_modulation_1_level"],
-	    "NAV_SND": ["sound_set_config_energy_threshold"]
+	    "NAV_SND": ["sound_set_config_selected_threshold"]
     },
     "control_change 122": {
             "DEFAULT": ["set_the_shader_param_2_layer_offset_0_continuous","set_shader_speed_layer_1_amount"],
@@ -80,22 +80,22 @@
             "DEFAULT": ["set_the_shader_param_0_layer_offset_1_continuous","set_param_0_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_mix","wj_set_current_modulation_slot_0_level"],
 	    "NAV_LFO": ["set_lfo_speed"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_0_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_0_level"]
     },
     "control_change 125": {
             "DEFAULT": ["set_the_shader_param_1_layer_offset_1_continuous","set_param_1_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:h","wj_set_current_modulation_slot_1_level"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_1_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_1_level"]
     },
     "control_change 126": {
             "DEFAULT": ["set_the_shader_param_2_layer_offset_1_continuous","set_param_2_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:s","wj_set_current_modulation_slot_2_level"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_2_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_2_level"]
     },
     "control_change 127": {
             "DEFAULT": ["set_the_shader_param_3_layer_offset_1_continuous","set_param_3_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:v","wj_set_current_modulation_slot_3_level"],
-	    "NAV_SND": ["sound_set_modulation_energy_slot_3_level"]
+	    "NAV_SND": ["sound_set_modulation_selected_slot_3_level"]
     },
     "control_change 8": {
             "DEFAULT": ["set_the_shader_param_0_layer_offset_2_continuous"]

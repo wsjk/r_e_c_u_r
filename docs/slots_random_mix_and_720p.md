@@ -4,6 +4,7 @@
 - [Clip speed](#clip-speed)
 - [Random mix](#random-mix)
 - [LFOs](#lfos)
+- [Sound](#sound)
 - [See which clips are 720p](#see-which-clips-are-720p)
 - [Convert clips to 720p](#convert-clips-to-720p)
 - [Video player backends](#video-player-backends)
@@ -86,6 +87,10 @@ These shaders fade with any c_o_n_j_u_r. Point an LFO at `x0`:
 The detour mix only shows in detour mode. The MIDI and OSC control for `set_lfo_speed` sets all four speeds; map `set_lfo_0_speed` to `set_lfo_3_speed` to set them apart.
 
 The parameter swings around its own value, so set it near the middle for the full range. At 0 it reaches only halfway up and rests at 0 for half of each wave. It returns to its own value when the LFOs stop.
+
+## Sound
+
+`SoundReactPlugin` moves shader parameters with the bass, mids and highs from a USB microphone. Its settings are on the `SOUNDMOD` page, and its keys are like those of the LFOs: see [the user guide](video_lab.md#audio-reactive-modulation-soundreactplugin).
 
 ## See which clips are 720p
 

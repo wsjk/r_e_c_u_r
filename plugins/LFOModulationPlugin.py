@@ -209,9 +209,7 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
                 self.release_param(lfo)
 
     def get_targets(self, lfo):
-        levels = self.pc.shaders.modulation_level
-        targets = [(layer, param) for layer in range(3) for param in range(4) if levels[layer][param][lfo] != 0]
-        return targets + ([self.other_target[lfo]] if self.other_target[lfo] is not None else [])
+        return self.pc.shaders.get_slot_targets(lfo) + ([self.other_target[lfo]] if self.other_target[lfo] is not None else [])
 
     def get_target_label(self, lfo):
         targets = self.get_targets(lfo)
@@ -230,13 +228,10 @@ class LFOModulationPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin, Automati
     def set_target(self, lfo, target):
         self.release_param(lfo)
         self.other_target[lfo] = None
-        for layer, param in self.get_targets(lfo):
-            self.pc.shaders.set_param_layer_slot_modulation_level(param, layer, lfo, 0.0)
-        if target in self.OTHER_TARGETS:
+        is_other = target in self.OTHER_TARGETS
+        self.pc.shaders.set_slot_target(lfo, None if is_other else target, self.DEPTH)
+        if is_other:
             self.other_target[lfo] = target
-        elif target is not None:
-            layer, param = target
-            self.pc.shaders.set_param_layer_slot_modulation_level(param, layer, lfo, self.DEPTH)
         self.pc.data.save_settings()
         self.save_presets()
 

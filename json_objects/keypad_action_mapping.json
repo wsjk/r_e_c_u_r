@@ -14,7 +14,8 @@
 		"NAV_WJMX": ["wj_select_previous_command"],
 		"NAV_MOD": ["previous_shader_layer"],
 		"NAV_QKSH": ["select_previous_preset","switch_to_previous_preset"],
-		"NAV_LFO": ["select_previous_lfo", "decrease_lfo_speed"]
+		"NAV_LFO": ["select_previous_lfo", "decrease_lfo_speed"],
+		"NAV_SND": ["select_previous_sound_source", "decrease_sound_gain"]
 	},
 	"b": {
 		"NAV_SLOTS": ["move_slot_selection_down"],
@@ -31,7 +32,8 @@
 		"NAV_WJMX": ["wj_select_next_command"],
 		"NAV_MOD": ["next_shader_layer"],
 		"NAV_QKSH": ["select_next_preset","switch_to_next_preset"],
-		"NAV_LFO": ["select_next_lfo", "increase_lfo_speed"]
+		"NAV_LFO": ["select_next_lfo", "increase_lfo_speed"],
+		"NAV_SND": ["select_next_sound_source", "increase_sound_gain"]
 	},
 	"c": {
 		"NAV_SLOTS": ["toggle_hold_selected_slot"],
@@ -62,6 +64,7 @@
         "PLAY_SHADER": ["decrease_param_focus"],
         "NAV_DETOUR": ["decrease_mix_shader"],
 		"NAV_LFO": ["decrease_selected_lfo_level", "select_previous_lfo_target"],
+		"NAV_SND": ["decrease_sound_level", "select_previous_sound_target"],
 		"NAV_WJMX": ["wj_select_previous_argument"],
 		"NAV_MOD": ["select_previous_shader_modulation_slot"]
 	},
@@ -72,6 +75,7 @@
         "PLAY_SHADER": ["increase_param_focus"],
         "NAV_DETOUR": ["increase_mix_shader"],
 		"NAV_LFO": ["increase_selected_lfo_level", "select_next_lfo_target"],
+		"NAV_SND": ["increase_sound_level", "select_next_sound_target"],
 		"NAV_WJMX": ["wj_select_next_argument"],
         "NAV_QKSH": ["clear_current_preset"],
 		"NAV_MOD": ["select_next_shader_modulation_slot"]
@@ -150,7 +154,7 @@
 	    "NAV_MANI": ["set_variable_A"],
 	    "NAV_LPRC": ["set_automation_speed"],
 	    "NAV_LFO": ["set_lfo_modulation_0_level"],
-        "NAV_SND": ["sound_set_config_energy_gain"]
+        "NAV_SND": ["sound_set_config_selected_gain"]
     },
     "y_m": {
         "DEFAULT": ["set_the_shader_param_1_layer_offset_0_continuous","set_shader_speed_layer_0_amount"],
@@ -158,7 +162,7 @@
 	    "NAV_WJMX": ["wj_set_position_N:y"],
 	    "NAV_MANI": ["f:sin(x*pi):|set_variable_SIN"],
 	    "NAV_LFO": ["set_lfo_modulation_1_level"],
-	    "NAV_SND": ["sound_set_config_energy_threshold"]
+	    "NAV_SND": ["sound_set_config_selected_threshold"]
     }
 
 }

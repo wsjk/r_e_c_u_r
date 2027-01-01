@@ -272,6 +272,18 @@ class Shaders(object):
         self.modulation_level[layer][param][slot] = level
         self.update_param_layer(param, layer)
 
+    def get_slot_targets(self, slot):
+        # the (layer, param) pairs that a modulation slot moves
+        return [(layer, param) for layer in range(3) for param in range(4) if self.modulation_level[layer][param][slot] != 0]
+
+    def set_slot_target(self, slot, target, level):
+        # makes the slot move only this (layer, param), or nothing if it is None
+        for layer, param in self.get_slot_targets(slot):
+            self.set_param_layer_slot_modulation_level(param, layer, slot, 0.0)
+        if target is not None:
+            layer, param = target
+            self.set_param_layer_slot_modulation_level(param, layer, slot, level)
+
     def update_param_layer(self, param, layer):
         # merge all applicable layers
 

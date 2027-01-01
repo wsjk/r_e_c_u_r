@@ -448,10 +448,26 @@ Stores and recalls the complete shader state in 8 presets, on the `QUIKSHDR` pag
 
 ### Audio-reactive modulation: SoundReactPlugin
 
-Converts the level of an audio input into a modulation signal. It needs a USB audio interface and a MIDI controller. On the `SOUNDMOD` page, `■` turns it on or off.
+Bass, mids and highs each move their own shader parameter. It needs a USB microphone or audio interface: the Raspberry Pi has no audio input.
 
-> ⭐ **ASSIGN THE MODULATION**
-> In `SETTINGS`, `shader`, set `USE_SHADER_MOD` to `enabled`. On the `SHDR_MOD` page, select the shader layer with `<` `>` and the modulation slot, `A` to `D`, with `[` `]`. Audio level uses slot `C` by default. Hold `FN` and move MIDI slider 5 to set the modulation depth of `x0`. Sliders 6, 7 and 8 set `x1`, `x2` and `x3`.
+1. Connect the microphone and turn on a shader from [Part 8](#part-8--shaders).
+2. Open the `SOUNDMOD` page. **CHECK** that it shows `mic: on`.
+3. **PRESS** `■`. If no target is set, bass takes `x0`, mids `x1` and highs `x2` of the current shader layer.
+
+| keys | function |
+| --- | --- |
+| `■` | start or stop. Starting also looks for a microphone connected since |
+| `<` or `>` | select bass, mids, highs or all (the overall level) |
+| `[` or `]` | decrease or increase the depth |
+| `FN` + `<` or `>` | decrease or increase the gain |
+| `FN` + `[` or `]` | select the target |
+
+Sound pushes a parameter up from its own value, so set that low for the full range. The loudest sound of the last few seconds counts as full level, so the input adapts to quiet and loud rooms. `all` is off until its depth is increased.
+
+> ⭐ **LFOS AND SOUND TOGETHER**
+> LFOs 1, 2 and 3 share their targets with bass, mids and highs, and LFO 0 with `all`. Use LFO 0 alongside the three bands. The page shows `LFO 1 moves it too` where both are on.
+
+With a MIDI controller or OSC, the first two shader parameter controls set the gain and the threshold of the selected band, and the next four send it to modulation slots `A` to `D`.
 
 ### Plugin list
 
