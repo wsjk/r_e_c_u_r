@@ -123,7 +123,7 @@ class SlotTest(unittest.TestCase):
         self.press(ENTER)
 
     def test_moving_a_clip_keeps_its_trim_and_is_saved(self):
-        self.data.update_slot_start_to_this_time(0, 2.5)
+        self.data.update_slot_start_to_this_time(0, 0, 2.5)
         self.start_editing()
         self.press(ENTER, DOWN, DOWN, ENTER)
         self.assertEqual(self.names(), ['two.mp4', 'three.mp4', 'one.mp4', '', ''])
@@ -183,6 +183,51 @@ class SlotTest(unittest.TestCase):
     def test_consecutive_loading_with_gaps(self):
         following = self.data.get_next_loaded_slot
         self.assertEqual([following(0, [0, 2]), following(2, [0, 2]), following(5, [5, 6]), following(6, [5, 6])], [2, 0, 6, 5])
+
+    def load_order(self, number):
+        return [self.data.get_next_context()['bankslot_number'] for i in range(number)]
+
+    def fill_three_banks(self):
+        # bank 1 is empty, and has to be skipped
+        self.data.bank_data += [self.data.create_empty_bank(), self.data.create_empty_bank()]
+        for slot in (3, 5):
+            self.data.bank_data[2][slot] = dict(self.data.bank_data[0][0])
+
+    def test_next_clip_comes_from_the_bank_on_the_screen(self):
+        self.fill_three_banks()
+        self.assertEqual(self.load_order(4), ['0-0', '0-1', '0-2', '0-0'])
+        self.data.bank_number = 2
+        self.assertEqual(self.load_order(4), ['0-1', '2-3', '2-5', '2-3'])
+
+    def test_next_clip_can_come_from_all_banks(self):
+        self.fill_three_banks()
+        self.data.settings['sampler']['LOAD_NEXT_FROM']['value'] = 'all banks'
+        everything = ['0-0', '0-1', '0-2', '2-3', '2-5']
+        self.assertEqual(self.load_order(6), everything + ['0-0'])
+        self.data.bank_number = 1  # only looking at another bank, also an empty one, changes nothing
+        self.assertEqual(self.load_order(5), everything[1:] + ['0-0'])
+        self.assertEqual(self.data.bank_number, 1)
+        self.data.settings['sampler']['LOAD_NEXT']['value'] = 'random'
+        self.assertEqual(set(self.load_order(300)), set(everything))
+
+    def test_trim_and_speed_keys_change_the_playing_clip_also_from_another_bank(self):
+        self.fill_three_banks()
+        self.driver.current_player = types.SimpleNamespace(bankslot_number='2-3', get_position=lambda: 4, change_rate=lambda amount: 1.25)
+        self.driver.reload_next_player = mock.MagicMock()
+        self.actions.set_playing_sample_start_to_current_duration()
+        self.assertEqual(self.data.next_bankslot, '2-3')  # the trimmed clip is lined up again
+        self.actions.set_playing_sample_end_to_current_duration()
+        self.actions.increase_speed()
+        clip = self.data.bank_data[2][3]
+        self.assertEqual((clip['start'], clip['end'], clip['rate']), (4, 4, 1.25))
+        self.assertEqual([(slot['start'], slot['rate']) for slot in self.data.bank_data[0]], [(-1, 1)] * 10)
+
+    def test_clearing_the_last_slot_of_a_bank_goes_on_in_the_next_bank(self):
+        self.fill_three_banks()
+        self.data.settings['sampler']['LOAD_NEXT_FROM']['value'] = 'all banks'
+        self.data.next_bankslot = '0-2'
+        self.data.clear_slot(2)
+        self.assertEqual(self.data.next_bankslot, '2-3')
 
     def test_same_named_clips_are_told_apart(self):
         self.actions.set_display_mode('BROWSER')

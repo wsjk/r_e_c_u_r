@@ -393,6 +393,14 @@
             ],
             "value": "now"
         },
+        "LOAD_NEXT_FROM": {
+            "action": null,
+            "options": [
+                "this bank",
+                "all banks"
+            ],
+            "value": "this bank"
+        },
         "ON_ACTION": {
             "action": "update_video_settings",
             "options": [

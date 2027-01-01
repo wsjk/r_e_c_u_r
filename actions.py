@@ -307,18 +307,18 @@ class Actions(object):
         self.data.clear_all_slots()
         self.display.browser_menu.generate_browser_list()
 
-    def _load_this_slot_into_next_player(self, slot):
+    def _load_this_slot_into_next_player(self, slot, bank=None):
         ### load next player for seamless type otherwise respect player mode
         if self.data.settings['sampler']['LOOP_TYPE']['value'] == 'seamless':
-            if self.data.update_next_slot_number(slot):
+            if self.data.update_next_slot_number(slot, bank_number=bank):
                 print('should reload next player !! ')
                 self.video_driver.reload_next_player()
         else:
             if self.data.player_mode == 'next':
-                if self.data.update_next_slot_number(slot, is_current=False):
+                if self.data.update_next_slot_number(slot, is_current=False, bank_number=bank):
                     self.video_driver.reload_next_player()
             else:
-                if self.data.update_next_slot_number(slot, is_current=True):
+                if self.data.update_next_slot_number(slot, is_current=True, bank_number=bank):
                     self.video_driver.reload_current_player()
 
     def load_slot_0_into_next_player(self):
@@ -460,37 +460,37 @@ class Actions(object):
         print("increasing speed !")
         new_rate = self.video_driver.current_player.change_rate(0.25)
         current_bank, current_slot = self.data.split_bankslot_number(self.video_driver.current_player.bankslot_number)
-        self.data.update_slot_rate_to_this(current_slot, new_rate)
+        self.data.update_slot_rate_to_this(current_bank, current_slot, new_rate)
         # self._load_this_slot_into_next_player(current_slot)
 
     def decrease_speed(self):
         print("increasing speed !")
         new_rate = self.video_driver.current_player.change_rate(-0.25)
         current_bank, current_slot = self.data.split_bankslot_number(self.video_driver.current_player.bankslot_number)
-        self.data.update_slot_rate_to_this(current_slot, new_rate)
+        self.data.update_slot_rate_to_this(current_bank, current_slot, new_rate)
         # self._load_this_slot_into_next_player(current_slot)
 
     def set_playing_sample_start_to_current_duration(self):
         current_bank, current_slot = self.data.split_bankslot_number(self.video_driver.current_player.bankslot_number)
         current_position = round(self.video_driver.current_player.get_position(), 3)
-        self.data.update_slot_start_to_this_time(current_slot, current_position)
-        self._load_this_slot_into_next_player(current_slot)
+        self.data.update_slot_start_to_this_time(current_bank, current_slot, current_position)
+        self._load_this_slot_into_next_player(current_slot, current_bank)
 
     def clear_playing_sample_start_time(self):
         current_bank, current_slot = self.data.split_bankslot_number(self.video_driver.current_player.bankslot_number)
-        self.data.update_slot_start_to_this_time(current_slot, -1)
-        self._load_this_slot_into_next_player(current_slot)
+        self.data.update_slot_start_to_this_time(current_bank, current_slot, -1)
+        self._load_this_slot_into_next_player(current_slot, current_bank)
 
     def set_playing_sample_end_to_current_duration(self):
         current_bank, current_slot = self.data.split_bankslot_number(self.video_driver.current_player.bankslot_number)
         current_position = round(self.video_driver.current_player.get_position(), 0)
-        self.data.update_slot_end_to_this_time(current_slot, current_position)
-        self._load_this_slot_into_next_player(current_slot)
+        self.data.update_slot_end_to_this_time(current_bank, current_slot, current_position)
+        self._load_this_slot_into_next_player(current_slot, current_bank)
 
     def clear_playing_sample_end_time(self):
         current_bank, current_slot = self.data.split_bankslot_number(self.video_driver.current_player.bankslot_number)
-        self.data.update_slot_end_to_this_time(current_slot, -1)
-        self._load_this_slot_into_next_player(current_slot)
+        self.data.update_slot_end_to_this_time(current_bank, current_slot, -1)
+        self._load_this_slot_into_next_player(current_slot, current_bank)
 
     def toggle_capture_preview(self):
         is_previewing = self.capture.is_previewing

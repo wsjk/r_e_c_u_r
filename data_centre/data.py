@@ -119,6 +119,7 @@ class Data(object):
             self._drop_removed_backends()
             self._confirm_before_reboot()
             self.settings['system'].setdefault('CONVERT_ALL', self.default_settings['system']['CONVERT_ALL'])
+            self.settings['sampler'].setdefault('LOAD_NEXT_FROM', self.default_settings['sampler']['LOAD_NEXT_FROM'])
             self.settings.setdefault('display', self.default_settings['display'])
 
         self.key_mappings = self._read_json(self.KEYPAD_MAPPING_JSON)
@@ -299,10 +300,10 @@ class Data(object):
         ######## empties one slot, and points whatever was due to load it at the next loaded slot ########
         self._update_a_slots_data(slot_number, self.create_empty_bank()[0])
 
-        loaded_slots = self._get_list_of_loaded_slots_in_current_bank()
+        loaded_slots = self._get_slots_to_load_from()
         if loaded_slots:
             cleared = '{}-{}'.format(self.bank_number, slot_number)
-            replacement = '{}-{}'.format(self.bank_number, self.get_next_loaded_slot(slot_number, loaded_slots))
+            replacement = '{}-{}'.format(*self.get_next_loaded_slot((self.bank_number, slot_number), loaded_slots))
             if self.next_bankslot == cleared:
                 self.next_bankslot = replacement
             if self.current_bankslot == cleared:
@@ -324,20 +325,22 @@ class Data(object):
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
         self.bank_number = (self.bank_number + amount) % (len(self.bank_data))
 
-    def update_next_slot_number(self, new_value, is_current=False):
+    def update_next_slot_number(self, new_value, is_current=False, bank_number=None):
+        ######## bank_number: the one on the screen, unless another is given ########
+        bank_number = self.bank_number if bank_number is None else bank_number
         if not self._is_slot_number(new_value):
             return False
-        elif self.bank_data[self.bank_number][new_value]['location'] == '':
+        elif self.bank_data[bank_number][new_value]['location'] == '':
             self.message_handler.set_message('INFO', 'the slot you pressed is empty')
             return False
-        elif self.is_this_path_broken(self.bank_data[self.bank_number][new_value]['location']):
+        elif self.is_this_path_broken(self.bank_data[bank_number][new_value]['location']):
             self.message_handler.set_message('INFO', 'no device found for this slot')
             return False
         elif is_current:
-            self.current_bankslot = '{}-{}'.format(self.bank_number, new_value)
+            self.current_bankslot = '{}-{}'.format(bank_number, new_value)
             return True
         else:
-            self.next_bankslot = '{}-{}'.format(self.bank_number, new_value)
+            self.next_bankslot = '{}-{}'.format(bank_number, new_value)
             return True
 
     ######## setting and adding to shader mapping
@@ -431,7 +434,7 @@ class Data(object):
                        length=next_slot_details['length'], rate=next_slot_details['rate'], start=start_value, end=end_value,
                        bankslot_number=bankslot_number)
 
-        self._update_next_bankslot_value(slot_num, is_current)
+        self._update_next_bankslot_value(bank_num, slot_num, is_current)
         return context
 
     def _overwrite_values_with_sampler_settings(self, start, end, length):
@@ -461,25 +464,38 @@ class Data(object):
 
         return new_start, new_end
 
-    def _update_next_bankslot_value(self, slot_num, is_current=False):
+    def _update_next_bankslot_value(self, bank_num, slot_num, is_current=False):
         next_setting = self.settings['sampler']['LOAD_NEXT']['value']
-        loaded_slots = self._get_list_of_loaded_slots_in_current_bank()
+        loaded_slots = self._get_slots_to_load_from()
         if loaded_slots:
+            # all banks: go on from the clip that was loaded, whichever bank is on the screen
+            this_slot = (bank_num if self._is_loading_from_all_banks() else self.bank_number, slot_num)
             if next_setting == 'random':
                 next_slot = loaded_slots[randint(0, len(loaded_slots) - 1)]
             elif next_setting == 'consecutive':
-                next_slot = self.get_next_loaded_slot(slot_num, loaded_slots)
+                next_slot = self.get_next_loaded_slot(this_slot, loaded_slots)
             else:
-                next_slot = slot_num
+                next_slot = this_slot
 
             if is_current:
-                self.current_bankslot = '{}-{}'.format(self.bank_number, next_slot)
+                self.current_bankslot = '{}-{}'.format(*next_slot)
             else:
-                self.next_bankslot = '{}-{}'.format(self.bank_number, next_slot)
+                self.next_bankslot = '{}-{}'.format(*next_slot)
+
+    def _is_loading_from_all_banks(self):
+        return self.settings['sampler']['LOAD_NEXT_FROM']['value'] == 'all banks'
+
+    def _get_slots_to_load_from(self):
+        ######## the loaded slots the next clip can come from, as (bank, slot) in playing order ########
+        banks = range(len(self.bank_data)) if self._is_loading_from_all_banks() else [self.bank_number]
+        return [(bank, slot) for bank in banks for slot in self._get_list_of_loaded_slots(bank)]
 
     def _get_list_of_loaded_slots_in_current_bank(self):
+        return self._get_list_of_loaded_slots(self.bank_number)
+
+    def _get_list_of_loaded_slots(self, bank_number):
         list_of_loaded_slots = []
-        for index, slot in enumerate(self.bank_data[self.bank_number]):
+        for index, slot in enumerate(self.bank_data[bank_number]):
             if slot['location'] != '' and not self.is_this_path_broken(slot['location']):
                 list_of_loaded_slots.append(index)
         return list_of_loaded_slots
@@ -496,22 +512,22 @@ class Data(object):
             return False
         return True
 
-    def update_slot_start_to_this_time(self, slot_number, position):
+    def update_slot_start_to_this_time(self, bank_number, slot_number, position):
         if not self._is_slot_number(slot_number):
             return
-        self.bank_data[self.bank_number][slot_number]['start'] = position
+        self.bank_data[bank_number][slot_number]['start'] = position
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
-    def update_slot_end_to_this_time(self, slot_number, position):
+    def update_slot_end_to_this_time(self, bank_number, slot_number, position):
         if not self._is_slot_number(slot_number):
             return
-        self.bank_data[self.bank_number][slot_number]['end'] = position
+        self.bank_data[bank_number][slot_number]['end'] = position
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
-    def update_slot_rate_to_this(self, slot_number, rate):
+    def update_slot_rate_to_this(self, bank_number, slot_number, rate):
         if not self._is_slot_number(slot_number):
             return
-        self.bank_data[self.bank_number][slot_number]['rate'] = rate
+        self.bank_data[bank_number][slot_number]['rate'] = rate
         self._update_json(self.BANK_DATA_JSON, self.bank_data)
 
     def open_omxplayer_for_reset(self):
