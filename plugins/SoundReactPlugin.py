@@ -29,7 +29,9 @@ class SoundReactPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin):
 
     # the loudest recent sound counts as full, so a quiet mic or a loud room needs no adjusting
     PEAK_HALF_LIFE = 5.0  # s
-    MIN_PEAK = 0.003  # never treat less than this as full, or the hiss of a silent room would move things
+    # never treat less than this as full, or the noise of a silent room would move things. it is mostly rumble, so bass
+    # needs the most. measured with a usb mic (C-Media) at half volume
+    MIN_PEAKS = {'low': 0.035, 'mid': 0.004, 'high': 0.0015, 'energy': 0.035}
     RELEASE = 0.3  # s to fall from full to nothing: rises are instant, so that beats are sharp
 
     STEP = 0.125
@@ -53,7 +55,7 @@ class SoundReactPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin):
         self.selected_source = self.SOURCES[0]
         self.audio = AudioInput()
         self.values = {source: 0.0 for source in self.SOURCES}
-        self.peaks = {source: self.MIN_PEAK for source in self.SOURCES}
+        self.peaks = dict(self.MIN_PEAKS)
         self.sent = {}  # the last value of each slot that sound is moving
         self.last_time = None
 
@@ -132,7 +134,8 @@ class SoundReactPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin):
         return loudness
 
     def update_value(self, source, loudness, elapsed):
-        self.peaks[source] = max(loudness, self.peaks[source] * 0.5 ** (elapsed / self.PEAK_HALF_LIFE), self.MIN_PEAK)
+        self.peaks[source] = max(loudness, self.peaks[source] * 0.5 ** (elapsed / self.PEAK_HALF_LIFE),
+                                 self.MIN_PEAKS[source])
         threshold = min(self.config[source]['threshold'], 0.95)
         value = (loudness / self.peaks[source] * self.config[source]['gain'] * 2 - threshold) / (1 - threshold)
         self.values[source] = max(0.0, min(1.0, value), self.values[source] - elapsed / self.RELEASE)

@@ -78,10 +78,10 @@ class SoundReactTest(unittest.TestCase):
         self.assertAlmostEqual(loudness['mid'], 0.5 / 2 ** 0.5, places=2)
         self.assertAlmostEqual(loudness['energy'], 0.5 / 2 ** 0.5, places=2)
 
-    def test_quiet_sound_fills_the_range_but_hiss_does_not(self):
+    def test_quiet_sound_fills_the_range_but_room_noise_does_not(self):
         self.plugin.toggle_active()
-        self.assertGreater(self.hear(tone(80, 0.02))[0], 0.95)
-        self.assertEqual(self.hear(tone(80, 0.001), 60)[0], 0.0)
+        self.assertGreater(self.hear(tone(80, 0.06))[0], 0.95)
+        self.assertEqual(self.hear(tone(80, 0.014), 60)[0], 0.0)
 
     def test_params_fall_smoothly_and_return_to_their_knobs(self):
         self.shaders.selected_param_list[1][0] = 0.25
