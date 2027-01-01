@@ -129,7 +129,7 @@ class Display(object):
             self._load_browser()
         elif self.data.display_mode == 'SETTINGS':
             self._load_settings()
-        elif self.data.control_mode == 'NAV_SLOTS':
+        elif self.data.control_mode == self.data.EDIT_CLIPS:
             self._load_slot_editing()
         elif self.data.display_mode == 'SAMPLER':
             self._load_sampler()
@@ -270,10 +270,7 @@ class Display(object):
 
         self._highlight_this_row(self.plugins_menu.selected_list_index - self.plugins_menu.top_menu_index)
 
-    def _load_shaders(self):
-        line_count = 0
-        self.display_text.insert(END, '{} \n'.format(self.body_title))
-
+    def _load_shader_heading(self):
         ## showing current shader info:
         shader = self.shaders.selected_shader_list[self.data.shader_layer]
         self.display_text.insert(END, '{:<1}{}{:<1}:{:<2} {:<16} '.format \
@@ -287,6 +284,15 @@ class Display(object):
                 display_param = 99
             self.display_text.insert(END, 'x{}:{:02d}'.format(i, display_param))
         self.display_text.insert(END, '\n')
+
+    def _load_shaders(self):
+        line_count = 0
+        self.display_text.insert(END, '{} \n'.format(self.body_title))
+
+        if self.data.shader_slot_to_replace:
+            self.display_text.insert(END, '{:<47} \n'.format('pick a shader for slot {}-{}'.format(*self.data.shader_slot_to_replace)))
+        else:
+            self._load_shader_heading()
         self.display_text.tag_add("COLUMN_NAME", 5.0, 6.0)
         ## showing list of other shaders:
         shaders_list = self.shaders.shaders_menu_list
@@ -313,11 +319,7 @@ class Display(object):
             return '{:<22.22} {:<19.19}{:<4} \n'.format(name, line['note'], line['shad_type'])
         return '{:<40} {:<5} \n'.format(line['name'][0:30], line['shad_type'])
 
-    def _load_shader_bank(self):
-        shader_bank_data = self.data.shader_bank_data[self.data.shader_layer]
-
-        self.display_text.insert(END, '{} \n'.format(self.body_title))
-
+    def _load_shader_bank_heading(self):
         self.display_text.insert(END, '{:>6} {:<11} {:<5} '.format(
                 '{} {}'.format(self.data.shader_layer, self.get_speed_indicator(self.shaders.selected_speed_list[self.data.shader_layer])),
                 'name', 'type'))
@@ -331,6 +333,16 @@ class Display(object):
             self.display_text.insert(END, 'x{}:{:02d}'.format(i, display_param))
         self.display_text.insert(END, '\n')
 
+    def _load_shader_bank(self):
+        shader_bank_data = self.data.shader_bank_data[self.data.shader_layer]
+
+        self.display_text.insert(END, '{} \n'.format(self.body_title))
+
+        if self.data.is_editing_slots():
+            self.display_text.insert(END, '{:>6} {:<40} \n'.format(self.data.shader_layer, 'move / replace / clear'))
+        else:
+            self._load_shader_bank_heading()
+
         for index, slot in enumerate(shader_bank_data):
             name_without_extension = slot['name'].rsplit('.', 1)[0]
             self.display_text.insert(END, '{:^6} {:<17} {:<5} \n'.format(index, name_without_extension[0:17], slot['shad_type']))
@@ -340,6 +352,12 @@ class Display(object):
         # highlight the slot of the selected player
         current_slot = self.shaders.selected_shader_list[self.data.shader_layer].get('slot', None)
         not_playing_tag = self.shaders.selected_status_list[self.data.shader_layer] != '▶'
+        if self.data.is_editing_slots():
+            if current_slot is not None:  # mark the loaded shader, and highlight the slot being edited
+                self.display_text.insert('{}.0'.format(int(self.ROW_OFFSET) + current_slot), '>')
+                self.display_text.delete('{}.1'.format(int(self.ROW_OFFSET) + current_slot))
+            self._highlight_this_row(self.data.selected_shader_slot, tag='FUNCTION' if self.data.is_slot_held else 'SELECT')
+            return
         if current_slot is not None:
             self._highlight_this_row(current_slot, gray=not_playing_tag)
 
@@ -460,8 +478,8 @@ class Display(object):
         elif self.data.function_on:
             self.display_text.insert(END, '{:^47} \n'.format('< FUNCTION KEY ON >'))
             self.display_text.tag_add('FUNCTION', 16.0, 16.0 + self.SELECTOR_WIDTH)
-        elif self.data.control_mode == 'NAV_SLOTS':
-            hint = '< > : move clip   ■ : drop' if self.data.is_slot_held else '■ : move   [ : replace   ] : clear'
+        elif self.data.is_editing_slots():
+            hint = '< > : move slot   ■ : drop' if self.data.is_slot_held else '■ : move   [ : replace   ] : clear'
             self.display_text.insert(END, '{:^47} \n'.format(hint))
             self.display_text.tag_add('TITLE', 16.0, 16.0 + self.SELECTOR_WIDTH)
         elif self.data.control_mode == 'NAV_BROWSER' and self.data.clip_converter.get_status():
@@ -691,7 +709,7 @@ class Display(object):
         selected_list = []
         for index, v in enumerate(display_modes):
             if v == current_mode:
-                if self.data.control_mode == 'NAV_SLOTS':
+                if self.data.is_editing_slots():
                     v = 'EDITING'
                 while len(v) < 8:
                     v = v + '_'

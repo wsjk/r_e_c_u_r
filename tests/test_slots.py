@@ -1,6 +1,7 @@
 """Checks for editing sampler slots. Needs no Pi. Run with: python3 -m unittest discover tests"""
 import json
 import os
+import shutil
 import sys
 import tempfile
 import types
@@ -16,8 +17,9 @@ for name in ('git', 'omxplayer', 'omxplayer.player', 'pythonosc', 'pythonosc.osc
 from actions import Actions
 from data_centre.data import Data
 from display_centre.display import Display
-from display_centre.menu import BrowserMenu, SettingsMenu
+from display_centre.menu import BrowserMenu, SettingsMenu, ShadersMenu
 from user_input.numpad_input import NumpadInput
+from video_centre.shaders import Shaders
 from video_centre.video_driver import VideoDriver
 
 UP, DOWN, ENTER, REPLACE, CLEAR, DISPLAY, FUNCTION = 'a', 'b', 'c', 'e', 'f', 'h', 'i'
@@ -70,7 +72,7 @@ class SlotTest(unittest.TestCase):
         data.settings['sampler']['FUNC_GATED']['value'] = 'off'
         data.bank_number = data.selected_slot = 0
         data.is_slot_held = data.function_on = data.is_display_held = False
-        data.slot_to_replace = None
+        data.slot_to_replace = data.shader_slot_to_replace = None
         data.display_mode, data.control_mode = 'SAMPLER', 'PLAYER'
         data.bank_data = [data.create_empty_bank()]
         data.next_bankslot = data.current_bankslot = '0-0'
@@ -246,12 +248,126 @@ class SlotTest(unittest.TestCase):
         self.assertEqual(self.data.display_mode, 'BROWSER')
         self.actions.move_browser_selection_down.assert_called_once_with()
 
+    def open_shader_bank(self):
+        """Opens the shader bank page with shaders in slots 0 to 2, and the one in slot 0 loaded"""
+        data = self.data
+        for name in (Shaders.SCALES_JSON, ShadersMenu.CATEGORIES_JSON):
+            shutil.copy(os.path.join(ROOT, 'json_objects', name), data.PATH_TO_DATA_OBJECTS)
+        data.PATHS_TO_SHADERS = [ROOT + '/Shaders']
+        data.settings['shader']['USE_SHADER_BANK']['value'] = 'enabled'
+        data.shader_layer = data.selected_shader_slot = 0
+        data.shader_bank_data = [data.create_empty_shader_bank() for i in range(3)]
+        self.shaders = self.actions.shaders = Shaders(None, mock.MagicMock(), data.message_handler, data)
+        for name in ('one.frag', 'two.frag', 'three.frag'):
+            data.create_new_shader_mapping_in_first_open(name, '/shaders/' + name)
+        self.actions.set_display_mode('SHDR_BNK')
+        self.press('j')
+        self.shaders.osc_client.reset_mock()
+
+    def edit_shader_bank(self):
+        self.open_shader_bank()
+        self.tap(DISPLAY, 600)
+        self.assertEqual(self.mode(), ('SHDR_BNK', self.data.EDIT_SHADERS))
+
+    def shader_names(self, layer=0):
+        return [slot['name'] for slot in self.data.shader_bank_data[layer]][:4]
+
+    def test_short_press_leaves_shader_editing_and_stays_on_the_page(self):
+        self.edit_shader_bank()
+        self.press(ENTER)
+        self.tap(DISPLAY)
+        self.assertEqual(self.mode(), ('SHDR_BNK', 'PLAY_SHADER'))
+        self.assertFalse(self.data.is_slot_held)
+        self.tap(DISPLAY)
+        self.assertNotEqual(self.data.display_mode, 'SHDR_BNK')
+
+    def test_moving_a_shader_is_saved_and_leaves_clips_and_the_loaded_shader_alone(self):
+        self.edit_shader_bank()
+        clips = self.names()
+        self.press(ENTER, DOWN, DOWN, ENTER)
+        self.assertEqual(self.shader_names(), ['two.frag', 'three.frag', 'one.frag', ''])
+        self.assertEqual(self.data._read_json(self.data.SHADER_BANK_DATA_JSON), self.data.shader_bank_data)
+        self.assertEqual(self.names(), clips)
+        self.assertEqual(self.shaders.selected_shader_list[0]['slot'], 2)
+        self.assertFalse(self.shaders.osc_client.send_message.called)
+        self.press('j')  # slot 0 holds another shader now, so it has to load
+        self.assertEqual(self.shaders.selected_shader_list[0]['name'], 'two.frag')
+        self.assertEqual(self.shaders.osc_client.send_message.call_args[0][1][0], '/shaders/two.frag')
+
+    def test_held_shader_stops_at_the_ends_and_is_dropped_when_the_layer_changes(self):
+        self.edit_shader_bank()
+        self.press(ENTER, UP)
+        self.assertEqual(self.shader_names()[0], 'one.frag')
+        self.press(FUNCTION, 'k', DOWN)
+        self.assertEqual(self.data.shader_layer, 1)
+        self.assertEqual(self.shader_names(1), [''] * 4)
+        self.assertEqual(self.shader_names(0), ['one.frag', 'two.frag', 'three.frag', ''])
+
+    def test_clearing_one_shader_slot(self):
+        self.edit_shader_bank()
+        self.press(CLEAR)
+        self.assertEqual(self.shader_names(), ['', 'two.frag', 'three.frag', ''])
+        self.assertIsNone(self.shaders.selected_shader_list[0]['slot'])
+        self.press(ENTER)
+        self.assertFalse(self.data.is_slot_held)
+        self.data.create_new_shader_mapping_in_first_open('new.frag', '/shaders/new.frag')
+        self.press('j')
+        self.assertEqual(self.shaders.selected_shader_list[0]['name'], 'new.frag')
+
+    def test_function_and_2_clears_shaders_and_not_clips_while_editing(self):
+        self.edit_shader_bank()
+        clips = self.names()
+        self.press(FUNCTION, 'l')
+        self.assertEqual(self.shader_names(), [''] * 4)
+        self.assertEqual(self.names(), clips)
+        self.assertIsNone(self.shaders.selected_shader_list[0]['slot'])
+
+    def test_replacing_one_shader_slot(self):
+        self.edit_shader_bank()
+        self.press(DOWN, REPLACE)
+        self.assertEqual(self.mode(), ('SHADERS', 'NAV_SHADERS'))
+        self.assertIn('pick a shader for slot 0-1', self.draw_page()[0][1])
+        menu, lines = self.shaders.shaders_menu, self.shaders.shaders_menu_list
+        is_file = [menu.extract_file_type_and_name_from_menu_format(line['name'])[0] for line in lines]
+        menu.selected_list_index = is_file.index(False)
+        self.press(ENTER)  # a folder only opens
+        self.assertEqual(self.data.shader_slot_to_replace, (0, 1))
+        lines = self.shaders.shaders_menu_list
+        is_file = [menu.extract_file_type_and_name_from_menu_format(line['name'])[0] for line in lines]
+        menu.selected_list_index = is_file.index(True)
+        picked = lines[is_file.index(True)]
+        self.press(FUNCTION, 'k', ENTER)  # goes in the slot that was asked for, also from another layer
+        self.assertEqual(self.data.shader_bank_data[0][1]['path'], picked['path'])
+        self.assertEqual(self.data.shader_layer, 0)
+        self.assertEqual(self.mode(), ('SHDR_BNK', self.data.EDIT_SHADERS))
+        self.assertIsNone(self.data.shader_slot_to_replace)
+        self.assertFalse(self.shaders.osc_client.send_message.called)
+
+    def test_leaving_the_shader_page_cancels_a_replacement(self):
+        self.edit_shader_bank()
+        self.press(REPLACE)
+        self.tap(DISPLAY)
+        self.assertIsNone(self.data.shader_slot_to_replace)
+        self.assertEqual(self.shader_names(), ['one.frag', 'two.frag', 'three.frag', ''])
+
+    def test_shader_editing_is_told_apart_from_playing(self):
+        self.open_shader_bank()
+        bank, name = self.draw_page()
+        self.assertEqual(name, '[SHDR_BNK]')
+        self.assertIn('x0:', bank[1])
+        self.tap(DISPLAY, 600)
+        editing, name = self.draw_page()
+        self.assertEqual(name, '[EDITING_]')
+        self.assertIn('move / replace / clear', editing[1])
+        self.assertEqual(editing[2:], bank[2:])
+
     def draw_page(self):
         """Returns the page's lines, and what is highlighted as its name"""
         self.data.clip_resolutions.get_label.return_value = '720'
         self.data.player_mode = 'now'
         display = Display.__new__(Display)
         display.data, display.video_driver, display.display_text = self.data, self.driver, mock.MagicMock()
+        display.shaders = self.actions.__dict__.get('shaders')
         display._load_display_body()
         inserted = [call[0] for call in display.display_text.insert.call_args_list]
         lines = ''.join(text for index, text in inserted if index == 'end').split('\n')
