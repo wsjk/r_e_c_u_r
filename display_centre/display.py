@@ -1,4 +1,5 @@
 import math
+import os
 import time
 from tkinter import END, Text
 
@@ -295,7 +296,7 @@ class Display(object):
                 break
             if index >= self.shaders.shaders_menu.top_menu_index:
                 shader_line = shaders_list[index]
-                self.display_text.insert(END, '{:<40} {:<5} \n'.format(shader_line['name'][0:30], shader_line['shad_type']))
+                self.display_text.insert(END, self.format_shader_line(shader_line))
                 line_count = line_count + 1
 
         for index in range(self.shaders.shaders_menu.top_menu_index + self.shaders.shaders_menu.menu_height - number_of_shader_items):
@@ -304,6 +305,13 @@ class Display(object):
         self._highlight_this_row(self.shaders.shaders_menu.selected_list_index - self.shaders.shaders_menu.top_menu_index)
         if self.data.control_mode == "SHADER_PARAM":
             self._highlight_this_param(self.shaders.focused_param)
+
+    @staticmethod
+    def format_shader_line(line):
+        if line.get('note'):
+            name = os.path.splitext(line['name'])[0]
+            return '{:<22.22} {:<19.19}{:<4} \n'.format(name, line['note'], line['shad_type'])
+        return '{:<40} {:<5} \n'.format(line['name'][0:30], line['shad_type'])
 
     def _load_shader_bank(self):
         shader_bank_data = self.data.shader_bank_data[self.data.shader_layer]

@@ -337,19 +337,17 @@ class Data(object):
 
     ######## setting and adding to shader mapping
 
-    def create_new_shader_mapping_in_first_open(self, file_name):
+    def create_new_shader_mapping_in_first_open(self, file_name, path):
         ######## used for mapping current shader to next available slot ########
         for index, slot in enumerate(self.shader_bank_data[self.shader_layer]):
             if (not slot['name']):
-                self.create_new_shader_mapping(index, file_name)
+                self.create_new_shader_mapping(index, file_name, path)
                 return True
         return False
 
-    def create_new_shader_mapping(self, slot_number, file_name):
+    def create_new_shader_mapping(self, slot_number, file_name, path):
         ######## used for mapping current shader to a specific slot ########
-        has_location, location = self._get_path_for_file(file_name)
-        print('file_name:{},has_location:{}, location:{}'.format(file_name, has_location, location))
-        new_slot = dict(name=file_name, path=location, shad_type='-', param_number=4)
+        new_slot = dict(name=file_name, path=path, shad_type='-', param_number=4)
         self._update_a_shader_slots_data(slot_number, new_slot)
 
     def clear_all_shader_slots(self):

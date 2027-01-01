@@ -48,12 +48,11 @@ class Shaders(object):
         raw_list = self.shaders_menu.generate_raw_shaders_list()
         for line in raw_list:
             if line['is_shader']:
-                stripped_name = line['name'].lstrip()
-                has_path, path = self.get_path_for_shader(stripped_name)
+                path = line['path']
                 shad_type = self.determine_shader_type(path)
                 parameter_number = self.determine_shader_parameter_number(path)
 
-                shaders_menu_list.append(dict(name=line['name'], is_shader=True, shad_type=shad_type, param_number=parameter_number, path=path))
+                shaders_menu_list.append(dict(name=line['name'], is_shader=True, shad_type=shad_type, param_number=parameter_number, path=path, note=line['note']))
 
             else:
                 shaders_menu_list.append(dict(name=line['name'], is_shader=False, shad_type='', param_number=None, path=None))
@@ -122,7 +121,7 @@ class Shaders(object):
         is_file, name = self.shaders_menu.extract_file_type_and_name_from_menu_format(
                 self.shaders_menu_list[index]['name'])
         if is_file:
-            is_successful = self.data.create_new_shader_mapping_in_first_open(name)
+            is_successful = self.data.create_new_shader_mapping_in_first_open(name, self.shaders_menu_list[index]['path'])
             if not is_successful:
                 self.message_handler.set_message('INFO', 'current bank is full')
         else:
@@ -134,7 +133,7 @@ class Shaders(object):
         is_file, name = self.shaders_menu.extract_file_type_and_name_from_menu_format(
                 self.shaders_menu_list[index]['name'])
         is_selected_shader = False
-        if is_file and name == selected_shader['name'].lstrip():
+        if is_file and self.shaders_menu_list[index]['path'] == selected_shader['path']:
             is_selected_shader = True
         elif is_file:
             self.selected_shader_list[self.data.shader_layer] = self.shaders_menu_list[index]
