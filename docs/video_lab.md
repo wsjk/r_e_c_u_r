@@ -197,6 +197,7 @@ The `sampler` settings define how clips are loaded, started and ended.
 | setting | function |
 | --- | --- |
 | `LOAD_NEXT` | the slot loaded next: the same slot (`now`), a `random` slot, or the `consecutive` slot |
+| `LOAD_NEXT_FROM` | where `random` and `consecutive` pick from: `this bank`, the one on the screen, or `all banks` |
 | `RAND_START_MODE` | `on`: playback starts at a random position |
 | `FIXED_LENGTH_MODE` | `on`: every clip plays for a fixed duration |
 | `FIXED_LENGTH` | the fixed duration. Select it, then **PRESS** `■` repeatedly to tap the tempo. `<` exits |
@@ -208,6 +209,9 @@ The `sampler` settings define how clips are loaded, started and ended.
 | `ACTION_GATED` | `on`: `■` is momentary and reverts on release |
 | `FUNC_GATED` | `on`: `FN` is momentary. `off`: `FN` latches for the next key press |
 | `RESET_PLAYERS` | stops and unloads all players |
+
+> ⭐ **PLAY THROUGH ALL BANKS**
+> Set `LOAD_NEXT_FROM` to `all banks`. With `consecutive`, the last clip of a bank is followed by the first clip of the next loaded bank, and the last bank by the first one. With `random`, clips come from every bank. The bank on the screen does not change; the status line shows the bank and slot of each player.
 
 ### Parallel playback
 
