@@ -17,8 +17,14 @@ from display_centre.display import Display
 from display_centre.menu import ShadersMenu
 from video_centre.shaders import Shaders
 
-with open(os.path.join(REPO, 'json_objects', ShadersMenu.CATEGORIES_JSON)) as categories_file:
-    CATEGORIES = json.load(categories_file)
+
+def read_json(name):
+    with open(os.path.join(REPO, 'json_objects', name)) as json_file:
+        return json.load(json_file)
+
+
+CATEGORIES = read_json(ShadersMenu.CATEGORIES_JSON)
+SCALES = read_json(Shaders.SCALES_JSON)
 
 
 def every_category(categories):
@@ -34,7 +40,7 @@ class TestShaderMenu(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.folder)
         self.repo_shaders = os.path.join(REPO, 'Shaders')
         self.data = mock.Mock(PATHS_TO_SHADERS=[self.folder, self.repo_shaders, '/not/there'], shader_layer=0)
-        self.data._read_json.return_value = CATEGORIES
+        self.data._read_json.side_effect = read_json
         self.data.create_new_shader_mapping_in_first_open.return_value = True
         self.shaders = Shaders(None, mock.Mock(), mock.Mock(), self.data)
 
@@ -108,6 +114,19 @@ class TestShaderMenu(unittest.TestCase):
             self.shaders.map_on_shaders_selection()
             self.data.create_new_shader_mapping_in_first_open.assert_called_with('spotlight.frag', path)
         self.assertTrue(self.enter('spotlight.frag', 1)[1])
+
+    def test_heavy_shaders_are_sent_with_a_smaller_scale(self):
+        self.shaders.selected_shader_list[0] = dict(name='zoom_clouds.frag', path='/x/zoom_clouds.frag', shad_type='0in', param_number=4)
+        self.shaders.load_selected_shader()
+        self.shaders.osc_client.send_message.assert_called_with('/shader/0/load', ['/x/zoom_clouds.frag', False, 4, 0.75])
+        self.shaders.selected_shader_list[0] = dict(name='mirror.frag', path='/x/mirror.frag', shad_type='1in', param_number=4)
+        self.shaders.load_selected_shader()
+        self.shaders.osc_client.send_message.assert_called_with('/shader/0/load', ['/x/mirror.frag', False, 4, 1.0])
+
+    def test_scales_are_for_known_shaders(self):
+        known = set(os.path.basename(e) for c in every_category(CATEGORIES) for e in c.get('shaders', {}))
+        self.assertEqual(set(SCALES) - known, set())
+        self.assertTrue(all(0.25 <= scale <= 1 for scale in SCALES.values()))
 
     def test_mapping_keeps_the_path_it_is_given(self):
         data = Data.__new__(Data)
