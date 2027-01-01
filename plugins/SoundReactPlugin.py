@@ -111,7 +111,7 @@ class SoundReactPlugin(ActionsPlugin, SequencePlugin, DisplayPlugin):
     def run_sequence(self, position):
         # position is irrelevant for this plugin, we just want to run continuously
         now = time.time()
-        elapsed = now - (self.last_time or now)
+        elapsed = max(0.0, now - (self.last_time or now))  # the pi sets its clock some time after starting, maybe backwards
         self.last_time = now
         if not self.active or self.disabled:
             return

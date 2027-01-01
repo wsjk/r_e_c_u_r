@@ -90,6 +90,14 @@ class SoundReactTest(unittest.TestCase):
         self.assertGreater(self.hear(None, 0.1)[0], 0.6)
         self.assertEqual(self.hear(None, 0.5)[0], 0.25)
 
+    def test_clock_set_back_or_forward(self):
+        self.plugin.toggle_active()
+        for jump in (-100000, 100000):
+            self.hear(tone(80, 0.3))
+            self.time += jump
+            self.assertEqual(self.hear(tone(80, 0.3))[0], 1)
+            self.assertEqual(self.hear(None, 0.5)[0], 0)
+
     def test_switching_off_or_disabling_puts_the_params_back(self):
         for stop in (self.plugin.toggle_active, self.plugin.stop_plugin):
             self.plugin.active = False
