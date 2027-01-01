@@ -474,6 +474,35 @@ Stores and recalls the complete shader state in 8 presets, on the `QUIKSHDR` pag
 
 `■` recalls the selected preset. `]` clears it and cannot be undone. In the status row, `=` is a stored preset and `_` is an empty one.
 
+### Shader sequencer: ShaderSequencerPlugin
+
+Changes the shader automatically, on the `SHDR_SEQ` page. Each slot of the [shader bank](#shader-banks) is one step with its own length.
+
+![The SHDR_SEQ page with numbered keys](images/sequencer.svg)
+
+1. Fill a shader bank and turn on `ShaderSequencerPlugin` on the `PLUGINS` page. Open the `SHDR_SEQ` page.
+2. **PRESS** `<` or `>` to select a step.
+3. **PRESS** `[` or `]` to make it shorter or longer: `skip`, 1 to 4 clips, or 2 to 60 seconds. A new step lasts 10 seconds.
+4. **PRESS** `■` to start or stop. Starting also turns the shader on. `>` marks the step that is showing.
+
+| keys | function |
+| --- | --- |
+| `FN` + `■` | play the steps `in order` or `random` |
+| `FN` + `]` | save the current parameters and speed in the selected step |
+| `FN` + `[` | forget the saved parameters of the selected step |
+| `FN` + `<` or `>` | previous or next layer |
+| `0` to `9` | jump to that step. The sequence goes on from there |
+
+A step with saved parameters sets them each time it starts. The other steps leave the parameters as they are. LFOs and sound keep moving the same parameters of the layer through all steps, around the saved value.
+
+Each layer has its own sequence, and they can run at the same time. To change the order of the steps, move the shaders in the [shader bank](#edit-a-shader-bank): length and saved parameters move along. Sequences are always stopped after a restart.
+
+> ❗ **STEPS COUNTED IN CLIPS**
+> A clip that repeats counts again. In `parallel` mode clips repeat without being counted, so use seconds there.
+
+> ❗ **RANDOM MIX USES LAYER 0**
+> While random mix runs, the sequence of layer 0 shows `waiting for RND_MIX`. Use layers 1 and 2.
+
 ### Audio-reactive modulation: SoundReactPlugin
 
 Bass, mids and highs each move their own shader parameter. It needs a USB microphone or audio interface: the Raspberry Pi has no audio input.
@@ -743,6 +772,7 @@ In read-only mode the SD card is locked, so a power loss is much less likely to 
 | `SHADERS` | select | open, load, edit parameters | | |
 | `SHDR_BNK` | parameter value | shader on, off | previous parameter | next parameter |
 | `SHDR_BNK`, editing | select or move | pick up, place | replace | clear |
+| `SHDR_SEQ` | select step | start, stop | shorter step | longer step |
 | `SHDR_MOD` | select layer | | previous slot | next slot |
 | `QUIKSHDR` | select preset | recall | | clear |
 | `FRAMES` | | play, pause | previous mix shader | next mix shader |
@@ -761,6 +791,9 @@ In read-only mode the SD card is locked, so a power loss is much less likely to 
 | `<` `>` on `SHDR_BNK` | decrease, increase the step of a parameter |
 | `■` on `SHDR_BNK` | freeze or resume the shader |
 | `■` on `QUIKSHDR` | store preset |
+| `■` on `SHDR_SEQ` | steps in order or random |
+| `[` `]` on `SHDR_SEQ` | forget, save the parameters of a step |
+| `<` `>` on `SHDR_SEQ` | previous, next layer |
 | `→` | select the other player. On `FRAMES`: loop recording |
 | `⦿` | start, stop recording |
 | `DSPLY` | previous page |

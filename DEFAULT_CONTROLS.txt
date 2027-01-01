@@ -105,6 +105,7 @@
 | control_change 42     | NAV_SHADERS   | enter_on_shaders_selection | map_on_shaders_selection | |
 | control_change 42     | NAV_SLOTS     | toggle_hold_selected_slot | |
 | control_change 42     | NAV_SND       | toggle_sound_react_active | |
+| control_change 42     | NAV_SSEQ      | toggle_shader_sequence | toggle_shader_sequence_order | |
 | control_change 42     | NAV_WJMX      | wj_toggle_active | |
 | control_change 42     | PLAY_SHADER   | toggle_shaders | toggle_shader_speed | |
 | control_change 42     | SHADER_PARAM  | return_to_default_control_mode | |
@@ -117,6 +118,7 @@
 | control_change 43     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | control_change 43     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
 | control_change 43     | NAV_SLOTS     | move_slot_selection_up | |
+| control_change 43     | NAV_SSEQ      | select_previous_sequence_step | previous_shader_layer | |
 | control_change 43     | NAV_WJMX      | wj_select_previous_command | |
 | control_change 43     | PLAY_SHADER   | decrease_this_param | decrease_shader_param | |
 | control_change 43     | SHADER_PARAM  | decrease_this_param | decrease_shader_param | |
@@ -129,6 +131,7 @@
 | control_change 44     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | control_change 44     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
 | control_change 44     | NAV_SLOTS     | move_slot_selection_down | |
+| control_change 44     | NAV_SSEQ      | select_next_sequence_step | next_shader_layer | |
 | control_change 44     | NAV_WJMX      | wj_select_next_command | |
 | control_change 44     | PLAY_SHADER   | increase_this_param | increase_shader_param | |
 | control_change 44     | SHADER_PARAM  | increase_this_param | increase_shader_param | |
@@ -156,6 +159,7 @@
 | control_change 58     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | control_change 58     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
 | control_change 58     | NAV_SLOTS     | move_slot_selection_up | |
+| control_change 58     | NAV_SSEQ      | select_previous_sequence_step | previous_shader_layer | |
 | control_change 58     | NAV_WJMX      | wj_select_previous_command | |
 | control_change 58     | PLAY_SHADER   | decrease_this_param | decrease_shader_param | |
 | control_change 58     | SHADER_PARAM  | decrease_this_param | decrease_shader_param | |
@@ -168,6 +172,7 @@
 | control_change 59     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | control_change 59     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
 | control_change 59     | NAV_SLOTS     | move_slot_selection_down | |
+| control_change 59     | NAV_SSEQ      | select_next_sequence_step | next_shader_layer | |
 | control_change 59     | NAV_WJMX      | wj_select_next_command | |
 | control_change 59     | PLAY_SHADER   | increase_this_param | increase_shader_param | |
 | control_change 59     | SHADER_PARAM  | increase_this_param | increase_shader_param | |
@@ -178,12 +183,14 @@
 | control_change 61     | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
 | control_change 61     | NAV_DETOUR    | decrease_mix_shader | |
 | control_change 61     | NAV_SLOTS     | replace_selected_slot | |
+| control_change 61     | NAV_SSEQ      | decrease_sequence_step_length | clear_sequence_step_knobs | |
 | control_change 61     | NAV_WJMX      | wj_select_previous_argument | |
 | control_change 61     | PLAY_SHADER   | decrease_param_focus | |
 | control_change 61     | SHADER_PARAM  | decrease_param_focus | |
 | control_change 62     | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
 | control_change 62     | NAV_DETOUR    | increase_mix_shader | |
 | control_change 62     | NAV_SLOTS     | clear_selected_slot | |
+| control_change 62     | NAV_SSEQ      | increase_sequence_step_length | save_sequence_step_knobs | |
 | control_change 62     | NAV_WJMX      | wj_select_next_argument | |
 | control_change 62     | PLAY_SHADER   | increase_param_focus | |
 | control_change 62     | SHADER_PARAM  | increase_param_focus | |
@@ -209,6 +216,7 @@
 | note_on 36    | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | note_on 36    | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
 | note_on 36    | NAV_SLOTS     | move_slot_selection_up | |
+| note_on 36    | NAV_SSEQ      | select_previous_sequence_step | previous_shader_layer | |
 | note_on 36    | NAV_WJMX      | wj_select_previous_command | |
 | note_on 36    | PLAY_SHADER   | decrease_this_param | decrease_shader_param | |
 | note_on 36    | SHADER_PARAM  | decrease_this_param | decrease_shader_param | |
@@ -221,6 +229,7 @@
 | note_on 37    | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | note_on 37    | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
 | note_on 37    | NAV_SLOTS     | move_slot_selection_down | |
+| note_on 37    | NAV_SSEQ      | select_next_sequence_step | next_shader_layer | |
 | note_on 37    | NAV_WJMX      | wj_select_next_command | |
 | note_on 37    | PLAY_SHADER   | increase_this_param | increase_shader_param | |
 | note_on 37    | SHADER_PARAM  | increase_this_param | increase_shader_param | |
@@ -237,6 +246,7 @@
 | note_on 38    | NAV_SHADERS   | enter_on_shaders_selection | map_on_shaders_selection | |
 | note_on 38    | NAV_SLOTS     | toggle_hold_selected_slot | |
 | note_on 38    | NAV_SND       | toggle_sound_react_active | |
+| note_on 38    | NAV_SSEQ      | toggle_shader_sequence | toggle_shader_sequence_order | |
 | note_on 38    | NAV_WJMX      | wj_toggle_active | |
 | note_on 38    | PLAY_SHADER   | toggle_shaders | toggle_shader_speed | |
 | note_on 38    | SHADER_PARAM  | return_to_default_control_mode | |
@@ -245,12 +255,14 @@
 | note_on 40    | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
 | note_on 40    | NAV_DETOUR    | decrease_mix_shader | |
 | note_on 40    | NAV_SLOTS     | replace_selected_slot | |
+| note_on 40    | NAV_SSEQ      | decrease_sequence_step_length | clear_sequence_step_knobs | |
 | note_on 40    | NAV_WJMX      | wj_select_previous_argument | |
 | note_on 40    | PLAY_SHADER   | decrease_param_focus | |
 | note_on 40    | SHADER_PARAM  | decrease_param_focus | |
 | note_on 41    | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
 | note_on 41    | NAV_DETOUR    | increase_mix_shader | |
 | note_on 41    | NAV_SLOTS     | clear_selected_slot | |
+| note_on 41    | NAV_SSEQ      | increase_sequence_step_length | save_sequence_step_knobs | |
 | note_on 41    | NAV_WJMX      | wj_select_next_argument | |
 | note_on 41    | PLAY_SHADER   | increase_param_focus | |
 | note_on 41    | SHADER_PARAM  | increase_param_focus | |
@@ -294,6 +306,7 @@
 | note_on 72    | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | note_on 72    | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
 | note_on 72    | NAV_SLOTS     | move_slot_selection_up | |
+| note_on 72    | NAV_SSEQ      | select_previous_sequence_step | previous_shader_layer | |
 | note_on 72    | NAV_WJMX      | wj_select_previous_command | |
 | note_on 72    | PLAY_SHADER   | decrease_this_param | decrease_shader_param | |
 | note_on 72    | SHADER_PARAM  | decrease_this_param | decrease_shader_param | |
@@ -306,6 +319,7 @@
 | note_on 73    | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | note_on 73    | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
 | note_on 73    | NAV_SLOTS     | move_slot_selection_down | |
+| note_on 73    | NAV_SSEQ      | select_next_sequence_step | next_shader_layer | |
 | note_on 73    | NAV_WJMX      | wj_select_next_command | |
 | note_on 73    | PLAY_SHADER   | increase_this_param | increase_shader_param | |
 | note_on 73    | SHADER_PARAM  | increase_this_param | increase_shader_param | |
@@ -322,6 +336,7 @@
 | note_on 74    | NAV_SHADERS   | enter_on_shaders_selection | map_on_shaders_selection | |
 | note_on 74    | NAV_SLOTS     | toggle_hold_selected_slot | |
 | note_on 74    | NAV_SND       | toggle_sound_react_active | |
+| note_on 74    | NAV_SSEQ      | toggle_shader_sequence | toggle_shader_sequence_order | |
 | note_on 74    | NAV_WJMX      | wj_toggle_active | |
 | note_on 74    | PLAY_SHADER   | toggle_shaders | toggle_shader_speed | |
 | note_on 74    | SHADER_PARAM  | return_to_default_control_mode | |
@@ -330,12 +345,14 @@
 | note_on 76    | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
 | note_on 76    | NAV_DETOUR    | decrease_mix_shader | |
 | note_on 76    | NAV_SLOTS     | replace_selected_slot | |
+| note_on 76    | NAV_SSEQ      | decrease_sequence_step_length | clear_sequence_step_knobs | |
 | note_on 76    | NAV_WJMX      | wj_select_previous_argument | |
 | note_on 76    | PLAY_SHADER   | decrease_param_focus | |
 | note_on 76    | SHADER_PARAM  | decrease_param_focus | |
 | note_on 77    | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
 | note_on 77    | NAV_DETOUR    | increase_mix_shader | |
 | note_on 77    | NAV_SLOTS     | clear_selected_slot | |
+| note_on 77    | NAV_SSEQ      | increase_sequence_step_length | save_sequence_step_knobs | |
 | note_on 77    | NAV_WJMX      | wj_select_next_argument | |
 | note_on 77    | PLAY_SHADER   | increase_param_focus | |
 | note_on 77    | SHADER_PARAM  | increase_param_focus | |
@@ -377,7 +394,7 @@
 
 | OSC address | Mode | Action (default) | Action (with FN) | 
 | --- | --- | --- | ---  |
-| /edit_slots| DEFAULT       | toggle_slot_editing | |
+| /edit_slots   | DEFAULT       | toggle_slot_editing | |
 | /high | DEFAULT       | modulate_param_3_to_amount_continuous | |
 | /himid        | DEFAULT       | modulate_param_2_to_amount_continuous | |
 | /kick | DEFAULT       | modulate_param_1_to_amount_continuous | |
@@ -429,6 +446,7 @@
 | a     | NAV_SETTINGS  | move_settings_selection_up | move_settings_selection_page_up | |
 | a     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
 | a     | NAV_SLOTS     | move_slot_selection_up | |
+| a     | NAV_SSEQ      | select_previous_sequence_step | previous_shader_layer | |
 | a     | NAV_WJMX      | wj_select_previous_command | |
 | a     | PLAY_SHADER   | decrease_this_param | decrease_shader_param | |
 | a     | SHADER_PARAM  | decrease_this_param | decrease_shader_param | |
@@ -441,6 +459,7 @@
 | b     | NAV_SETTINGS  | move_settings_selection_down | move_settings_selection_page_down | |
 | b     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
 | b     | NAV_SLOTS     | move_slot_selection_down | |
+| b     | NAV_SSEQ      | select_next_sequence_step | next_shader_layer | |
 | b     | NAV_WJMX      | wj_select_next_command | |
 | b     | PLAY_SHADER   | increase_this_param | increase_shader_param | |
 | b     | SHADER_PARAM  | increase_this_param | increase_shader_param | |
@@ -457,6 +476,7 @@
 | c     | NAV_SHADERS   | enter_on_shaders_selection | map_on_shaders_selection | |
 | c     | NAV_SLOTS     | toggle_hold_selected_slot | |
 | c     | NAV_SND       | toggle_sound_react_active | |
+| c     | NAV_SSEQ      | toggle_shader_sequence | toggle_shader_sequence_order | |
 | c     | NAV_WJMX      | wj_toggle_active | |
 | c     | PLAY_SHADER   | toggle_shaders | toggle_shader_speed | |
 | c     | SHADER_PARAM  | return_to_default_control_mode | |
@@ -465,12 +485,14 @@
 | e     | DEFAULT       | set_playing_sample_start_to_current_duration | clear_playing_sample_start_time | |
 | e     | NAV_DETOUR    | decrease_mix_shader | |
 | e     | NAV_SLOTS     | replace_selected_slot | |
+| e     | NAV_SSEQ      | decrease_sequence_step_length | clear_sequence_step_knobs | |
 | e     | NAV_WJMX      | wj_select_previous_argument | |
 | e     | PLAY_SHADER   | decrease_param_focus | |
 | e     | SHADER_PARAM  | decrease_param_focus | |
 | f     | DEFAULT       | set_playing_sample_end_to_current_duration | clear_playing_sample_end_time | |
 | f     | NAV_DETOUR    | increase_mix_shader | |
 | f     | NAV_SLOTS     | clear_selected_slot | |
+| f     | NAV_SSEQ      | increase_sequence_step_length | save_sequence_step_knobs | |
 | f     | NAV_WJMX      | wj_select_next_argument | |
 | f     | PLAY_SHADER   | increase_param_focus | |
 | f     | SHADER_PARAM  | increase_param_focus | |
@@ -586,6 +608,7 @@
 | a     | NAV_SHADERS   | move_shaders_selection_up | move_shaders_selection_page_up | |
 | a     | NAV_SLOTS     | move_slot_selection_up | |
 | a     | NAV_SND       | select_previous_sound_source | decrease_sound_gain | |
+| a     | NAV_SSEQ      | select_previous_sequence_step | previous_shader_layer | |
 | a     | NAV_WJMX      | wj_select_previous_command | |
 | a     | PLAY_SHADER   | decrease_this_param | decrease_shader_param | |
 | a     | SHADER_PARAM  | decrease_this_param | decrease_shader_param | |
@@ -602,6 +625,7 @@
 | b     | NAV_SHADERS   | move_shaders_selection_down | move_shaders_selection_page_down | |
 | b     | NAV_SLOTS     | move_slot_selection_down | |
 | b     | NAV_SND       | select_next_sound_source | increase_sound_gain | |
+| b     | NAV_SSEQ      | select_next_sequence_step | next_shader_layer | |
 | b     | NAV_WJMX      | wj_select_next_command | |
 | b     | PLAY_SHADER   | increase_this_param | increase_shader_param | |
 | b     | SHADER_PARAM  | increase_this_param | increase_shader_param | |
@@ -618,6 +642,7 @@
 | c     | NAV_SHADERS   | enter_on_shaders_selection | map_on_shaders_selection | |
 | c     | NAV_SLOTS     | toggle_hold_selected_slot | |
 | c     | NAV_SND       | toggle_sound_react_active | |
+| c     | NAV_SSEQ      | toggle_shader_sequence | toggle_shader_sequence_order | |
 | c     | NAV_WJMX      | wj_toggle_active | |
 | c     | PLAY_SHADER   | toggle_shaders | toggle_shader_speed | |
 | c     | SHADER_PARAM  | return_to_default_control_mode | |
@@ -629,6 +654,7 @@
 | e     | NAV_MOD       | select_previous_shader_modulation_slot | |
 | e     | NAV_SLOTS     | replace_selected_slot | |
 | e     | NAV_SND       | decrease_sound_level | select_previous_sound_target | |
+| e     | NAV_SSEQ      | decrease_sequence_step_length | clear_sequence_step_knobs | |
 | e     | NAV_WJMX      | wj_select_previous_argument | |
 | e     | PLAY_SHADER   | decrease_param_focus | |
 | e     | SHADER_PARAM  | decrease_param_focus | |
@@ -639,6 +665,7 @@
 | f     | NAV_QKSH      | clear_current_preset | |
 | f     | NAV_SLOTS     | clear_selected_slot | |
 | f     | NAV_SND       | increase_sound_level | select_next_sound_target | |
+| f     | NAV_SSEQ      | increase_sequence_step_length | save_sequence_step_knobs | |
 | f     | NAV_WJMX      | wj_select_next_argument | |
 | f     | PLAY_SHADER   | increase_param_focus | |
 | f     | SHADER_PARAM  | increase_param_focus | |

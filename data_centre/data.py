@@ -367,6 +367,10 @@ class Data(object):
         bank[slot_a], bank[slot_b] = bank[slot_b], bank[slot_a]
         self._update_json(self.SHADER_BANK_DATA_JSON, self.shader_bank_data)
 
+    def update_shader_slot(self, slot_number, **values):
+        ######## changes some values of a slot in the shader bank of the current layer ########
+        self._update_a_shader_slots_data(slot_number, dict(self.shader_bank_data[self.shader_layer][slot_number], **values))
+
     def clear_shader_slot(self, slot_number):
         self._update_a_shader_slots_data(slot_number, self.create_empty_shader_bank()[0])
 

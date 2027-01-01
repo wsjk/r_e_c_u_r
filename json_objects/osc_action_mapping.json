@@ -66,6 +66,7 @@
 
 	"a": {
 		"NAV_SLOTS": ["move_slot_selection_up"],
+		"NAV_SSEQ": ["select_previous_sequence_step", "previous_shader_layer"],
 		"NAV_RMIX": ["select_previous_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_up", "move_browser_selection_page_up"],
 		"DEFAULT": ["seek_back_on_player", "decrease_seek_time"],
@@ -80,6 +81,7 @@
 	},
 	"b": {
 		"NAV_SLOTS": ["move_slot_selection_down"],
+		"NAV_SSEQ": ["select_next_sequence_step", "next_shader_layer"],
 		"NAV_RMIX": ["select_next_random_mix_setting"],
 		"NAV_BROWSER": ["move_browser_selection_down", "move_browser_selection_page_down"],
 		"DEFAULT": ["seek_forward_on_player", "increase_seek_time"],
@@ -93,6 +95,7 @@
 	"NAV_WJMX": ["wj_select_next_command"]    },
 	"c": {
 		"NAV_SLOTS": ["toggle_hold_selected_slot"],
+		"NAV_SSEQ": ["toggle_shader_sequence", "toggle_shader_sequence_order"],
 		"NAV_RMIX": ["change_random_mix_setting"],
 		"NAV_BROWSER": ["enter_on_browser_selection", "convert_selected_clip"],
 		"DEFAULT": ["toggle_action_on_player","toggle_show_on_player"],
@@ -114,6 +117,7 @@
 	},
 	"e": {
 		"NAV_SLOTS": ["replace_selected_slot"],
+		"NAV_SSEQ": ["decrease_sequence_step_length", "clear_sequence_step_knobs"],
 		"DEFAULT": ["set_playing_sample_start_to_current_duration", "clear_playing_sample_start_time"],
         "SHADER_PARAM": ["decrease_param_focus"],
         "PLAY_SHADER": ["decrease_param_focus"],
@@ -122,6 +126,7 @@
 	},
 	"f": {
 		"NAV_SLOTS": ["clear_selected_slot"],
+		"NAV_SSEQ": ["increase_sequence_step_length", "save_sequence_step_knobs"],
 		"DEFAULT": ["set_playing_sample_end_to_current_duration", "clear_playing_sample_end_time"],
         "SHADER_PARAM": ["increase_param_focus"],
         "PLAY_SHADER": ["increase_param_focus"],

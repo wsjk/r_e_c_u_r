@@ -1,17 +1,21 @@
 # Auto-generated Actions list
 
-Thu Dec 31 14:25:40 MST 2026
+Fri Jan 1 11:42:54 MST 2027
 
 for branch=master
 
 # Methods
   *   _check_conversions
   *   _finish_conversion(conversion)
+  *   _is_editing_shader_bank
   *   _is_selected_slot_empty
   *   _is_video_in_use
-  *   _load_this_slot_into_next_player(slot)
+  *   _load_this_slot_into_next_player(slot, bank=None)
+  *   _move_shader_slot_selection(amount)
   *   _move_slot_selection(amount)
+  *   _replace_shader_slot(name, path)
   *   _start_checking_conversions
+  *   _start_editing_shader_bank
   *   _start_editing_slots
   *   _stop_editing_slots
   *   _use_copy_in_slots(conversion)
@@ -265,6 +269,14 @@ for branch=master
   * switch_to_current_preset	(from ShaderQuickPresetPlugin)
   * select_previous_preset	(from ShaderQuickPresetPlugin)
   * select_next_preset	(from ShaderQuickPresetPlugin)
+  * toggle_shader_sequence	(from ShaderSequencerPlugin)
+  * toggle_shader_sequence_order	(from ShaderSequencerPlugin)
+  * select_previous_sequence_step	(from ShaderSequencerPlugin)
+  * select_next_sequence_step	(from ShaderSequencerPlugin)
+  * decrease_sequence_step_length	(from ShaderSequencerPlugin)
+  * increase_sequence_step_length	(from ShaderSequencerPlugin)
+  * save_sequence_step_knobs	(from ShaderSequencerPlugin)
+  * clear_sequence_step_knobs	(from ShaderSequencerPlugin)
   * toggle_sound_react_active	(from SoundReactPlugin)
   * sound_set_config_([a-z]*)_([a-z]*)	(from SoundReactPlugin)
   * sound_set_level_([0-3])	(from SoundReactPlugin)

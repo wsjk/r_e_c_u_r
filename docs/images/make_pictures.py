@@ -83,6 +83,17 @@ SHADER_BANK_EDIT = """  0    move / replace / clear
   7                      -
   8                      -
   9                      -"""
+SEQUENCER = """layer 0   in order    running
+  0  kaleidoscope         10 s     knobs saved
+> 1  mirror               5 s
+  2  wobble               2 clips
+  3  hsv_control          skip
+  4
+  5
+  6
+  7
+  8
+  9"""
 LFO = """LFOs are ACTIVE
 <> lfo   [] swing   ■ start/stop
 *0 clip opacity         sine
@@ -123,6 +134,8 @@ PICTURES = {
                     {'0': 1, '1': 1, '2': 1, '3': 1, '■': 2, '[': 3, ']': 3, '<': 4, '>': 4}),
     'shader_bank_edit': ('EDITING', SHADER_BANK_EDIT, 2, '■ : move   [ : replace   ] : clear', '#0c938b',
                          {'<': 1, '>': 1, '■': 2, '[': 3, ']': 4}),
+    'sequencer': ('SHDR_SEQ', SEQUENCER, 2, "CONTROL: ['NAV_SSEQ', 'PLAY_SHADER']", '#0c938b',
+                  {'<': 2, '>': 2, '[': 3, ']': 3, '■': 4}),
     'lfo': ('LFOMODU', LFO, None, 'CONTROL: NAV_LFO', '#3fae6a', {'fn': 1, '[': 2, '■': 3}),
     'sound': ('SOUNDMOD', SOUND, None, 'CONTROL: NAV_SND', '#e8590c', {'■': 3, '<': 4, '>': 4, '[': 5, ']': 5}),
 }
