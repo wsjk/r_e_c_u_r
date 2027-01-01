@@ -282,7 +282,7 @@ class Display(object):
              self.shaders.selected_status_list[self.data.shader_layer], shader['shad_type'][0],
              shader['name'].lstrip()[0:16]))
         for i in range(min(4, shader['param_number'])):
-            display_param = self.format_param_value(self.shaders.selected_param_list[self.data.shader_layer][i])
+            display_param = self.format_param_value(self.shaders.get_knob_value(self.data.shader_layer, i))
             if display_param == 100:
                 display_param = 99
             self.display_text.insert(END, 'x{}:{:02d}'.format(i, display_param))
@@ -325,7 +325,7 @@ class Display(object):
         shader = self.shaders.selected_shader_list[self.data.shader_layer]
 
         for i in range(min(4, shader['param_number'])):
-            display_param = self.format_param_value(self.shaders.selected_param_list[self.data.shader_layer][i])
+            display_param = self.format_param_value(self.shaders.get_knob_value(self.data.shader_layer, i))
             if display_param == 100:
                 display_param = 99
             self.display_text.insert(END, 'x{}:{:02d}'.format(i, display_param))
@@ -357,7 +357,7 @@ class Display(object):
         shader = self.shaders.selected_shader_list[self.data.shader_layer]
 
         """for i in range(min(4,shader['param_number'])):
-            display_param = self.format_param_value(self.shaders.selected_param_list[self.data.shader_layer][i])
+            display_param = self.format_param_value(self.shaders.get_knob_value(self.data.shader_layer, i))
             if display_param == 100:
                 display_param == 99
             self.display_text.insert(END, 'x{}:{:02d}'.format(i, display_param))"""
