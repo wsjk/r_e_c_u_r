@@ -31,22 +31,22 @@
             "DEFAULT": ["set_the_shader_param_0_layer_offset_1_continuous","set_param_0_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_mix","wj_set_current_modulation_slot_0_level"],
 	    "NAV_LFO": ["set_lfo_speed"],
-	    "NAV_SND": ["sound_set_modulation_selected_slot_0_level"]
+	    "NAV_SND": ["sound_set_level_0"]
     },
     "/shaderparam5": {
             "DEFAULT": ["set_the_shader_param_1_layer_offset_1_continuous","set_param_1_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:h","wj_set_current_modulation_slot_1_level"],
-	    "NAV_SND": ["sound_set_modulation_selected_slot_1_level"]
+	    "NAV_SND": ["sound_set_level_1"]
     },
     "/shaderparam6": {
             "DEFAULT": ["set_the_shader_param_2_layer_offset_1_continuous","set_param_2_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:s","wj_set_current_modulation_slot_2_level"],
-	    "NAV_SND": ["sound_set_modulation_selected_slot_2_level"]
+	    "NAV_SND": ["sound_set_level_2"]
     },
     "/shaderparam7": {
             "DEFAULT": ["set_the_shader_param_3_layer_offset_1_continuous","set_param_3_layer_offset_0_modulation_level_continuous"],
 	    "NAV_WJMX": ["wj_set_back_colour:v","wj_set_current_modulation_slot_3_level"],
-	    "NAV_SND": ["sound_set_modulation_selected_slot_3_level"]
+	    "NAV_SND": ["sound_set_level_3"]
     },
     "/shaderparam8": {
             "DEFAULT": ["set_the_shader_param_0_layer_offset_2_continuous"]

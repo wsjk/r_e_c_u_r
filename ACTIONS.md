@@ -267,7 +267,7 @@ for branch=master
   * select_next_preset	(from ShaderQuickPresetPlugin)
   * toggle_sound_react_active	(from SoundReactPlugin)
   * sound_set_config_([a-z]*)_([a-z]*)	(from SoundReactPlugin)
-  * sound_set_modulation_([a-z]*)_slot_([0-3])_level	(from SoundReactPlugin)
+  * sound_set_level_([0-3])	(from SoundReactPlugin)
   * select_next_sound_source	(from SoundReactPlugin)
   * select_previous_sound_source	(from SoundReactPlugin)
   * increase_sound_level	(from SoundReactPlugin)

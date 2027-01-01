@@ -31,6 +31,7 @@ class Shaders(object):
         self.selected_modulation_slot = 0
         # self.modulation_level = [[[0.0,0.0,0.0,0.0] for i in range(4)] for i in range(3)]
         self.modulation_value = [0.0] * self.MAX_MOD_SLOTS  # ,0.0,0.0,0.0]
+        self.param_push = [[0.0] * 4 for i in range(3)]  # added to each param after the modulation slots
 
         # self.load_selected_shader()
 
@@ -272,28 +273,19 @@ class Shaders(object):
         self.modulation_level[layer][param][slot] = level
         self.update_param_layer(param, layer)
 
-    def get_slot_targets(self, slot):
-        # the (layer, param) pairs that a modulation slot moves
-        return [(layer, param) for layer in range(3) for param in range(4) if self.modulation_level[layer][param][slot] != 0]
-
-    def set_slot_target(self, slot, target, level):
-        # makes the slot move only this (layer, param), or nothing if it is None
-        for layer, param in self.get_slot_targets(slot):
-            self.set_param_layer_slot_modulation_level(param, layer, slot, 0.0)
-        if target is not None:
-            layer, param = target
-            self.set_param_layer_slot_modulation_level(param, layer, slot, level)
-
     def update_param_layer(self, param, layer):
         # merge all applicable layers
 
-        self.send_param_layer_amount_message(param, layer,
-                                             self.get_modulation_value_list(
-                                                     self.selected_param_list[layer][param],
-                                                     self.modulation_value,  # [0], #param],
-                                                     self.modulation_level[layer][param]
-                                             )
-                                             )
+        amount = self.get_modulation_value_list(
+                self.selected_param_list[layer][param],
+                self.modulation_value,  # [0], #param],
+                self.modulation_level[layer][param]
+        )
+        self.send_param_layer_amount_message(param, layer, self.get_new_param_amount(amount, self.param_push[layer][param]))
+
+    def push_param_layer(self, param, layer, push):
+        self.param_push[layer][param] = push
+        self.update_param_layer(param, layer)
 
     def set_speed_offset_to_amount(self, layer_offset, amount):
         self.set_speed_to_amount(amount, layer_offset)

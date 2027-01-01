@@ -48,10 +48,10 @@ class SoundReactTest(unittest.TestCase):
         self.shaders.selected_modulation_slot = 0
         self.shaders.selected_param_list = [[0.0] * 4 for _ in range(3)]
         self.shaders.modulation_value = [0.0] * 4
+        self.shaders.param_push = [[0.0] * 4 for _ in range(3)]
         self.params = {}
 
         self.collection = mock.MagicMock(data=self.data, shaders=self.shaders)
-        self.collection.get_plugin_for_class_name.return_value = None
         self.plugin = self.make_plugin(None)
 
     def make_plugin(self, saved):
@@ -65,7 +65,7 @@ class SoundReactTest(unittest.TestCase):
         for _ in range(int(round(seconds / 0.033))):
             self.time += 0.033
             self.plugin.run_automation()
-        return [self.params.get(('/shader/1/param', param)) for param in range(3)]
+        return [self.params.get(('/shader/1/param', param), self.shaders.selected_param_list[1][param]) for param in range(3)]
 
     def test_each_band_moves_its_own_param(self):
         self.plugin.toggle_active()
@@ -118,16 +118,35 @@ class SoundReactTest(unittest.TestCase):
     def test_targets_can_be_stepped_and_existing_ones_are_kept(self):
         self.plugin.select_next_target()
         self.plugin.toggle_active()
-        self.assertEqual([self.shaders.get_slot_targets(slot) for slot in range(4)], [[], [(0, 0)], [], []])
-        self.plugin.select_previous_target()
-        self.assertEqual(self.shaders.get_slot_targets(1), [])
+        self.assertEqual(self.plugin.targets, {'low': (0, 0), 'mid': None, 'high': None, 'energy': None})
+        self.hear(tone(80, 0.3))
+        self.assertEqual(self.params[('/shader/0/param', 0)], 1)
+        self.plugin.select_next_target()
+        self.hear(tone(80, 0.3))
+        self.assertEqual([self.params[('/shader/0/param', param)] for param in (0, 1)], [0, 1])
 
-    def test_files_from_before_there_were_bands(self):
-        plugin = self.make_plugin({'levels': {'energy': [0.0, 0.0, 1.0, 0.0], 'peakfreq': [0.0] * 4},
-                                   'config': {'energy': {'gain': 0.7}}, 'active': True})
-        self.assertEqual(plugin.levels['energy'], [0.0, 0.0, 1.0, 0.0])
-        self.assertEqual(plugin.levels['high'], [0.0] * 4)
-        self.assertEqual(plugin.config['energy'], {'gain': 0.7, 'threshold': 0.3})
+    def test_sound_is_added_to_what_an_lfo_does(self):
+        self.shaders.selected_param_list[1][0] = 0.5
+        self.shaders.modulation_level[1][0][2] = 0.5
+        self.plugin.set_level(0, 0.25)
+        self.plugin.toggle_active()
+        self.hear(tone(80, 0.3))
+        for lfo, expected in ((0.0, 0.25), (0.5, 0.75), (1.0, 1)):
+            self.shaders.modulate_param_to_amount(2, lfo)
+            self.assertAlmostEqual(self.params[('/shader/1/param', 0)], expected)
+
+    def test_settings_are_saved_and_loaded(self):
+        self.plugin.set_level(1, 0.75)
+        self.plugin.toggle_active()
+        name, saved = self.collection.update_json.call_args[0]
+        plugin = self.make_plugin(json.loads(json.dumps(saved)))
+        self.assertEqual((plugin.targets, plugin.config, plugin.active), (self.plugin.targets, self.plugin.config, True))
+        self.assertEqual(plugin.config['mid']['level'], 0.75)
+        self.assertTrue(os.path.isdir(os.path.join(test_slots.ROOT, 'json_objects', 'plugins', os.path.dirname(name))))
+
+    def test_old_settings_file_loads(self):
+        plugin = self.make_plugin({'levels': {'energy': [0.0, 0.0, 1.0, 0.0]}, 'config': {'energy': {'gain': 0.7}}, 'active': True})
+        self.assertEqual(plugin.config['energy'], {'level': 1.0, 'gain': 0.7, 'threshold': 0.3})
 
     def test_mapped_actions_exist_and_follow_the_selected_band(self):
         folder = os.path.join(os.path.dirname(__file__), '..', 'json_objects')
@@ -142,7 +161,6 @@ class SoundReactTest(unittest.TestCase):
         self.assertEqual(self.plugin.config['mid']['gain'], 0.9)
 
     def test_page_fits(self):
-        self.collection.get_plugin_for_class_name.return_value = mock.MagicMock(active=True, level=[1.0] * 4)
         self.plugin.ensure_something_moves()
         display = mock.MagicMock(body_title='-' * 46)
         display.get_bar.return_value = '#'

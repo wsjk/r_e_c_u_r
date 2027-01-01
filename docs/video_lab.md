@@ -462,12 +462,12 @@ Bass, mids and highs each move their own shader parameter. It needs a USB microp
 | `FN` + `<` or `>` | decrease or increase the gain |
 | `FN` + `[` or `]` | select the target |
 
-Sound pushes a parameter up from its own value, so set that low for the full range. The loudest sound of the last few seconds counts as full level, so the input adapts to quiet and loud rooms. `all` is off until its depth is increased.
+Sound pushes a parameter up from its own value, so set that low for the full range. LFOs can move the same parameter: sound is added on top. The loudest sound of the last few seconds counts as full level, so the input adapts to quiet and loud rooms. `all` has no target until you choose one.
 
-> ⭐ **LFOS AND SOUND TOGETHER**
-> LFOs 1, 2 and 3 share their targets with bass, mids and highs, and LFO 0 with `all`. Use LFO 0 alongside the three bands. The page shows `LFO 1 moves it too` where both are on.
+With a MIDI controller or OSC, the first two shader parameter controls set the gain and the threshold of the selected band, and the next four set the depths of bass, mids, highs and `all`.
 
-With a MIDI controller or OSC, the first two shader parameter controls set the gain and the threshold of the selected band, and the next four send it to modulation slots `A` to `D`.
+> ❗ **SOUND HAS NO EFFECT**
+> If `now` stays at `0%` while music plays, raise the microphone's own level with `alsamixer` on the Raspberry Pi. Half way suits a small USB microphone.
 
 ### Plugin list
 
