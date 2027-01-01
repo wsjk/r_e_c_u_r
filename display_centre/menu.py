@@ -296,7 +296,7 @@ class ShadersMenu(Menu):
 
     def _add_category(self, name, shaders):
         if shaders and self._add_folder_line(name, 0):
-            for path, note in sorted(shaders, key=lambda shader: os.path.basename(shader[0]).lower()):
+            for path, note in sorted(shaders, key=lambda shader: (os.path.basename(shader[0]).lower(), shader[0])):
                 self._add_shader_line(path, 1, note)
 
     def _add_folder_line(self, name, level):
