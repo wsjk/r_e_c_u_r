@@ -312,6 +312,21 @@ A shader bank holds ten shaders for direct access from the number keys.
 3. **PRESS** `[` or `]` to select a parameter.
 4. **PRESS** `<` or `>` to change its value.
 
+#### Edit a shader bank
+
+Edit mode moves, replaces and clears single slots, as on the `SAMPLER` page.
+
+![The SHDR_BNK page in edit mode with numbered keys](images/shader_bank_edit.svg)
+
+**Start editing:** on the `SHDR_BNK` page, **HOLD** `DSPLY` for half a second. The page name changes to `EDITING`. **PRESS** `DSPLY` to stop.
+
+1. **PRESS** `<` or `>` to select a slot. The highlighted row is the selected slot, and `>` marks the loaded shader.
+2. **PRESS** `■` to pick up the shader, `<` or `>` to move it, and `■` again to place it.
+3. **PRESS** `[` to replace the shader. The `SHADERS` page opens; select a shader and **PRESS** `■` to put it in this slot. **PRESS** `DSPLY` to cancel.
+4. **PRESS** `]` to clear the slot. This cannot be undone.
+
+The picture does not change while you edit: the loaded shader stays loaded. The number keys still load shaders.
+
 > ❗ **`FN` + `2` CLEARS THE SHADER BANK**
 > On the shader pages this empties the shader bank of the current layer and cannot be undone.
 
@@ -723,6 +738,7 @@ In read-only mode the SD card is locked, so a power loss is much less likely to 
 | `RND_MIX` | select setting | change value | | |
 | `SHADERS` | select | open, load, edit parameters | | |
 | `SHDR_BNK` | parameter value | shader on, off | previous parameter | next parameter |
+| `SHDR_BNK`, editing | select or move | pick up, place | replace | clear |
 | `SHDR_MOD` | select layer | | previous slot | next slot |
 | `QUIKSHDR` | select preset | recall | | clear |
 | `FRAMES` | | play, pause | previous mix shader | next mix shader |

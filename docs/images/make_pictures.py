@@ -72,6 +72,17 @@ SHADER_BANK = """  0 »▄ name        type  x0:30x1:00x2:00x3:00
   7                      -
   8                      -
   9                      -"""
+SHADER_BANK_EDIT = """  0    move / replace / clear
+> 0    kaleidoscope      -
+  1    mirror            -
+  2    wobble            -
+  3    hsv_control       -
+  4                      -
+  5                      -
+  6                      -
+  7                      -
+  8                      -
+  9                      -"""
 LFO = """LFOs are ACTIVE
 <> lfo   [] swing   ■ start/stop
 *0 clip opacity         sine
@@ -110,6 +121,8 @@ PICTURES = {
     'shaders': ('SHADERS', SHADERS, 7, 'CONTROL: NAV_SHADERS', '#0c938b', {'<': 1, '>': 1, '■': 2, 'fn': 3, '6': 3}),
     'shader_bank': ('SHDR_BNK', SHADER_BANK, 0, 'CONTROL: PLAY_SHADER', '#0c938b',
                     {'0': 1, '1': 1, '2': 1, '3': 1, '■': 2, '[': 3, ']': 3, '<': 4, '>': 4}),
+    'shader_bank_edit': ('EDITING', SHADER_BANK_EDIT, 2, '■ : move   [ : replace   ] : clear', '#0c938b',
+                         {'<': 1, '>': 1, '■': 2, '[': 3, ']': 4}),
     'lfo': ('LFOMODU', LFO, None, 'CONTROL: NAV_LFO', '#3fae6a', {'fn': 1, '[': 2, '■': 3}),
     'sound': ('SOUNDMOD', SOUND, None, 'CONTROL: NAV_SND', '#e8590c', {'■': 3, '<': 4, '>': 4, '[': 5, ']': 5}),
 }

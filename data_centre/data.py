@@ -31,6 +31,9 @@ class AsyncWrite(threading.Thread):
 class Data(object):
     BANK_DATA_JSON = 'display_data.json'
     SHADER_BANK_DATA_JSON = 'shader_bank_data.json'
+    # control modes of slot editing. The number keys keep loading shaders while the shader bank is edited
+    EDIT_CLIPS = 'NAV_SLOTS'
+    EDIT_SHADERS = ['NAV_SLOTS', 'PLAY_SHADER']
     SETTINGS_JSON = 'settings.json'
     ENABLED_PLUGINS_JSON = 'enabled_plugins.json'
     DEFAULT_SETTINGS_JSON = 'settings_default.json'
@@ -80,10 +83,12 @@ class Data(object):
         self.clip_resolutions = ClipResolutions()
         self.clip_converter = ClipConverter(self.PATHS_TO_BROWSER)
 
-        ### state of slot editing on the sampler page, which is on while control_mode is NAV_SLOTS
+        ### state of slot editing on the sampler and shader bank pages, which is on while is_editing_slots()
         self.selected_slot = 0
         self.is_slot_held = False
         self.slot_to_replace = None  # (bank, slot) waiting for a clip from the browser
+        self.selected_shader_slot = 0
+        self.shader_slot_to_replace = None  # (layer, slot) waiting for a shader from the shader page
 
         self.shader_layer = 0
 
@@ -350,11 +355,25 @@ class Data(object):
         new_slot = dict(name=file_name, path=path, shad_type='-', param_number=4)
         self._update_a_shader_slots_data(slot_number, new_slot)
 
+    def is_editing_slots(self):
+        return self.control_mode in (self.EDIT_CLIPS, self.EDIT_SHADERS)
+
+    def swap_shader_slots(self, slot_a, slot_b):
+        ######## swaps two slots of the shader bank of the current layer ########
+        bank = self.shader_bank_data[self.shader_layer]
+        bank[slot_a], bank[slot_b] = bank[slot_b], bank[slot_a]
+        self._update_json(self.SHADER_BANK_DATA_JSON, self.shader_bank_data)
+
+    def clear_shader_slot(self, slot_number):
+        self._update_a_shader_slots_data(slot_number, self.create_empty_shader_bank()[0])
+
     def clear_all_shader_slots(self):
+        self.is_slot_held = False
         self.shader_bank_data[self.shader_layer] = self.create_empty_shader_bank()
         self._update_json(self.SHADER_BANK_DATA_JSON, self.shader_bank_data)
 
     def update_shader_layer_by_amount(self, amount):
+        self.is_slot_held = False
         self.shader_layer = (self.shader_layer + amount) % len(self.shader_bank_data)
 
     def update_setting_value(self, setting_folder, setting_name, setting_value):

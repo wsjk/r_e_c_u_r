@@ -76,7 +76,8 @@ on top. The four slots belong to the LFOs and to MIDI/OSC modulation, so a new s
 and push 0 when it stops.
 
 **Add a page.** Add `[title, control mode]` to `Data.get_display_modes_list` and draw it in `display.py`. Pages are numbered by position,
-so add new ones at the end. Slot editing is not a page: it is the `NAV_SLOTS` control mode on `SAMPLER`.
+so add new ones at the end. Slot editing is not a page: it is a control mode, `Data.EDIT_CLIPS` on `SAMPLER` and
+`Data.EDIT_SHADERS` on `SHDR_BNK`. Both use the `NAV_SLOTS` keys; check `is_editing_slots()`.
 
 **Add a plugin.** Subclass the classes you need from `plugin_collection.py` in `plugins/`: `ActionsPlugin` for actions, `DisplayPlugin`
 for a page, `SequencePlugin` for timing. `plugins/RandomMixPlugin.py` is a full example. Plugins show only when `USE_PLUGINS` is enabled.

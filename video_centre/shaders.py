@@ -148,6 +148,19 @@ class Shaders(object):
         self.shaders_menu_list = self.generate_shaders_list()
         return is_file, is_selected_shader, selected_shader
 
+    def renumber_loaded_shader(self, new_numbers):
+        ######## keeps the loaded shader of this layer on its slot after slots changed. None: it is in no slot any more ########
+        loaded = self.selected_shader_list[self.data.shader_layer]
+        if loaded.get('slot') in new_numbers:
+            # a copy, as the bank can hold the same dict
+            self.selected_shader_list[self.data.shader_layer] = dict(loaded, slot=new_numbers[loaded['slot']])
+
+    def get_selected_shader_file(self):
+        ######## name and path of the shader selected in the menu, or None on a folder ########
+        line = self.shaders_menu_list[self.shaders_menu.selected_list_index]
+        is_file, name = self.shaders_menu.extract_file_type_and_name_from_menu_format(line['name'])
+        return (name, line['path']) if is_file else None
+
     def play_that_shader(self, layer, slot):
         if self.data.shader_bank_data[layer][slot]['path']:
             if self.selected_shader_list[layer].get('slot') is None or self.selected_shader_list[layer]['slot'] != slot:

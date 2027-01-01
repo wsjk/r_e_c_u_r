@@ -152,6 +152,9 @@ class Actions(object):
         self._move_slot_selection(1)
 
     def _move_slot_selection(self, amount):
+        if self._is_editing_shader_bank():
+            self._move_shader_slot_selection(amount)
+            return
         number_of_slots = len(self.data.bank_data[self.data.bank_number])
         old_slot = self.data.selected_slot
         new_slot = old_slot + amount
@@ -162,6 +165,20 @@ class Actions(object):
             self.display.browser_menu.generate_browser_list()
         self.data.selected_slot = new_slot % number_of_slots
 
+    def _is_editing_shader_bank(self):
+        return self.data.control_mode == self.data.EDIT_SHADERS
+
+    def _move_shader_slot_selection(self, amount):
+        number_of_slots = len(self.data.shader_bank_data[self.data.shader_layer])
+        old_slot = self.data.selected_shader_slot
+        new_slot = old_slot + amount
+        if self.data.is_slot_held:
+            if not 0 <= new_slot < number_of_slots:
+                return
+            self.data.swap_shader_slots(old_slot, new_slot)
+            self.shaders.renumber_loaded_shader({old_slot: new_slot, new_slot: old_slot})
+        self.data.selected_shader_slot = new_slot % number_of_slots
+
     def toggle_hold_selected_slot(self):
         if self.data.is_slot_held:
             self.data.is_slot_held = False
@@ -171,6 +188,10 @@ class Actions(object):
             self.data.is_slot_held = True
 
     def replace_selected_slot(self):
+        if self._is_editing_shader_bank():
+            self.set_display_mode('SHADERS')
+            self.data.shader_slot_to_replace = (self.data.shader_layer, self.data.selected_shader_slot)
+            return
         self.set_display_mode('BROWSER')
         self.data.slot_to_replace = (self.data.bank_number, self.data.selected_slot)
 
@@ -179,29 +200,42 @@ class Actions(object):
         if self._is_selected_slot_empty():
             self.message_handler.set_message('INFO', 'this slot is empty')
             return
+        if self._is_editing_shader_bank():
+            self.data.clear_shader_slot(self.data.selected_shader_slot)
+            self.shaders.renumber_loaded_shader({self.data.selected_shader_slot: None})
+            return
         self.data.clear_slot(self.data.selected_slot)
         self.video_driver.renumber_players({'{}-{}'.format(self.data.bank_number, self.data.selected_slot): '*-*'})
         self.display.browser_menu.generate_browser_list()
 
     def _is_selected_slot_empty(self):
+        if self._is_editing_shader_bank():
+            return not self.data.shader_bank_data[self.data.shader_layer][self.data.selected_shader_slot]['path']
         return self.data.bank_data[self.data.bank_number][self.data.selected_slot]['location'] == ''
 
     def update_theme(self, setting_value):
         self.display.update_theme()
 
     def toggle_slot_editing(self):
-        if self.data.control_mode == 'NAV_SLOTS':
-            self.set_display_mode('SAMPLER')
+        if self.data.is_editing_slots():
+            self.set_display_mode(self.data.display_mode)
+        elif self.data.display_mode == 'SHDR_BNK':
+            self._start_editing_shader_bank()
         else:
             self._start_editing_slots()
 
     def _start_editing_slots(self):
         self.set_display_mode('SAMPLER')
-        self.data.control_mode = 'NAV_SLOTS'
+        self.data.control_mode = self.data.EDIT_CLIPS
+
+    def _start_editing_shader_bank(self):
+        self.set_display_mode('SHDR_BNK')
+        self.data.control_mode = self.data.EDIT_SHADERS
 
     def _stop_editing_slots(self):
         self.data.is_slot_held = False
         self.data.slot_to_replace = None
+        self.data.shader_slot_to_replace = None
 
     def move_settings_selection_down(self):
         self.display.settings_menu.navigate_menu_down()
@@ -237,10 +271,19 @@ class Actions(object):
         self.shaders.shaders_menu.navigate_menu_page_up()
 
     def enter_on_shaders_selection(self):
+        if self.data.shader_slot_to_replace and self.shaders.get_selected_shader_file():
+            self._replace_shader_slot(*self.shaders.get_selected_shader_file())
+            return
         ##want to select shader if its not selected, and want to enter 'param' mode if it already is
         is_shader, is_selected_shader, selected_shader = self.shaders.enter_on_shaders_selection()
         if is_selected_shader and selected_shader['param_number'] > 0:
             self.set_shader_param_mode()
+
+    def _replace_shader_slot(self, name, path):
+        self.data.shader_layer, slot_number = self.data.shader_slot_to_replace
+        self.data.create_new_shader_mapping(slot_number, name, path)
+        self.shaders.renumber_loaded_shader({slot_number: None})
+        self._start_editing_shader_bank()
 
     def map_on_shaders_selection(self):
         self.shaders.map_on_shaders_selection()
@@ -334,8 +377,8 @@ class Actions(object):
                 self.data.control_mode = display_modes[i][1]
 
     def cycle_display_mode(self):
-        if self.data.control_mode == 'NAV_SLOTS':
-            self.toggle_slot_editing()  # only leaves editing, and stays on the sampler
+        if self.data.is_editing_slots():
+            self.toggle_slot_editing()  # only leaves editing, and stays on the page
             return
         self._stop_editing_slots()
         display_modes = self.data.get_display_modes_list(with_nav_mode=True)
@@ -570,6 +613,7 @@ class Actions(object):
 
     def clear_shader_bank(self):
         self.data.clear_all_shader_slots()
+        self.shaders.renumber_loaded_shader({slot: None for slot in range(10)})
 
     def toggle_x3_as_speed(self):
         if self.data.settings['shader']['X3_AS_SPEED']['value'] == 'enabled':

@@ -81,7 +81,7 @@ class NumpadInput(object):
         self.run_action_for_mapped_key('h')
 
     def on_display_hold(self):
-        if self.is_display_press_pending and self.data.display_mode == 'SAMPLER':
+        if self.is_display_press_pending and self.data.display_mode in ('SAMPLER', 'SHDR_BNK'):
             self.is_display_press_pending = False
             self.actions.call_method_name('toggle_slot_editing')
 
