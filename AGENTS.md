@@ -15,7 +15,8 @@ played by a separate program, [c_o_n_j_u_r](https://github.com/wsjk/c_o_n_j_u_r)
 5. **The sd card can be read only** ([docs/read_only_card.md](docs/read_only_card.md)): changes then live in RAM and are gone after a restart. Save files with
    `write_safely` or `write_json_safely` from `data_centre/safe_write.py`, which also protect against power loss. After changing or removing a
    file any other way, call `card.keep(path)`. Never write large files such as video to the card then: check `card.is_locked()`.
-6. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi.
+6. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi. GitHub also runs them on Python 3.5 for each pull request
+   (`.github/workflows/tests.yml`).
 
 ## How it fits together
 

@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # the Pi has Python 3.5, which setup-python no longer offers. numpy is for the sound tests, which are skipped without it
+      - name: Run the tests on Python 3.5
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo python:3.5 sh -c \
+            "pip install -q numpy==1.18.5 && python -m unittest discover tests"
