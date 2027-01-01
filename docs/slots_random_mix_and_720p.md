@@ -90,7 +90,11 @@ The parameter swings around its own value, so set it near the middle for the ful
 
 ## Sound
 
-`SoundReactPlugin` moves shader parameters with the bass, mids and highs from a USB microphone. Its settings are on the `SOUNDMOD` page, and its keys are like those of the LFOs: see [the user guide](video_lab.md#audio-reactive-modulation-soundreactplugin).
+`SoundReactPlugin` moves shader parameters with the bass, mids and highs from a USB microphone. Turn it on from the `PLUGINS` page, like the LFOs. A shader must be running to see anything.
+
+Its settings are on the `SOUNDMOD` page, and the keys are explained in [the user guide](video_lab.md#audio-reactive-modulation-soundreactplugin). Sound is added on top of what the LFOs do, so both can move the same parameter.
+
+On a Pi 3B it takes about 13% of one processor core and did not lower the frame rate (30 fps, 720p output, no shader running). A heavy shader is slow with or without it.
 
 ## See which clips are 720p
 

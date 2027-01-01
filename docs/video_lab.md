@@ -450,9 +450,13 @@ Stores and recalls the complete shader state in 8 presets, on the `QUIKSHDR` pag
 
 Bass, mids and highs each move their own shader parameter. It needs a USB microphone or audio interface: the Raspberry Pi has no audio input.
 
-1. Connect the microphone and turn on a shader from [Part 8](#part-8--shaders).
+![The SOUNDMOD page with numbered keys](images/sound.svg)
+
+1. Connect the microphone, turn on `SoundReactPlugin` on the `PLUGINS` page and turn on a shader from [Part 8](#part-8--shaders).
 2. Open the `SOUNDMOD` page. **CHECK** that it shows `mic: on`.
 3. **PRESS** `■`. If no target is set, bass takes `x0`, mids `x1` and highs `x2` of the current shader layer.
+4. **PRESS** `<` or `>` to select a band.
+5. **PRESS** `[` or `]` to set how far it moves its parameter.
 
 | keys | function |
 | --- | --- |
@@ -467,7 +471,7 @@ Sound pushes a parameter up from its own value, so set that low for the full ran
 With a MIDI controller or OSC, the first two shader parameter controls set the gain and the threshold of the selected band, and the next four set the depths of bass, mids, highs and `all`.
 
 > ❗ **SOUND HAS NO EFFECT**
-> If `now` stays at `0%` while music plays, raise the microphone's own level with `alsamixer` on the Raspberry Pi. Half way suits a small USB microphone.
+> If `now` stays at `0%` while music plays, raise the microphone's own level with `alsamixer` on the Raspberry Pi. Half way suits a small USB microphone. To keep the level after a restart, run `sudo alsactl store`, and with a [read-only card](read_only_card.md) also `sudo recur-card save /var/lib/alsa/asound.state`.
 
 ### Plugin list
 

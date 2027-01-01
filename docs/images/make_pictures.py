@@ -83,6 +83,17 @@ LFO = """LFOs are ACTIVE
  3 nothing              saw
    swing 100%█ speed   50%›▂ out  82%▆
 FN+ <> speed   [] what it moves   ■ wave"""
+SOUND = """sound is ACTIVE      mic: on
+<> band   [] swing   ■ start/stop
+*bass  layer 0 x0
+   swing 100%█ gain 100%▄ now  82%▆
+ mids  layer 0 x1
+   swing 100%█ gain 100%▄ now  54%▄
+ highs layer 0 x2
+   swing 100%█ gain 100%▄ now  36%▂
+ all   nothing
+   swing 100%█ gain 100%▄ now  71%▅
+FN+ <> gain   [] what it moves"""
 
 # file name: title, screen, highlighted row, bottom line, colour, {key: number on its dot}
 PICTURES = {
@@ -100,6 +111,7 @@ PICTURES = {
     'shader_bank': ('SHDR_BNK', SHADER_BANK, 0, 'CONTROL: PLAY_SHADER', '#0c938b',
                     {'0': 1, '1': 1, '2': 1, '3': 1, '■': 2, '[': 3, ']': 3, '<': 4, '>': 4}),
     'lfo': ('LFOMODU', LFO, None, 'CONTROL: NAV_LFO', '#3fae6a', {'fn': 1, '[': 2, '■': 3}),
+    'sound': ('SOUNDMOD', SOUND, None, 'CONTROL: NAV_SND', '#e8590c', {'■': 3, '<': 4, '>': 4, '[': 5, ']': 5}),
 }
 
 
