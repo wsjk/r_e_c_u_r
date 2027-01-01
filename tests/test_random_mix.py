@@ -96,6 +96,7 @@ class RandomMixTest(unittest.TestCase):
         self.shaders.selected_status_list = ['▶', '-', '-']
         self.shaders.selected_param_list = [[0.1, 0.2, 0.3, 0.4] for _ in range(3)]
         self.shaders.modulation_value = [0.0] * 4
+        self.shaders.shader_scales = {}
         self.shaders.param_push = [[0.0] * 4 for _ in range(3)]
         self.shaders.get_path_for_shader = lambda name: (True, '/' + name)
         collection = mock.MagicMock(data=self.data, shaders=self.shaders)

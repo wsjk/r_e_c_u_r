@@ -9,6 +9,8 @@ class Shaders(object):
     MENU_HEIGHT = 10
     EMPTY_SHADER = dict(name='none', is_shader=True, shad_type='-', param_number=4, path='-')
 
+    SCALES_JSON = 'shader_scales.json'
+
     MAX_MOD_SLOTS = 4
 
     def __init__(self, root, osc_client, message_handler, data):
@@ -17,6 +19,7 @@ class Shaders(object):
         self.message_handler = message_handler
         self.message_handler.shaders = self
         self.data = data
+        self.shader_scales = self.data._read_json(self.SCALES_JSON)
         self.shaders_menu = menu.ShadersMenu(self.data, self.message_handler, self.MENU_HEIGHT)
         self.selected_shader_list = [self.EMPTY_SHADER for i in range(3)]
         self.focused_param = 0
@@ -93,7 +96,9 @@ class Shaders(object):
         selected_shader = self.selected_shader_list[layer]
         # self.selected_param_list[self.data.shader_layer] = [0.0,0.0,0.0,0.0]
         print("select shader: ", selected_shader)
-        self.osc_client.send_message("/shader/{}/load".format(str(layer)), [selected_shader['path'], selected_shader['shad_type'] == '2in', selected_shader['param_number']])
+        # heavy shaders are drawn in a smaller picture, and enlarged by c_o_n_j_u_r
+        scale = self.shader_scales.get(os.path.basename(selected_shader['path']), 1.0)
+        self.osc_client.send_message("/shader/{}/load".format(str(layer)), [selected_shader['path'], selected_shader['shad_type'] == '2in', selected_shader['param_number'], scale])
         if not self.selected_status_list[layer] == '▶':
             self.selected_status_list[layer] = '■'
 

@@ -64,6 +64,9 @@ is listed under `Not sorted`. Use `folder/file.frag` when two folders have a fil
 A category can hold `shaders`, `folders` (more categories) or both, and `"open": true` starts it open. Give each category its own name: folders open
 and close by name.
 
+**A shader is slow.** Add its file name to `json_objects/shader_scales.json` with the scale c_o_n_j_u_r should draw it at: 0.75 is 960x540 and 0.5 is
+640x360. Others draw at the full 1280x720. It needs a c_o_n_j_u_r with `scaledShader.h`; older ones ignore it.
+
 **Move a shader param from a plugin.** What is sent is the knob value, then the mean of the modulation slots in use, then `Shaders.param_push`
 on top. The four slots belong to the LFOs and to MIDI/OSC modulation, so a new source should use `push_param_layer`, as `SoundReactPlugin` does,
 and push 0 when it stops.
