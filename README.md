@@ -30,7 +30,7 @@ as of _V2.0_ the __r_e_c_u_r__ platform has been extended in a number of directi
 - _\_conjur\__ : glsl shader engine, map and trigger shader files and control parameters in real time; generate video or process and mix existing sources
 - _\_detour\__ : in-memory frame sampling (up to 500 frames), video scrubbing, playback speed and direction control, finger drumming
 - toggling internal feedback + strobe effect 
-- plugins: [random mix](docs/slots_random_mix_and_720p.md#random-mix) cuts and mixes clips by itself, and [LFOs](docs/slots_random_mix_and_720p.md#lfos) move shader parameters, shader speed, detour mix and clip opacity
+- plugins: [random mix](docs/slots_random_mix_and_720p.md#random-mix) cuts and mixes clips by itself, [LFOs](docs/slots_random_mix_and_720p.md#lfos) move shader parameters, shader speed, detour mix and clip opacity, and [sound](docs/slots_random_mix_and_720p.md#sound) from a usb microphone moves shader parameters with the bass, mids and highs
 
 _NOTE: most of the new V2.0 features are optimised for sd composite video output. Some of these extensions will work over HDMI but they are not fully supported - especially the live video input struggles_
 

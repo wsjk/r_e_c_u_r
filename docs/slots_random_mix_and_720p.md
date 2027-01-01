@@ -4,6 +4,7 @@
 - [Clip speed](#clip-speed)
 - [Random mix](#random-mix)
 - [LFOs](#lfos)
+- [Sound](#sound)
 - [See which clips are 720p](#see-which-clips-are-720p)
 - [Convert clips to 720p](#convert-clips-to-720p)
 - [Video player backends](#video-player-backends)
@@ -86,6 +87,14 @@ These shaders fade with any c_o_n_j_u_r. Point an LFO at `x0`:
 The detour mix only shows in detour mode. The MIDI and OSC control for `set_lfo_speed` sets all four speeds; map `set_lfo_0_speed` to `set_lfo_3_speed` to set them apart.
 
 The parameter swings around its own value, so set it near the middle for the full range. At 0 it reaches only halfway up and rests at 0 for half of each wave. It returns to its own value when the LFOs stop.
+
+## Sound
+
+`SoundReactPlugin` moves shader parameters with the bass, mids and highs from a USB microphone. Turn it on from the `PLUGINS` page, like the LFOs. A shader must be running to see anything.
+
+Its settings are on the `SOUNDMOD` page, and the keys are explained in [the user guide](video_lab.md#audio-reactive-modulation-soundreactplugin). Sound is added on top of what the LFOs do, so both can move the same parameter.
+
+On a Pi 3B it takes about 13% of one processor core and did not lower the frame rate (30 fps, 720p output, no shader running). A heavy shader is slow with or without it.
 
 ## See which clips are 720p
 

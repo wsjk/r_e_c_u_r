@@ -1076,8 +1076,89 @@ td { padding: 8px 10px; border-bottom: 1px solid #d9dce5; vertical-align: top }
 <ol><li><div><span class="do">PRESS</span> <code>&lt;</code> or <code>&gt;</code> to select a preset.</div></li><li><div><span class="do">HOLD</span> <code>FN</code> and <span class="do">PRESS</span> <code>■</code> to store the current shader state.</div></li><li><div><span class="do">PRESS</span> <code>0</code> to <code>7</code> to recall a preset.</div></li></ol>
 <p><code>■</code> recalls the selected preset. <code>]</code> clears it and cannot be undone. In the status row, <code>=</code> is a stored preset and <code>_</code> is an empty one.</p>
 <h3>Audio-reactive modulation: SoundReactPlugin</h3>
-<p>Converts the level of an audio input into a modulation signal. It needs a USB audio interface and a MIDI controller. On the <code>SOUNDMOD</code> page, <code>■</code> turns it on or off.</p>
-<div class="box tip"><p><b>⭐ ASSIGN THE MODULATION</b> In <code>SETTINGS</code>, <code>shader</code>, set <code>USE_SHADER_MOD</code> to <code>enabled</code>. On the <code>SHDR_MOD</code> page, select the shader layer with <code>&lt;</code> <code>&gt;</code> and the modulation slot, <code>A</code> to <code>D</code>, with <code>[</code> <code>]</code>. Audio level uses slot <code>C</code> by default. Hold <code>FN</code> and move MIDI slider 5 to set the modulation depth of <code>x0</code>. Sliders 6, 7 and 8 set <code>x1</code>, <code>x2</code> and <code>x3</code>.</p></div>
+<p>Bass, mids and highs each move their own shader parameter. It needs a USB microphone or audio interface: the Raspberry Pi has no audio input.</p>
+<svg role="img" aria-label="The SOUNDMOD page with numbered keys" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1020 390'>
+<rect x='2' y='2' width='1016' height='386' rx='22' fill='#eef0f5' stroke='#23242b' stroke-width='3'/>
+<rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
+<text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SOUNDMOD</text>
+<text x='38' y='78' font-size='16.5' textLength='291' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>sound is ACTIVE      mic: on</text>
+<text x='38' y='99' font-size='16.5' textLength='343' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>&lt;&gt; band   [] swing   ■ start/stop</text>
+<text x='38' y='120' font-size='16.5' textLength='177' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>*bass  layer 0 x0</text>
+<text x='38' y='141' font-size='16.5' textLength='364' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ gain 100%▄ now  82%▆</text>
+<text x='38' y='162' font-size='16.5' textLength='177' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'> mids  layer 0 x1</text>
+<text x='38' y='183' font-size='16.5' textLength='364' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ gain 100%▄ now  54%▄</text>
+<text x='38' y='204' font-size='16.5' textLength='177' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'> highs layer 0 x2</text>
+<text x='38' y='225' font-size='16.5' textLength='364' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ gain 100%▄ now  36%▂</text>
+<text x='38' y='246' font-size='16.5' textLength='146' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'> all   nothing</text>
+<text x='38' y='267' font-size='16.5' textLength='364' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>   swing 100%█ gain 100%▄ now  71%▅</text>
+<text x='38' y='288' font-size='16.5' textLength='312' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>FN+ &lt;&gt; gain   [] what it moves</text>
+<rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
+<text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: NAV_SND</text>
+<rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#e8590c' stroke-width='6'/>
+<text x='625.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&lt;</text>
+<rect x='672' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#e8590c' stroke-width='6'/>
+<text x='707.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>&gt;</text>
+<rect x='754' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#e8590c' stroke-width='6'/>
+<text x='789.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#ff4b4b' font-family='Verdana,DejaVu Sans,sans-serif'>■</text>
+<rect x='836' y='40' width='152' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='912.0' y='84' text-anchor='middle' font-size='26' font-weight='bold' fill='#1fe0f5' font-family='Verdana,DejaVu Sans,sans-serif'>→</text>
+<rect x='590' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#e8590c' stroke-width='6'/>
+<text x='625.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>[</text>
+<text x='625.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr [</text>
+<rect x='672' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#e8590c' stroke-width='6'/>
+<text x='707.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>]</text>
+<text x='707.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr ]</text>
+<rect x='754' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='160' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>⦿</text>
+<text x='789.0' y='180' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>rec</text>
+<rect x='836' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='166' text-anchor='middle' font-size='19' font-weight='bold' fill='#ff5cf4' font-family='Verdana,DejaVu Sans,sans-serif'>dsply</text>
+<rect x='918' y='122' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='166' text-anchor='middle' font-size='26' font-weight='bold' fill='#ffe600' font-family='Verdana,DejaVu Sans,sans-serif'>fn</text>
+<rect x='590' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>0</text>
+<text x='625.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>prv bnk</text>
+<rect x='672' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>1</text>
+<text x='707.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>nxt bnk</text>
+<rect x='754' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='242' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>2</text>
+<text x='789.0' y='262' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>clr bnk</text>
+<rect x='836' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<rect x='918' y='204' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='248' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<rect x='590' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='625.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<text x='625.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>mirror</text>
+<rect x='672' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='707.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>6</text>
+<text x='707.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shader</text>
+<rect x='754' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='789.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>7</text>
+<text x='789.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>frames</text>
+<rect x='836' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='871.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>8</text>
+<text x='871.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>feedbck</text>
+<rect x='918' y='286' width='70' height='70' rx='11' fill='#101018' stroke='#444b4d' stroke-width='4'/>
+<text x='953.0' y='324' text-anchor='middle' font-size='26' font-weight='bold' fill='#e8e8ee' font-family='Verdana,DejaVu Sans,sans-serif'>9</text>
+<text x='953.0' y='344' text-anchor='middle' font-size='11.5' fill='#b9bcc6' font-family='Verdana,DejaVu Sans,sans-serif'>shutdwn</text>
+<circle cx='657' cy='43' r='15' fill='#e8590c' stroke='#fff' stroke-width='3'/>
+<text x='657' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<circle cx='739' cy='43' r='15' fill='#e8590c' stroke='#fff' stroke-width='3'/>
+<text x='739' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>4</text>
+<circle cx='821' cy='43' r='15' fill='#e8590c' stroke='#fff' stroke-width='3'/>
+<text x='821' y='49' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>3</text>
+<circle cx='657' cy='125' r='15' fill='#e8590c' stroke='#fff' stroke-width='3'/>
+<text x='657' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+<circle cx='739' cy='125' r='15' fill='#e8590c' stroke='#fff' stroke-width='3'/>
+<text x='739' y='131' text-anchor='middle' font-size='16' font-weight='bold' fill='#fff' font-family='Verdana,DejaVu Sans,sans-serif'>5</text>
+</svg>
+<ol><li><div>Connect the microphone, turn on <code>SoundReactPlugin</code> on the <code>PLUGINS</code> page and turn on a shader from <a href="#part-8--shaders">Part 8</a>.</div></li><li><div>Open the <code>SOUNDMOD</code> page. <span class="do">CHECK</span> that it shows <code>mic: on</code>.</div></li><li><div><span class="do">PRESS</span> <code>■</code>. If no target is set, bass takes <code>x0</code>, mids <code>x1</code> and highs <code>x2</code> of the current shader layer.</div></li><li><div><span class="do">PRESS</span> <code>&lt;</code> or <code>&gt;</code> to select a band.</div></li><li><div><span class="do">PRESS</span> <code>[</code> or <code>]</code> to set how far it moves its parameter.</div></li></ol>
+<table><tr><th>keys</th><th>function</th></tr><tr><td><code>■</code></td><td>start or stop. Starting also looks for a microphone connected since</td></tr><tr><td><code>&lt;</code> or <code>&gt;</code></td><td>select bass, mids, highs or all (the overall level)</td></tr><tr><td><code>[</code> or <code>]</code></td><td>decrease or increase the depth</td></tr><tr><td><code>FN</code> + <code>&lt;</code> or <code>&gt;</code></td><td>decrease or increase the gain</td></tr><tr><td><code>FN</code> + <code>[</code> or <code>]</code></td><td>select the target</td></tr></table>
+<p>Sound pushes a parameter up from its own value, so set that low for the full range. LFOs can move the same parameter: sound is added on top. The loudest sound of the last few seconds counts as full level, so the input adapts to quiet and loud rooms. <code>all</code> has no target until you choose one.</p>
+<p>With a MIDI controller or OSC, the first two shader parameter controls set the gain and the threshold of the selected band, and the next four set the depths of bass, mids, highs and <code>all</code>.</p>
+<div class="box oops"><p><b>❗ SOUND HAS NO EFFECT</b> If <code>now</code> stays at <code>0%</code> while music plays, raise the microphone's own level with <code>alsamixer</code> on the Raspberry Pi. Half way suits a small USB microphone. To keep the level after a restart, run <code>sudo alsactl store</code>, and with a <a href="https://github.com/wsjk/r_e_c_u_r/blob/master/docs/read_only_card.md">read-only card</a> also <code>sudo recur-card save /var/lib/alsa/asound.state</code>.</p></div>
 <h3>Plugin list</h3>
 <table><tr><th>plugin</th><th>function</th></tr><tr><td><code>ShaderLoopRecordPlugin</code></td><td>records and loops parameter automation in 8 clips. Page <code>LOOPREC</code>. Mapped by default on the Akai APC Key 25 and the Launchpad only</td></tr><tr><td><code>MidiFeedbackAPCKey25Plugin</code>, <code>MidiFeedbackLaunchpadPlugin</code></td><td>LED feedback for those two controllers</td></tr><tr><td><code>WJSendPlugin</code></td><td>controls Panasonic video mixers over a serial connection. Page <code>WJMXSEND</code></td></tr><tr><td><code>SerialSendPlugin</code></td><td>sends serial commands to the veboard, an Arduino-based device</td></tr><tr><td><code>ManipulatePlugin</code></td><td>formulas, variables and chained actions in control mappings. Page <code>MANIPULA</code></td></tr><tr><td><code>MultiActionsPlugin</code></td><td>runs several actions from one control</td></tr><tr><td><code>TestPlugin</code></td><td>example code for plugin developers</td></tr></table>
 <div class="mission">🏁 <b>EXERCISE: Presets</b><ul><li>Store 4 shader states and recall them in time with a track</li></ul></div></section>

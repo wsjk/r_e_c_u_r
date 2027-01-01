@@ -35,6 +35,7 @@ class LFOTest(unittest.TestCase):
         self.shaders.selected_modulation_slot = 0
         self.shaders.selected_param_list = [[0.5] * 4 for _ in range(3)]
         self.shaders.modulation_value = [0.0] * 4
+        self.shaders.param_push = [[0.0] * 4 for _ in range(3)]
         self.shaders.selected_speed_list = [0.75] * 3
         self.data.shader_layer = 1
         self.data.detour_mix = 0.5

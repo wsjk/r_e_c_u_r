@@ -31,6 +31,7 @@ class Shaders(object):
         self.selected_modulation_slot = 0
         # self.modulation_level = [[[0.0,0.0,0.0,0.0] for i in range(4)] for i in range(3)]
         self.modulation_value = [0.0] * self.MAX_MOD_SLOTS  # ,0.0,0.0,0.0]
+        self.param_push = [[0.0] * 4 for i in range(3)]  # added to each param after the modulation slots
 
         # self.load_selected_shader()
 
@@ -275,13 +276,16 @@ class Shaders(object):
     def update_param_layer(self, param, layer):
         # merge all applicable layers
 
-        self.send_param_layer_amount_message(param, layer,
-                                             self.get_modulation_value_list(
-                                                     self.selected_param_list[layer][param],
-                                                     self.modulation_value,  # [0], #param],
-                                                     self.modulation_level[layer][param]
-                                             )
-                                             )
+        amount = self.get_modulation_value_list(
+                self.selected_param_list[layer][param],
+                self.modulation_value,  # [0], #param],
+                self.modulation_level[layer][param]
+        )
+        self.send_param_layer_amount_message(param, layer, self.get_new_param_amount(amount, self.param_push[layer][param]))
+
+    def push_param_layer(self, param, layer, push):
+        self.param_push[layer][param] = push
+        self.update_param_layer(param, layer)
 
     def set_speed_offset_to_amount(self, layer_offset, amount):
         self.set_speed_to_amount(amount, layer_offset)

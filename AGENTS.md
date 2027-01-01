@@ -15,8 +15,9 @@ played by a separate program, [c_o_n_j_u_r](https://github.com/wsjk/c_o_n_j_u_r)
 5. **The sd card can be read only** ([docs/read_only_card.md](docs/read_only_card.md)): changes then live in RAM and are gone after a restart. Save files with
    `write_safely` or `write_json_safely` from `data_centre/safe_write.py`, which also protect against power loss. After changing or removing a
    file any other way, call `card.keep(path)`. Never write large files such as video to the card then: check `card.is_locked()`.
-6. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi. GitHub also runs them on Python 3.5 for each pull request
-   (`.github/workflows/tests.yml`).
+6. **Run the tests before each commit**: `python3 -m unittest discover tests`. They take about 20 seconds and need no Pi.
+   `tests/test_sound_react.py` needs `numpy`, and is skipped without it: use a venv that has it when you change sound.
+   GitHub runs all of them on Python 3.5 for each pull request (`.github/workflows/tests.yml`).
 
 ## How it fits together
 
@@ -45,6 +46,7 @@ r_e_c_u_r starts c_o_n_j_u_r itself (`Actions.check_if_should_start_openframewor
 | One player, over OSC | `video_centre/alt_video_player.py` (`video_player.py` is the old omxplayer one, no longer offered) |
 | Shader layers | `video_centre/shaders.py`; the shaders are in `Shaders/<number of inputs>-input/` |
 | Plugin base classes | `data_centre/plugin_collection.py` |
+| Sound from a USB microphone / what it moves | `user_input/audio_input.py` / `plugins/SoundReactPlugin.py` |
 
 ## Recipes
 
@@ -55,11 +57,17 @@ makes sense, and update `DEFAULT_CONTROLS.txt`. `dotfiles/generate-list-actions.
 **Add a setting.** Add it to `json_objects/settings_default.json` with `options`, `value` and `action` (an `Actions` method name or
 null). An existing `settings.json` won't have it, so read it with a default.
 
+**Move a shader param from a plugin.** What is sent is the knob value, then the mean of the modulation slots in use, then `Shaders.param_push`
+on top. The four slots belong to the LFOs and to MIDI/OSC modulation, so a new source should use `push_param_layer`, as `SoundReactPlugin` does,
+and push 0 when it stops.
+
 **Add a page.** Add `[title, control mode]` to `Data.get_display_modes_list` and draw it in `display.py`. Pages are numbered by position,
 so add new ones at the end. Slot editing is not a page: it is the `NAV_SLOTS` control mode on `SAMPLER`.
 
 **Add a plugin.** Subclass the classes you need from `plugin_collection.py` in `plugins/`: `ActionsPlugin` for actions, `DisplayPlugin`
 for a page, `SequencePlugin` for timing. `plugins/RandomMixPlugin.py` is a full example. Plugins show only when `USE_PLUGINS` is enabled.
+If it saves settings, commit `json_objects/plugins/<name>/.gitkeep` too: saving does not create the folder. The Pi has no battery clock, so `time.time()` can
+jump either way while the app runs.
 
 **Test.** `tests/test_slots.py` shows how to mock the Pi-only modules and build a `Data` on a temporary folder.
 
