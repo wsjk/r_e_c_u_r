@@ -52,6 +52,10 @@ class TestShaderMenu(unittest.TestCase):
             shader.write('//1-input')
         return path
 
+    def use_x3_as_speed(self, value):
+        self.data.settings = read_json('settings_default.json')
+        self.data.settings['shader']['X3_AS_SPEED']['value'] = value
+
     def rows(self):
         return [line['name'] for line in self.shaders.shaders_menu_list]
 
@@ -137,7 +141,7 @@ class TestShaderMenu(unittest.TestCase):
             self.assertIsNone(re.search(r'^\s*uniform[^;]*$', code, re.M), path)
 
     def test_keys_step_the_speed_when_the_fourth_param_is_the_speed(self):
-        self.data.settings['shader']['X3_AS_SPEED']['value'] = 'enabled'
+        self.use_x3_as_speed('enabled')
         self.shaders.focused_param = 3
         self.assertEqual(self.shaders.get_knob_value(0, 3), 0.75)
         speeds = []
@@ -149,7 +153,7 @@ class TestShaderMenu(unittest.TestCase):
         self.assertEqual(self.shaders.selected_param_list[0], [0.0] * 4)
 
     def test_keys_step_the_fourth_param_when_it_is_not_the_speed(self):
-        self.data.settings['shader']['X3_AS_SPEED']['value'] = 'disabled'
+        self.use_x3_as_speed('disabled')
         self.shaders.focused_param = 3
         self.shaders.increase_this_param(0.1)
         self.shaders.increase_this_param(0.1)
