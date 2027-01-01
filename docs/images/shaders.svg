@@ -3,17 +3,17 @@
 <rect x='24' y='24' width='536' height='342' rx='14' fill='#08080f'/>
 <text x='540' y='52' text-anchor='end' font-size='17' font-weight='bold' fill='#ff5cf4' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>SHADERS</text>
 <text x='38' y='78' font-size='16.5' textLength='468' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>0»▄▶:1  kaleidoscope.fra x0:30x1:00x2:00x3:00</text>
-<text x='38' y='99' font-size='16.5' textLength='437' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    displace.frag                        -</text>
-<text x='38' y='120' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    fade.frag                            1in</text>
-<text x='38' y='141' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    gray_divisions.frag                  1in</text>
-<text x='38' y='162' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    hsv_control.frag                     1in</text>
-<text x='38' y='183' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    hsv_control_fine.frag                1in</text>
-<text x='38' y='204' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    invert_effect.frag                   1in</text>
-<rect x='34' y='209' width='516' height='21' fill='#fff'/>
-<text x='38' y='225' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    kaleidoscope.frag                    1in</text>
-<text x='38' y='246' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    mirror.frag                          1in</text>
-<text x='38' y='267' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    rotate.frag                          1in</text>
-<text x='38' y='288' font-size='16.5' textLength='458' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    rotate_fine.frag                     1in</text>
+<text x='38' y='99' font-size='16.5' textLength='208' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>No video (patterns)|</text>
+<text x='38' y='120' font-size='16.5' textLength='208' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>One video (effects)/</text>
+<text x='38' y='141' font-size='16.5' textLength='83' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  Color|</text>
+<text x='38' y='162' font-size='16.5' textLength='156' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  Light + blur|</text>
+<text x='38' y='183' font-size='16.5' textLength='250' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  Mirror + kaleidoscope/</text>
+<text x='38' y='204' font-size='16.5' textLength='125' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    Mirrors|</text>
+<text x='38' y='225' font-size='16.5' textLength='187' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    Kaleidoscopes/</text>
+<rect x='34' y='230' width='516' height='21' fill='#fff'/>
+<text x='38' y='246' font-size='16.5' textLength='489' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#08080f' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>      kaleidoscope       kaleidoscope       1in</text>
+<text x='38' y='267' font-size='16.5' textLength='229' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>    Triangles + tiles|</text>
+<text x='38' y='288' font-size='16.5' textLength='187' lengthAdjust='spacingAndGlyphs' xml:space='preserve' fill='#e8e8ee' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>  Tunnel + spiral|</text>
 <rect x='34' y='324' width='516' height='28' fill='#1b1c26'/>
 <text x='292' y='344' text-anchor='middle' font-size='16' fill='#ff6b6b' xml:space='preserve' font-family='Menlo,DejaVu Sans Mono,Consolas,monospace'>CONTROL: NAV_SHADERS</text>
 <rect x='590' y='40' width='70' height='70' rx='11' fill='#101018' stroke='#0c938b' stroke-width='6'/>
