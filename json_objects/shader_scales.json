@@ -31,5 +31,12 @@
   "zoom_clouds.frag": 0.75,
   "rgbGlitch.frag": 0.5,
   "squareTunnelSel.frag": 0.75,
-  "star.frag": 0.75
+  "star.frag": 0.75,
+  "twist.frag": 0.75,
+  "ripple.frag": 0.75,
+  "ref.frag": 0.75,
+  "colorBend.frag": 0.75,
+  "flowyFeedback.frag": 0.75,
+  "kaleidFade.frag": 0.75,
+  "bSides.frag": 0.75
 }
