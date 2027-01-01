@@ -14,7 +14,7 @@
   "anastasia.frag": 0.75,
   "arcsPlasmas.frag": 0.75,
   "deform.frag": 0.75,
-  "blur.frag": 0.75,
+  "blur.frag": 0.5,
   "acidZigZags.frag": 0.75,
   "yall.frag": 0.75,
   "hypnotic_rings.frag": 0.75,
@@ -38,5 +38,9 @@
   "colorBend.frag": 0.75,
   "flowyFeedback.frag": 0.75,
   "kaleidFade.frag": 0.75,
-  "bSides.frag": 0.75
+  "bSides.frag": 0.75,
+  "kaleidFixed.frag": 0.75,
+  "kaleidFree.frag": 0.75,
+  "vhsFilter.frag": 0.75,
+  "add_mix.frag": 0.75
 }
