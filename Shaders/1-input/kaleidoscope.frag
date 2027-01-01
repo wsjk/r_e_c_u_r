@@ -15,6 +15,9 @@ uniform float u_x0;
 uniform float u_x1;
 uniform float u_x2;
 uniform float u_x3;
+// the player stretches the edge pixels, so this mirrors the picture past its edges
+vec4 mirrored(sampler2D s, vec2 p) { return texture2D(s, abs(mod(p + 1.0, 2.0) - 1.0)); }
+
 
 //uniform float kangleRad = 0.0;
 //uniform vec2 u_resolution;
@@ -37,7 +40,7 @@ void main(){
 
     vec2 u =vec2( cos(a), sin(a) ) * r;
     u += kcenter;
-    gl_FragColor = texture2D(u_tex0, u);
+    gl_FragColor = mirrored(u_tex0, u);
 }
 
 
